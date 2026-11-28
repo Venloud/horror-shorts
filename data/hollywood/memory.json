@@ -1,21 +1,21 @@
 {
- "videos": 24,
+ "videos": 25,
  "entries": {
   "title": {
-   "fired": 24,
-   "last": "2026-11-28_0829"
+   "fired": 25,
+   "last": "2026-11-28_2215"
   },
   "year_reel": {
-   "fired": 13,
-   "last": "2026-11-27_0000"
+   "fired": 14,
+   "last": "2026-11-28_2215"
   },
   "phrase": {
    "fired": 14,
    "last": "2026-11-24_1028"
   },
   "place": {
-   "fired": 13,
-   "last": "2026-11-23_0816"
+   "fired": 14,
+   "last": "2026-11-28_2215"
   },
   "counter_people": {
    "fired": 1,
@@ -34,8 +34,8 @@
    "last": "2026-11-28_0829"
   },
   "year_line": {
-   "fired": 4,
-   "last": "2026-11-21_2105"
+   "fired": 5,
+   "last": "2026-11-28_2215"
   },
   "kinetic": {
    "fired": 4,
@@ -46,8 +46,8 @@
    "last": "2026-11-17_0832"
   },
   "info_card": {
-   "fired": 10,
-   "last": "2026-11-28_0829"
+   "fired": 12,
+   "last": "2026-11-28_2215"
   },
   "counter_bullets": {
    "fired": 1,
@@ -147,6 +147,13 @@
    "level": "region",
    "lon": 29.26,
    "lat": -2.13
+  },
+  "Tokelau": {
+   "times": 1,
+   "iso2": "TK",
+   "level": "region",
+   "lon": -171.19,
+   "lat": -9.34
   }
  },
  "unmatched": {
@@ -309,7 +316,12 @@
   "david lay beside": 1,
   "explored hidden": 1,
   "hidden municipal": 1,
-  "municipal tunnel": 1
+  "municipal tunnel": 1,
+  "corroded pipes": 1,
+  "pipes broken": 1,
+  "broken clutch": 1,
+  "joyita was found listing": 1,
+  "liferafts and crew gone": 1
  },
  "log": [
   {
@@ -575,6 +587,18 @@
     "stamp_missing",
     "info_card",
     "zoom_punch"
+   ]
+  },
+  {
+   "stamp": "2026-11-28_2215",
+   "story_id": "4a6b3dc7185e",
+   "effects": [
+    "title",
+    "year_reel",
+    "place",
+    "info_card",
+    "year_line",
+    "info_card"
    ]
   }
  ],
@@ -860,6 +884,24 @@
      "cut:cut": 14,
      "move:still": 3,
      "move:closeup": 1,
+     "cut:dissolve": 1
+    },
+    "verdict": null,
+    "metric": null
+   },
+   "4a6b3dc7185e": {
+    "stamp": "",
+    "title": "MV Joyita Vanishing",
+    "used": {
+     "fx:title": 1,
+     "fx:year_reel": 1,
+     "fx:globe_pin": 1,
+     "fx:info_card": 2,
+     "fx:year_line": 1,
+     "move:dolly": 1,
+     "cut:cut": 13,
+     "move:still": 4,
+     "move:push": 3,
      "cut:dissolve": 1
     },
     "verdict": null,
