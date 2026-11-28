@@ -6279,5 +6279,84 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-11-28_2215",
+    "story_id": "4a6b3dc7185e",
+    "series_id": null,
+    "series_episode": null,
+    "title": "MV Joyita Vanishing",
+    "premise": "A 69-foot ship carrying 25 people was found adrift in the Pacific with no sign of its crew or passengers in 1955.",
+    "subgenre": "real unsolved mystery",
+    "mode": "mystery",
+    "true_story": true,
+    "case": "MV Joyita",
+    "source": null,
+    "prompt_file": null,
+    "setting": "1955 South Pacific maritime voyage",
+    "threat": "Unexplained abandonment of a buoyant ship during a night evacuation",
+    "twist": "The ship’s flooding was survivable, yet the crew vanished without using lifeboats or a distress call",
+    "score": null,
+    "seconds": 39.0,
+    "hook_style": null,
+    "length_variant": "40s",
+    "video_seconds": 42.4,
+    "voice_speed": 1.2,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [],
+    "visual_mode": "analog",
+    "render_style": "explainer",
+    "set_builder": "5 sets",
+    "cast_builder": "1 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": null,
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 0,
+    "visuals": {
+      "distinct": 14,
+      "longest_s": 4.4,
+      "longest_share": 0.103,
+      "longest_name": "image:scene_05a.png:full"
+    },
+    "yt_title": "The Ghost Ship Joyita | Unsolved Mystery #shorts",
+    "hashtags": [
+      "joyita",
+      "southpacific",
+      "unsolvedmysteries",
+      "mystery"
+    ],
+    "yt_tags": [
+      "mv joyita",
+      "joyita vanishing",
+      "south pacific mystery",
+      "unsolved maritime mystery",
+      "1955 ghost ship",
+      "mv joyita disappearance",
+      "abandoned ship mystery",
+      "true mystery story",
+      "pacific ocean mystery",
+      "unsolved mystery",
+      "ghost ship case",
+      "historical mystery",
+      "mv joyita story",
+      "true crime story",
+      "true story"
+    ],
+    "opening": "A twenty-five-person crew abandoned a nearly unsinkable ship—then vanished without a trace.",
+    "music_file": "unsolved_mystery.mp3",
+    "buffered": "2026-11-28_2215",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
