@@ -1179,6 +1179,9 @@ def generate_images(story: dict, outdir: Path) -> list[list[Path]]:
     style = CONFIG.get("image_style_cf") or CONFIG.get("image_style", "")
     sanitize_victim_shots(story)  # true stories: never a real victim's body / death
     dedupe_shots(story)  # the same picture twice in one video -> the later shot gets a different subject/angle
+    if CONFIG.get("shot_angles", True):  # owner 2026-11-28: every still drawn from a different, motivated angle
+        import shot_angles
+        log(f"Shot angles: {', '.join(shot_angles.plan(story))}")
     base_seed = random.randint(1, 2_000_000_000)
     has_cf = bool(env("CLOUDFLARE_API_TOKEN", required=False)) and (not testing or test_cf > 0)
     qa_cf = CONFIG.get("image_check_cloudflare", True)
