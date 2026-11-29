@@ -130,6 +130,8 @@ def install(namespace: dict) -> None:
     hf_min_seconds = int(config.get("hf_min_quota_seconds", 65))
 
     def broker_hf(prompt: str, seed: int, width=None, height=None, steps=None) -> bytes:
+        if "modest" in namespace:  # no-nudity guard, same as images._cloudflare/_hf_space/_local_sd
+            prompt = namespace["modest"](prompt)
         # Tier 2: NVIDIA FLUX.2-klein-4b. Optional free/preview access requires
         # the owner's NVIDIA API key. Never assume capacity without the key.
         nvidia_key = os.environ.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_NIM_API_KEY")
