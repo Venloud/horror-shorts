@@ -278,6 +278,7 @@
   "caption_words_per_group": 1,
   "music_volume": 0.14,
   "music_policy": "approved_files",
+  "music_owner_files": true,
   "publish_priority_stamps": [
     "2026-10-25_0354"
   ],
