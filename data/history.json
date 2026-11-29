@@ -6440,5 +6440,88 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-11-29_2217",
+    "story_id": "04c8d4c7215a",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Legend of the Basilisk",
+    "premise": "A small serpent king with a deadly gaze destroys everything in its path until defeated by a weasel.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Basilisk",
+    "source": null,
+    "prompt_file": null,
+    "setting": "ancient European bestiaries and folklore",
+    "threat": "a legendary reptile reputed to be a serpent king whose gaze causes death",
+    "twist": "the deadly monster is defeated not by weapons, but by the odor of a weasel",
+    "score": null,
+    "seconds": 33.5,
+    "hook_style": "control",
+    "length_variant": "40s",
+    "video_seconds": 36.9,
+    "voice_speed": 1.099,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.5-flash-lite)",
+    "media_ids": [],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "6 sets",
+    "cast_builder": "4 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 0,
+      "archive_stock": 0,
+      "ai": 16
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 83,
+    "visuals": {
+      "distinct": 15,
+      "longest_s": 4.0,
+      "longest_share": 0.108,
+      "longest_name": "scene_07b.png"
+    },
+    "yt_title": "The Serpent King's Deadly Gaze... The Basilisk #shorts",
+    "hashtags": [
+      "basilisk",
+      "ancienteurope",
+      "folklore",
+      "legends"
+    ],
+    "yt_tags": [
+      "the basilisk",
+      "serpent king",
+      "basilisk legend",
+      "european folklore",
+      "pliny history",
+      "king of snakes",
+      "mythical creatures",
+      "basilisk myth",
+      "ancient bestiaries",
+      "scary legend",
+      "folklore monsters",
+      "basilisk story",
+      "basilisk",
+      "ancient europe folklore",
+      "folklore"
+    ],
+    "opening": "A single glance from the serpent king leaves a trail of scorched earth and sudden death.",
+    "music_file": "km_gathering_darkness.mp3",
+    "buffered": "2026-11-29_2217",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
