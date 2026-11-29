@@ -6358,5 +6358,87 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-11-29_0759",
+    "story_id": "a66748e874f1",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The D.B. Cooper Hijacking",
+    "premise": "A quiet man hijacked a commercial airliner for ransom and vanished into the night with a parachute.",
+    "subgenre": "true crime case file",
+    "mode": "case",
+    "true_story": true,
+    "case": "D.B. Cooper Hijacking",
+    "source": null,
+    "prompt_file": null,
+    "setting": "Northwest Orient Flight 305 and the Pacific Northwest wilderness, November 1971.",
+    "threat": "A bomb threat inside a passenger aircraft followed by an untraceable parachute escape into freezing wilderness.",
+    "twist": "A package of the exact ransom cash was found decaying near a river nine years later, but Cooper was never found.",
+    "score": null,
+    "seconds": 40.6,
+    "hook_style": "control",
+    "length_variant": "40s",
+    "video_seconds": 44.0,
+    "voice_speed": 1.2,
+    "narrator_voice": "am_adam",
+    "writer": "openrouter (openai/gpt-oss-120b)",
+    "media_ids": [
+      "pexels:40732120",
+      "pexels:36961364"
+    ],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "7 sets",
+    "cast_builder": "5 cast",
+    "story_shape": null,
+    "research_sources": [],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 1,
+      "ai": 13
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 97,
+    "visuals": {
+      "distinct": 15,
+      "longest_s": 4.8,
+      "longest_share": 0.109,
+      "longest_name": "scene_05b.png"
+    },
+    "yt_title": "Vanished With Two Hundred Thousand Dollars... D.B. Cooper #shorts",
+    "hashtags": [
+      "dbcooper",
+      "pacificnorthwest",
+      "heist",
+      "truecrime"
+    ],
+    "yt_tags": [
+      "db cooper",
+      "db cooper hijacking",
+      "flight 305",
+      "northwest orient flight 305",
+      "dan cooper hijacker",
+      "db cooper ransom money",
+      "db cooper parachutes",
+      "true heist stories",
+      "cold case mystery",
+      "history true crime",
+      "d.b. cooper",
+      "d.b. cooper story",
+      "pacific northwest mystery"
+    ],
+    "opening": "A hijacker vanished into the freezing night with two parachutes and two hundred thousand dollars.",
+    "music_file": "bk_grnde.mp3",
+    "buffered": "2026-11-29_0759",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
