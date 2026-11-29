@@ -23,6 +23,10 @@ if policy == "procedural_only":
         )
 elif policy == "approved_files":
     unapproved = [p.name for p in files if p.name not in approved]
+    if unapproved and CONFIG.get("music_owner_files"):
+        # Owner decision 2026-11-29: songs the owner drops in assets/music are used without a rights record.
+        print("Music rights check: owner-added files without a rights record: " + ", ".join(unapproved))
+        unapproved = []
     if unapproved:
         raise SystemExit(
             "Music rights check failed: unapproved files: " + ", ".join(unapproved)
