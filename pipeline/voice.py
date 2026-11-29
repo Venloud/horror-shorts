@@ -9,7 +9,8 @@ import soundfile as sf
 from common import CONFIG, log
 
 SR = 24000
-SCENE_GAP = 0.35   # seconds of silence between scenes
+SCENE_GAP = 0.2    # seconds of silence between scenes (owner 2026-11-29: cut dead air)
+MAX_PAUSE = 0.24   # longest pause the TTS may keep between its chunks
 LEAD_IN = 0.0      # first word at 0.0 s: the hook must be heard instantly
 
 
@@ -89,10 +90,12 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
             audio = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
             audio = audio.astype(np.float32).flatten()
             trim = 0.0
-            if not words and len(audio):  # very first chunk: cut the TTS's own leading silence
+            if len(audio):  # cut dead air (owner 2026-11-29): the TTS's own silence around every chunk
                 loud = np.flatnonzero(np.abs(audio) > 0.02 * (float(np.max(np.abs(audio))) or 1.0))
-                cut = max(0, int(loud[0]) - int(0.02 * SR)) if len(loud) else 0
-                audio, trim = audio[cut:], cut / SR
+                keep_lead = 0.02 if not words else MAX_PAUSE / 2
+                cut = max(0, int(loud[0]) - int(keep_lead * SR)) if len(loud) else 0
+                end = min(len(audio), int(loud[-1]) + int(MAX_PAUSE / 2 * SR)) if len(loud) else len(audio)
+                audio, trim = audio[cut:end], cut / SR
             dur = len(audio) / SR
             chunk_words = _tokens_to_words(getattr(result, "tokens", None), t - trim)
             for w in chunk_words:
