@@ -63,7 +63,7 @@
   "local_image_budget_minutes": 12,
   "local_image_max": 6,
   "space_images_max": 12,
-  "render_style": "explainer",
+  "render_style": "cutout",
   "autoclip": {
     "enabled": false,
     "binary": "autoclip",
