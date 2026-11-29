@@ -21,6 +21,15 @@ CUES = {
               r"standing (?:there|behind)|was already|had been dead|wasn't alone|was not alone|silence|didn't move|"
               r"waiting|watching|still there)\b",
     # emptiness or scale: pull back to isolate
+    # someone travels across the place or carries something: the camera tracks with them (owner camera brief
+    # 2026-11-28: "use tracking movements when characters walk or carry objects")
+    "movement": r"\b(walk(?:ed|s|ing)?|ran|run(?:s|ning)?|fled|flee(?:s|ing)?|chas(?:ed|es|ing)|carr(?:ied|ies|ying)|"
+                r"dragg(?:ed|ing)|drag(?:s)?|follow(?:ed|s|ing)?|cross(?:ed|es|ing)|march(?:ed|es|ing)?|"
+                r"climb(?:ed|s|ing)?|wander(?:ed|s|ing)?|stumbl(?:ed|es|ing)|hurr(?:ied|ies|ying)|rode|drove|"
+                r"trudg(?:ed|es|ing)|limp(?:ed|s|ing)?|paced|led (?:them|him|her))\b",
+    # someone turns around or heads back: the tracking direction flips (screen direction stays readable)
+    "reverse": r"\b(turn(?:ed|s)? (?:back|around)|went back|came back|return(?:ed|s|ing)?|retreat(?:ed|s|ing)?|"
+               r"backward\w*)\b",
     "isolation": r"\b(alone|empty|nobody|no one|deserted|miles|vast|entire (?:town|house|street)|whole (?:town|house)|"
                  r"silent (?:town|street|house)|middle of nowhere|for (?:days|weeks|years))\b",
     # warm practical light in frame: keep the warmth
@@ -47,7 +56,7 @@ INFO = [
 ]
 _INFO = [(label, re.compile(rx, re.IGNORECASE)) for label, rx in INFO]
 
-MOVES = ("push", "pan", "pull", "closeup", "still")
+MOVES = ("push", "pan", "pull", "closeup", "still", "track", "establish")
 
 
 def tags(text: str) -> set:
@@ -69,6 +78,8 @@ def camera_move(text: str, last: str = "", moving_run: int = 0) -> str:
         want = "closeup"
     elif "approach" in t:
         want = "push"
+    elif "movement" in t:
+        want = "track"
     elif "isolation" in t:
         want = "pull"
     elif moving_run >= 2 or last not in ("still", ""):
