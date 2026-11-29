@@ -323,8 +323,10 @@
     {
       "part": 38,
       "slot": 41572,
-      "state": "reserved",
-      "created_at": "2026-11-29T00:35:42.131300+00:00"
+      "state": "delivered",
+      "created_at": "2026-11-29T00:35:42.131300+00:00",
+      "publish_id": "v_inbox_file~v2.7713385392841656351",
+      "updated_at": "2026-11-29T00:36:57.870088+00:00"
     }
   ]
 }
