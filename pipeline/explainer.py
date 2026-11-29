@@ -2585,7 +2585,7 @@ def sound_plan(story: dict, narration: dict, segs: list[dict], effects: list[dic
     if twist is not None:  # a quiet riser into the reveal, a low boom on its first frame, nothing else there
         events = [e for e in events if abs(e[0] - twist) >= 1.0]
         events += [(twist, "riser", 0.14, None, {"duck": True, "peak": True}), (twist, "impact_boom", 0.3, 2.5, {})]
-    for ev in event_sfx(narration):
+    for ev in event_sfx(narration, max_total=int(CONFIG.get("sfx_max_per_video", 3))):
         if all(abs(ev[0] - e[0]) >= 1.0 for e in events):
             events.append(ev)
     for e in effects or []:  # the effects' own quiet sounds (ticks, clunk, thud, shutter, typing)

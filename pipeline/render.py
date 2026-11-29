@@ -486,32 +486,26 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     sfx_dir = ROOT / "assets" / "sfx"
     fx_vol = CONFIG.get("sfx_volume", 0.6)
     fx_len = float(CONFIG.get("sfx_max_seconds", 4.5))
-    for si, scene in enumerate(story.get("scenes", [])):
-        name = (scene.get("sfx") or "none").strip().lower().replace(" ", "_")
-        # Optional variants: <sound>_echo, <sound>_muffled, <sound>_distant
-        variant = ""
-        for v in ("_echo", "_muffled", "_distant"):
-            if name.endswith(v):
-                name, variant = name[: -len(v)], v
+    # Owner 2026-11-29: sound effects sparingly, and only where they fit. A sound plays ONLY on the spoken word that
+    # names its event (footsteps when someone runs, a door when it slams), never on a scene start; at most
+    # sfx_max_per_video, the same sound not within 8 s, none in the hook or on hypothetical lines.
+    import explainer
+    for k, (t_at, name, ev_vol, _secs) in enumerate(
+            explainer.event_sfx(narration, max_total=int(CONFIG.get("sfx_max_per_video", 3)))):
         fx = sfx_dir / f"{name}.mp3"
-        if name == "none" or si == 0 or not fx.exists() or si >= len(starts):
+        if not fx.exists():
             continue
-        vf = {
-            "_echo": "aecho=0.8:0.8:140|290|480:0.45|0.3|0.2,",               # big empty room / hallway
-            "_muffled": "lowpass=f=650,volume=1.6,",                            # behind a wall / door / under a blanket
-            "_distant": "lowpass=f=1400,aecho=0.8:0.6:260|520:0.3|0.2,volume=0.55,",  # far away
-        }.get(variant, "")
-        at_ms = int((starts[si] + 0.25) * 1000)
+        at_ms = int(max(0.0, t_at) * 1000)
         ins += ["-i", str(fx)]
         achain.append(
             f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
             f"silenceremove=start_periods=1:start_threshold=-45dB,"  # start right on the sound
             f"atrim=0:{fx_len},afade=t=out:st={fx_len - 1.0}:d=1.0,"  # long recordings get cut + faded
-            f"loudnorm=I=-20:TP=-3,{vf}volume={fx_vol},adelay={at_ms}|{at_ms}[fx{si}]"
+            f"loudnorm=I=-20:TP=-3,volume={fx_vol},adelay={at_ms}|{at_ms}[fx{k}]"
         )
-        mix.append(f"[fx{si}]")
+        mix.append(f"[fx{k}]")
         idx += 1
-        log(f"Sound effect '{name}{variant}' on scene {si}")
+        log(f"Sound effect '{name}' at {t_at:.2f}s (on its word)")
     # Click on the end card's FOLLOW
     click = ROOT / "assets" / "sfx" / "ui_click.mp3"
     if click.exists():
