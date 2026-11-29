@@ -23,7 +23,13 @@ STYLES = {
                     "(what a witness would have SEEN), present tense, before any explanation."),
     "ending_first": ("Open with how it ENDS (the final outcome, without the explanation), then turn back with a "
                      'short bridge such as "But it started with..." so the rest of the script tells how it got there.'),
+    # Owner 2026-11-29, from the Baldy POV reference: the viewer IS the main person; hard numbers in every beat.
+    "you_pov": ('Second-person POV: the viewer IS the main person (or a witness standing right there). Open with '
+                '"You" plus an exact number, date, age or count from the script, e.g. "You are 23, and for eleven '
+                'nights the lamp has stayed dark." Keep "you" through EVERY scene, keep one hard number or concrete '
+                "detail in each scene, build to the worst moment, and end on one dry, chilling line."),
 }
+WHOLE = {"you_pov"}  # styles that rewrite every scene, not only the opener
 TRUE_ONLY = {"true_story", "date"}  # fiction / legends are never called true and have no real date
 
 PROMPT = """You rewrite ONLY the opening (the hook) of a short horror / true-mystery video.
@@ -39,6 +45,18 @@ SCRIPT (scene by scene):
 {script}
 
 Return JSON: {{"scene1": "the new narration of scene 1", "hook_overlay": "..."}}"""
+
+WHOLE_PROMPT = """You rewrite a short horror / true-mystery video script, scene by scene, in a new voice.
+STYLE: {rule}
+Rules:
+- Use ONLY facts, names, numbers and dates that already appear in the SCRIPT below. Never invent a detail.
+- Return exactly {n} scenes in the same order; each within a few words of its original length.
+- Plain spoken English, no lists. "hook_overlay": on-screen hook text, max 8 words.
+{true_note}
+SCRIPT (scene by scene):
+{script}
+
+Return JSON: {{"scenes": ["scene 1 narration", "..."], "hook_overlay": "..."}}"""
 
 
 def settings() -> dict:
@@ -89,6 +107,10 @@ def apply(story: dict, history: list[dict]) -> dict:
     script = "\n".join(f"{i + 1}. {sc.get('narration', '')}" for i, sc in enumerate(story["scenes"]))
     from story import TRUE_MODES, _json_call
     real = story.get("mode") in TRUE_MODES or bool(story.get("true_story"))
+    true_note = ("- This is a TRUE story: every word must match the script's facts exactly." if real
+                 else "- This is fiction: never call it true.")
+    if style in WHOLE:
+        return _whole(story, style, script, true_note)
     prompt = PROMPT.format(rule=STYLES[style], words=len(first.split()), script=script,
                            true_note="- This is a TRUE story: every word must match the script's facts exactly."
                            if real else "- This is fiction: never call it true.")
@@ -119,6 +141,39 @@ def apply(story: dict, history: list[dict]) -> dict:
     story["hook_style"] = style
     story["hook_line"] = first_sentence(new)
     log(f"Hook style: {style}: {new[:140]}")
+    return story
+
+
+def _whole(story: dict, style: str, script: str, true_note: str) -> dict:
+    """Rewrite every scene (you_pov). Any problem keeps the script as written and tags it control."""
+    scenes = story["scenes"]
+    try:
+        from common import env
+        from story import _json_call
+        out = _json_call(WHOLE_PROMPT.format(rule=STYLES[style], n=len(scenes), script=script, true_note=true_note),
+                         env("GEMINI_API_KEY", required=False) or "", temperature=0.5, light=False)
+        new = [re.sub(r"\s+", " ", str(x)).strip() for x in out.get("scenes") or []]
+        old_words = sum(len(sc.get("narration", "").split()) for sc in scenes)
+        new_words = sum(len(x.split()) for x in new)
+        if len(new) != len(scenes) or not all(new):
+            raise ValueError(f"{len(new)} scenes vs {len(scenes)}")
+        if not 0.8 <= new_words / max(1, old_words) <= 1.2:
+            raise ValueError(f"length {new_words} words vs {old_words}")
+        if _numbers(" ".join(new)) - _numbers(script):
+            raise ValueError(f"new numbers {sorted(_numbers(' '.join(new)) - _numbers(script))}")
+        if not new[0].lower().startswith("you"):
+            raise ValueError("does not open with 'You'")
+    except Exception as e:  # noqa: BLE001
+        log(f"Hook style {style}: rewrite failed ({str(e)[:150]}); keeping the original script (control)")
+        story["hook_style"] = "control"
+        return story
+    for sc, text in zip(scenes, new):
+        sc["narration"] = text
+    if out.get("hook_overlay"):
+        story["hook_overlay"] = str(out["hook_overlay"]).strip()
+    story["hook_style"] = style
+    story["hook_line"] = first_sentence(new[0])
+    log(f"Hook style: {style} (whole script): {new[0][:140]}")
     return story
 
 
