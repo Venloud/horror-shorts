@@ -199,15 +199,23 @@
   "duchas_topic_ids": [],
   "groq_backup": true,
   "groq_model": "openai/gpt-oss-120b",
-  "openrouter_models": ["openai/gpt-oss-120b", "qwen/qwen3-32b"],
+  "openrouter_models": [
+    "openai/gpt-oss-120b",
+    "qwen/qwen3-32b"
+  ],
   "openrouter_max_tokens": 8000,
   "writer_challenge_enabled": true,
   "writer_challenger_model": "nvidia:z-ai/glm-5.3-flash",
   "writer_challenge_policy": "on_problems",
-  "writer_judge_models": ["groq:openai/gpt-oss-120b", "openrouter:openai/gpt-oss-120b"],
+  "writer_judge_models": [
+    "groq:openai/gpt-oss-120b",
+    "openrouter:openai/gpt-oss-120b"
+  ],
   "writer_max_revisions": 1,
   "writer_challenger_timeout_seconds": 30,
-  "writer_challenger_fallbacks": ["openrouter:qwen/qwen3-32b"],
+  "writer_challenger_fallbacks": [
+    "openrouter:qwen/qwen3-32b"
+  ],
   "groq_vision_qa": true,
   "groq_vision_model": "qwen/qwen3.8-27b",
   "groq_vision_per_minute": 20,
@@ -278,19 +286,51 @@
   },
   "approved_music": [
     "unsolved_mystery.mp3",
-    "bk_grnde.mp3"
+    "bk_grnde.mp3",
+    "km_oppressive_gloom.mp3",
+    "km_unseen_horrors.mp3",
+    "km_gathering_darkness.mp3",
+    "km_darkest_child.mp3",
+    "km_lightless_dawn.mp3",
+    "km_ossuary_6_air.mp3",
+    "km_some_amount_of_evil.mp3",
+    "km_ghost_story.mp3"
   ],
   "music_rotation": [
     "unsolved_mystery.mp3",
-    "bk_grnde.mp3"
+    "km_oppressive_gloom.mp3",
+    "km_unseen_horrors.mp3",
+    "bk_grnde.mp3",
+    "km_gathering_darkness.mp3",
+    "km_darkest_child.mp3",
+    "km_lightless_dawn.mp3",
+    "km_ossuary_6_air.mp3",
+    "km_some_amount_of_evil.mp3",
+    "km_ghost_story.mp3"
   ],
   "track_volumes": {
     "unsolved_mystery.mp3": 0.14,
-    "bk_grnde.mp3": 0.1
+    "bk_grnde.mp3": 0.1,
+    "km_oppressive_gloom.mp3": 0.12,
+    "km_unseen_horrors.mp3": 0.12,
+    "km_gathering_darkness.mp3": 0.12,
+    "km_darkest_child.mp3": 0.12,
+    "km_lightless_dawn.mp3": 0.12,
+    "km_ossuary_6_air.mp3": 0.12,
+    "km_some_amount_of_evil.mp3": 0.12,
+    "km_ghost_story.mp3": 0.12
   },
   "music_credits": {
     "bk_grnde.mp3": "🎵 Music: bk grnde by Kitty katzzz",
-    "procedural_original": "Generated locally by FFmpeg for Night Files; no third-party recording."
+    "procedural_original": "Generated locally by FFmpeg for Night Files; no third-party recording.",
+    "km_oppressive_gloom.mp3": "🎵 Music: \"Oppressive Gloom\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_unseen_horrors.mp3": "🎵 Music: \"Unseen Horrors\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_gathering_darkness.mp3": "🎵 Music: \"Gathering Darkness\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_darkest_child.mp3": "🎵 Music: \"Darkest Child\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_lightless_dawn.mp3": "🎵 Music: \"Lightless Dawn\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_ossuary_6_air.mp3": "🎵 Music: \"Ossuary 6 - Air\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_some_amount_of_evil.mp3": "🎵 Music: \"Some Amount of Evil\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_ghost_story.mp3": "🎵 Music: \"Ghost Story\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
   },
   "sting_volume": 0.55,
   "sfx_volume": 0.32,
@@ -320,14 +360,27 @@
   },
   "hook_styles": {
     "enabled": true,
-    "styles": ["control", "true_story", "did_you_know", "date", "description", "ending_first"],
+    "styles": [
+      "control",
+      "true_story",
+      "did_you_know",
+      "date",
+      "description",
+      "ending_first"
+    ],
     "note": "Owner experiment 2026-11-24: each written story opens in the least-used eligible style (true_story and date only on true stories); history.json hook_style tags each video. Switch off: enabled false."
   },
   "short_cut": {
     "enabled": true,
     "label": "40s",
-    "target_seconds": [36, 44],
-    "story_words": [80, 92],
+    "target_seconds": [
+      36,
+      44
+    ],
+    "story_words": [
+      80,
+      92
+    ],
     "note": "Owner experiment 2026-11-23: every Night Files video is a ~40 s cut, posted to YouTube AND TikTok (owner accepted losing TikTok Creator Rewards' > 60 s). Overrides target_seconds / story_words at load; an owner exact-words script (inbox-script) keeps the full window. Set enabled false to go back to the full length."
   },
   "analytics": true,
@@ -422,5 +475,6 @@
   "remotion_polish": true,
   "cover_seconds": 0.8,
   "year_reel_max_per_video": 4,
-  "phrase_overlay_max": 3
+  "phrase_overlay_max": 3,
+  "music_rights_note": "2026-11-29: km_* tracks downloaded from incompetech.com (Kevin MacLeod, CC BY 4.0, commercial use OK, attribution required: music_credits goes in every description). Trimmed to 100 s. Full originals in Cody asset-library/inbox/kevin-macleod."
 }
