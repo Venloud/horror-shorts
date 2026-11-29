@@ -17,7 +17,13 @@ def _pick_approved() -> Path | None:
     if str(CONFIG.get("music_policy", "procedural_only")).strip().lower() != "approved_files":
         return None
     approved = set(CONFIG.get("approved_music") or [])
-    rotation = [x for x in CONFIG.get("music_rotation") or sorted(approved)
+    rotation = list(CONFIG.get("music_rotation") or sorted(approved))
+    if CONFIG.get("music_owner_files"):  # owner 2026-11-29: any song dropped in assets/music joins the rotation
+        extra = sorted(f.name for f in (ROOT / "assets" / "music").glob("*")
+                       if f.suffix.lower() in AUDIO_EXTS and f.name not in rotation)
+        approved |= set(extra)
+        rotation += extra
+    rotation = [x for x in rotation
                 if x == "procedural" or (x in approved and (ROOT / "assets" / "music" / x).is_file()
                                          and Path(x).suffix.lower() in AUDIO_EXTS)]
     if not rotation:
