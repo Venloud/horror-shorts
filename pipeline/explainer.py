@@ -1040,22 +1040,74 @@ def plan_motion(segs: list[dict], words: list[dict]) -> list[str]:
     import edit_rules
     out, last, run = [], "", 0
     dollies, dolly_cap = 0, edit_memory.allowed("move:dolly", int(CONFIG.get("dolly_max_per_video", 2)))
+    direction, first = "right", True  # screen direction of tracking shots; kept until the story turns back
     for seg in segs:
         if (seg.get("shot") or {}).get("type") != "image":
             out.append("")
             continue
         text = _seg_text(seg, words)
+        tags = edit_rules.tags(text)
         m = edit_rules.camera_move(text, last, run)
-        if m == "push" and "approach" in edit_rules.tags(text) and dollies < dolly_cap:
+        if first and CONFIG.get("explainer_establishing_shot", True) and m in ("push", "pull") \
+                and not tags & {"approach", "movement"}:  # an opening approach or journey keeps its own move
+            m = "establish"  # owner camera brief 2026-11-28: the place is introduced with a wide establishing move
+        first = False
+        if m == "push" and "approach" in tags and dollies < dolly_cap:
             m, dollies = "dolly", dollies + 1
         if m == last:
             m = "closeup" if m == "still" else "still"
+        if m == "track":
+            if "reverse" in tags:
+                direction = "left" if direction == "right" else "right"
+            seg["direction"] = direction
         run = 0 if m == "still" else run + 1
         seg["motion"] = m
         seg["grade"] = edit_rules.grade(text)
         out.append(m)
         last = m
     return out
+
+
+SHOT_FRAMING = {"establish": "wide establishing", "pull": "wide", "track": "medium-wide tracking",
+                "pan": "medium-wide", "push": "medium push-in", "dolly": "medium dolly-in", "still": "medium hold",
+                "closeup": "close-up"}
+# camera (zoom, horizontal offset) at the start and end of each move, as image_frame draws it
+SHOT_CAMERA = {"establish": ((1.09, -0.03), (1.02, 0.03)), "pull": ((1.09, 0.0), (1.015, 0.0)),
+               "push": ((1.0, 0.0), (1.095, 0.0)), "dolly": ((1.04, 0.0), (1.15, 0.0)),
+               "pan": ((1.03, -0.0375), (1.03, 0.0375)), "track": ((1.06, -0.05), (1.06, 0.05)),
+               "still": ((1.03, 0.0), (1.048, 0.0)), "closeup": ((1.24, 0.0), (1.29, 0.0))}
+CUT_REASON = {"cut": "motivated hard cut on the next narrated beat", "dissolve": "time passes in the narration",
+              "push_through": "the push carries straight into the next shot"}
+
+
+def shot_plan(story: dict, segs: list[dict], words: list[dict]) -> list[dict]:
+    """The explicit shot plan (owner camera brief 2026-11-28), written as shot_plan.json next to the video: per shot
+    the framing, camera move with start/end, focal point, depth layers, the narration that triggers it, and how and
+    why it cuts to the next shot."""
+    scenes = story.get("scenes") or []
+    plan = []
+    for k, seg in enumerate(segs):
+        sh = seg.get("shot") or {}
+        move = seg.get("motion") or ""
+        scene = scenes[seg["scene"]] if isinstance(seg.get("scene"), int) and seg["scene"] < len(scenes) else {}
+        start, end = SHOT_CAMERA.get(move, ((1.0, 0.0), (1.0, 0.0)))
+        if seg.get("direction") == "left":
+            start, end = (start[0], -start[1]), (end[0], -end[1])
+        nxt = segs[k + 1]["shot"].get("type") if k + 1 < len(segs) else None
+        plan.append({
+            "shot": k + 1, "start": seg["start"], "end": seg["end"], "type": sh.get("type"),
+            "framing": SHOT_FRAMING.get(move, sh.get("type") or ""), "angle": "eye level",
+            "move": move, "direction": seg.get("direction"),
+            "camera_start": {"zoom": start[0], "x": start[1]}, "camera_end": {"zoom": end[0], "x": end[1]},
+            "focal_point": scene.get("focal_point") or scene.get("focus") or "the narrated subject, centred",
+            "layers": ("near layer (depth) over a clean background plate"
+                       if sh.get("type") == "image" and CONFIG.get("explainer_depth_parallax", True)
+                       else "single layer"),
+            "narration": _seg_text(seg, words),
+            "transition_out": seg.get("transition") or ("end" if nxt is None else "cut"),
+            "transition_reason": CUT_REASON.get(seg.get("transition") or "cut", "") if nxt else "",
+        })
+    return plan
 
 
 # ---------------------------------------------------------------- event-matched sound
@@ -1521,6 +1573,53 @@ def _ease(x: float) -> float:
     return 1 - (1 - x) ** 3
 
 
+def _ease_io(x: float) -> float:
+    """Smooth acceleration and deceleration (smootherstep): zero speed at both ends of a camera move."""
+    x = max(0.0, min(1.0, x))
+    return x * x * x * (x * (6 * x - 15) + 10)
+
+
+def camera_at(move: str, x: float, sign: float = 1.0) -> tuple[tuple[float, float, float], float]:
+    """Background camera (x offset, y offset, zoom) at eased progress x, and how many times as far the near
+    layer travels (2.5D parallax). Owner camera brief 2026-11-28: the camera is never frozen; a hold breathes."""
+    if move == "still":  # hold: a barely visible drift so the reveal lands without a dead frame
+        return (0.0, 0.0, 1.03 + 0.018 * x), 2.2
+    if move == "closeup":  # evidence: a tight frame that creeps in slowly
+        return (0.0, 0.0, 1.24 + 0.05 * x), 1.6
+    if move == "push":
+        return (0.0, 0.0, 1.0 + 0.095 * x), 1.45
+    if move == "establish":  # wide on the place, settling in while drifting across it
+        return (0.06 * (x - 0.5), 0.0, 1.09 - 0.07 * x), 1.7
+    if move == "track":  # travels with the movement, in the story's screen direction
+        return (sign * 0.1 * (x - 0.5), 0.0, 1.06), 1.8
+    if move == "pan":
+        return (0.075 * (x - 0.5), 0.0, 1.03), 1.4
+    if move == "dolly":
+        return (0.0, 0.0, 1.04 + 0.11 * x), 1.0
+    return (0.0, 0.06 * (0.5 - x), 1.09 - 0.075 * x), 1.5  # pull back
+
+
+def clean_plate(base: Image.Image, near: Image.Image) -> Image.Image | None:
+    """The picture with its near layer painted out (OpenCV inpainting at half size, pasted back only where the
+    near layer was), so the near layer can move over it without a ghost copy of the subject showing behind it
+    (owner review of the Mngwa video). None when OpenCV is missing."""
+    try:
+        import cv2
+    except ImportError:
+        return None
+    rgb = base.convert("RGB")
+    w, h = rgb.size
+    small = (max(1, w // 2), max(1, h // 2))
+    mask = np.asarray(near.convert("L").resize(small, Image.BILINEAR)) > 40
+    k = max(3, int(min(small) * 0.03)) | 1  # grow the hole so the subject's soft edge is painted out too
+    mask = cv2.dilate(mask.astype("uint8") * 255, np.ones((k, k), np.uint8))
+    filled = cv2.inpaint(np.asarray(rgb.resize(small, Image.BILINEAR))[:, :, ::-1].copy(), mask, 9,
+                         cv2.INPAINT_TELEA)[:, :, ::-1]
+    filled = Image.fromarray(np.ascontiguousarray(filled)).resize((w, h), Image.BILINEAR)
+    hole = Image.fromarray(mask).resize((w, h), Image.BILINEAR).filter(ImageFilter.GaussianBlur(4))
+    return Image.composite(filled, rgb, hole).convert("RGBA")
+
+
 
 
 def _wrap(text: str, f, width: int) -> list[list[str]]:
@@ -1599,7 +1698,7 @@ class Renderer:
         key = ("fg", path)
         if key in self.cache:
             return self.cache[key]
-        fg = None
+        fg, plate = None, None
         if CONFIG.get("explainer_depth_parallax", True):
             import effects
             d = effects.depth_map(Path(path))
@@ -1608,9 +1707,16 @@ class Renderer:
                 if 0.05 < float(near.mean()) < 0.55:  # a real foreground, not the whole frame or nothing
                     base = self._cover(path, 1.08)
                     m = Image.fromarray((near * 255).astype("uint8")).resize(base.size, Image.BILINEAR)
-                    fg = base.copy()
-                    fg.putalpha(m.filter(ImageFilter.GaussianBlur(6)))
+                    fg = base.copy().convert("RGBA")
+                    # solid near layer with a thin feathered edge: a soft depth alpha lets the painted-out
+                    # plate show through the subject (camera test 2026-11-28: half-transparent legs)
+                    solid = m.point(lambda v: 255 if v > 90 else 0).filter(ImageFilter.MaxFilter(5))
+                    fg.putalpha(solid.filter(ImageFilter.GaussianBlur(3)))
+                    plate = clean_plate(base, m) if CONFIG.get("explainer_clean_plate", True) else None
+                    if plate is None:  # no clean background: a moving near layer would ghost (Mngwa review)
+                        fg = None
         self.cache[key] = fg
+        self.cache[("plate", path)] = plate
         return fg
 
     def _blurred(self, path: str) -> Image.Image:
@@ -1625,31 +1731,29 @@ class Renderer:
         """A story picture: its framing (full / detail crop) with a slow push or pan; a stock clip plays."""
         s = seg["shot"]
         dur = max(0.01, seg["end"] - seg["start"])
-        x = _ease(t / dur)
+        # owner camera brief 2026-11-28: eased acceleration AND deceleration (smoothstep), never an abrupt start
+        x = _ease_io(t / dur) if CONFIG.get("explainer_eased_camera", True) else _ease(t / dur)
         cx, cy, z = CROPS.get(s.get("crop", "full"), CROPS["full"])
         clip = self._clip_frame(s["file"], t)
-        base = clip if clip is not None else self._cover(s["file"], 1.08)
-        # plan_motion: push toward a clue, pan along the scene, pull back for isolation, or hold still so
-        # a reveal lands (older shot lists without "motion" keep the index rotation)
+        # plan_motion: establish the place, track with movement, push toward a clue, pan along the scene, pull back
+        # for isolation, or hold so a reveal lands (older shot lists without "motion" keep the index rotation)
         move = seg.get("motion") or ("push", "pan", "pull")[self._index(seg) % 3]
-        if move == "still":
-            frame = self._crop(base, cx, cy, z * 1.03)
-        elif move == "closeup":  # evidence: a tight frame that creeps in slowly, slightly above centre
-            frame = self._crop(base, cx, cy * 0.94, z * (1.24 + 0.05 * x))
-        elif move == "push":
-            frame = self._crop(base, cx, cy, z * (1.0 + 0.095 * x))
-        elif move == "dolly":  # 3D: the camera tracks forward and turns slightly, so the frame shifts in depth
-            frame = self._dolly(self._crop(base, cx, cy, z * (1.04 + 0.11 * x)), x)
-        elif move == "pan":
-            frame = self._crop(base, cx + 0.075 * (x - 0.5), cy, z * 1.03)
-        else:
-            frame = self._crop(base, cx, cy + 0.06 * (0.5 - x), z * (1.09 - 0.075 * x))
-        fg = self._foreground(s["file"]) if clip is None and move in ("push", "pan") else None
-        if fg is not None:  # 2.5D: the near layer (Depth Anything V2) moves a little more than the background
-            if move == "push":
-                frame.alpha_composite(self._crop(fg, cx, cy, z * (1.0 + 0.135 * x)))
-            else:
-                frame.alpha_composite(self._crop(fg, cx + 0.105 * (x - 0.5), cy, z * 1.03))
+        sign = -1.0 if seg.get("direction") == "left" else 1.0
+        fg = self._foreground(s["file"]) if clip is None and move != "dolly" else None
+        plate = self.cache.get(("plate", s["file"])) if fg is not None else None
+        base = clip if clip is not None else (plate if plate is not None else self._cover(s["file"], 1.08))
+        if move == "closeup":
+            cy *= 0.94
+        cam, near = camera_at(move, x, sign)
+        bx, by, bz = cam
+        frame = self._crop(base, cx + bx, cy + by, z * bz)
+        if move == "dolly":  # 3D: the camera tracks forward and turns slightly, so the frame shifts in depth
+            frame = self._dolly(frame, x)
+        if fg is not None:  # 2.5D: the near layer over a clean plate travels `near` times as far as the background,
+            # measured from the shot's midpoint, so both layers line up halfway through the shot
+            (mx, my, mz), _ = camera_at(move, 0.5, sign)
+            frame.alpha_composite(self._crop(fg, cx + mx + (bx - mx) * near, cy + my + (by - my) * near,
+                                             z * (mz + (bz - mz) * near)))
         if CONFIG.get("explainer_scene_grade", True) and seg.get("grade"):
             frame = self._graded(frame, seg["grade"])
         frame.alpha_composite(self._vignette())
@@ -2754,7 +2858,9 @@ def shot_manifest(segs: list[dict]) -> list[dict]:
     return out
 
 
-def write_reports(workdir: Path, report: dict, segs: list[dict]) -> None:
+def write_reports(workdir: Path, report: dict, segs: list[dict], plan: list[dict] | None = None) -> None:
+    if plan is not None:  # the explicit shot plan (owner camera brief 2026-11-28)
+        (workdir / "shot_plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False, default=str))
     (workdir / "visual_qa.json").write_text(json.dumps(report, indent=1, ensure_ascii=False, default=str))
     (workdir / "shot_manifest.json").write_text(json.dumps(shot_manifest(segs), indent=1, ensure_ascii=False,
                                                            default=str))
@@ -2803,7 +2909,7 @@ def build(story: dict, narration: dict, img_dir: Path, workdir: Path) -> Path:
             result = {"status": "unavailable", "model": "openai/whisper-base",
                       "reason": f"{type(exc).__name__}: {str(exc)[:220]}"}
         report["narration_check"] = story["narration_check"] = result
-    write_reports(workdir, report, segs)
+    write_reports(workdir, report, segs, shot_plan(story, segs, narration.get("words") or []))
     story["explainer_segments"] = [{"motion": s.get("motion"), "transition": s.get("transition")} for s in segs]
     import edit_memory
     edit_memory.record(story, segs, report["failures"])  # the editor learns: QA failures cost weight
