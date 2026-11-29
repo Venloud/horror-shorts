@@ -68,6 +68,7 @@ def _cf_call_log(r) -> None:
 def _cloudflare(prompt: str, seed: int, fixed_seed: bool = False) -> bytes:
     """fixed_seed=True would send the seed, but FLUX schnell on Workers AI has no seed input (400), so only with
     config cloudflare_seed; pose sets stay consistent through the word-for-word look + the same-character check."""
+    prompt = modest(prompt)
     acct = env("CLOUDFLARE_ACCOUNT_ID")
     token = env("CLOUDFLARE_API_TOKEN")
     body = {"prompt": prompt[:2000], "steps": int(CONFIG.get("image_steps", 4))}
@@ -152,6 +153,7 @@ def _hf_space(prompt: str, seed: int, width: int | None = None, height: int | No
     """Free fallback: FLUX.1-schnell on Hugging Face ZeroGPU Spaces (shares the daily GPU minutes with ai_motion)."""
     if _STATE["spaces_out"]:
         raise RuntimeError("free GPU Spaces out of quota for this run")
+    prompt = modest(prompt)
     from gradio_client import Client
     import ai_motion
     size = CONFIG.get("space_image_size", [576, 1024])
@@ -197,6 +199,7 @@ def _local_sd(prompt: str, seed: int) -> bytes:
     """Last resort, always available: SD-Turbo on the runner's CPU (512x896, 1-2 steps, no guidance).
     Stability AI Community License (free commercial use under $1M/yr revenue; register once with Stability)."""
     import torch
+    prompt = modest(prompt)
     budget = float(CONFIG.get("local_image_budget_minutes", 12)) * 60
     if _STATE["local_secs"] >= budget:
         _STATE["local_out"] = True
@@ -397,7 +400,32 @@ def _key(name: str) -> str:
 
 
 SHORT_STYLE = "single full-frame dark cinematic illustration, painterly"
-NEGATIVE = "comic page, multiple panels, panel grid, collage, split screen, text, letters, speech bubbles, watermark"
+NEGATIVE = ("comic page, multiple panels, panel grid, collage, split screen, text, letters, speech bubbles, watermark, "
+            "nudity, nude, naked, topless, bare breasts, bare buttocks, lingerie, underwear, bikini, thong, "
+            "cleavage, sexualized pose")
+# No-nudity guard (TikTok removed the Ciguapa video 2026-11-26 for near-nude AI figures, first warning). Every
+# prompt goes through modest() inside each image provider: sexual / nudity words are dropped, "naked" becomes
+# "clothed", and any prompt with a person or humanoid figure gets an explicit "fully clothed" right after its subject.
+_SEXY = re.compile(r"\b(seductive(?:ly)?|seductress|sensual(?:ly)?|sexy|sexual(?:ly)?|sexualized|erotic|"
+                   r"provocative(?:ly)?|alluring|voluptuous|curvaceous|busty|buxom|scantily[- ]clad|skimpy|"
+                   r"revealing|cleavage|lingerie|bikini|thong|underwear|panties|bra|nipples?|breasts?|buttocks|"
+                   r"bare[- ]breasted|bare[- ]chested|bare[- ]skinned|half[- ]naked|topless|bottomless|"
+                   r"in the nude|nudity|lustful|tempt(?:ress|ing)|bewitching beauty)\b", re.IGNORECASE)
+_NAKED = re.compile(r"\b(stark naked|naked|nude|unclothed|undressed|disrobed|without (?:any )?clothes)\b", re.IGNORECASE)
+_PERSON = re.compile(r"\b(wom[ae]n|m[ae]n|girls?|boys?|lady|ladies|person|people|figures?|she|her|he|him|wife|"
+                     r"husband|mother|father|child|children|maiden|witch|spirit|ghost|creature|humanoid|hunter|"
+                     r"villagers?|stranger|body|bodies|silhouette)\b", re.IGNORECASE)
+CLOTHED = "fully clothed in modest clothing"
+
+
+def modest(prompt: str) -> str:
+    """No-nudity guard for every image prompt (see _SEXY above)."""
+    text = _NAKED.sub("clothed", _SEXY.sub("", prompt or ""))
+    text = re.sub(r"\s+([,.;])", r"\1", re.sub(r"(,\s*){2,}", ", ", re.sub(r"\s{2,}", " ", text))).strip(" ,")
+    if _PERSON.search(text) and CLOTHED not in text:
+        head, sep, rest = text.partition(",")
+        text = f"{head}, {CLOTHED}{sep}{rest}" if sep else f"{text}, {CLOTHED}"
+    return text
 # Style words that make models draw page layouts. Only these phrases: a literal "panel" (an elevator's button panel,
 # a control panel) is part of the shot and must never be cut out of it.
 _PANEL_WORDS = re.compile(r"\b(graphic[- ]novels?|comic(?:[- ]book)?s?(?:[- ]panels?)?|multiple panels|panel grids?|"
@@ -876,6 +904,8 @@ Answer NO if: the main subject or action is different or missing; the setting cl
 (e.g. an airplane cabin when the request is outdoors, a factory when it asks for a hotel roof); it is several
 panels, a comic page, a collage or a split screen instead of one single frame; it shows garbled or fake text; or
 the anatomy is clearly broken (extra or missing limbs, merged or melted bodies, faces on the back of heads); or
+any person or figure is nude, topless, in underwear, lingerie or a bikini, shows bare breasts or bare buttocks, or is
+posed in a sexual way (even if the request describes a seductive spirit: this channel never shows nudity); or
 it shows a person, face or figure the request does not ask for (an extra figure changes the story: mud falling
 from a shovel must not become a long-haired figure in the mud).
 NEVER answer NO for small details: the moon's phase, the exact hand or finger pose, a small prop, a colour.
@@ -896,7 +926,7 @@ YES
 NO: <reason in 2-5 words>
 Answer NO only if: the main subject or setting is clearly different (e.g. a flag when a water tank was asked for);
 it shows readable or garbled text, a logo or a watermark as a main element (a document, report, form, sign or page
-of text as the main subject counts); a real person's face is clearly visible in close-up; the request says NO
+of text as the main subject counts); a real person's face is clearly visible in close-up; any person is nude, topless or in underwear/swimwear; the request says NO
 PERSON and a person is the main subject (small, far-away or out-of-focus people are fine); the request gives a
 STORY SETTING and the frame's setting or era clearly doesn't fit it (e.g. a modern luxury living room for a 2013
 coroner scene, a sunny beach for a snowy forest, a sci-fi lab for a 1920s farm); or the frame itself is visibly cut into separate pictures by straight borders (a split screen).
