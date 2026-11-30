@@ -6523,5 +6523,88 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-11-30_0902",
+    "story_id": "f83b0cfb40ae",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Possessing Spirit Known As Dybbuk",
+    "premise": "A dislocated soul of a dead person possesses the body of a living host to seek rectification.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Dybbuk",
+    "source": null,
+    "prompt_file": null,
+    "setting": "Sixteenth-century Safed and traditional Jewish communities",
+    "threat": "A malicious possessing spirit seeking rectification or vengeance",
+    "twist": "Rabbis used ritual adjurations and public questioning to compel the wandering spirit to confess.",
+    "score": null,
+    "seconds": 37.5,
+    "hook_style": "you_pov",
+    "length_variant": "40s",
+    "video_seconds": 40.9,
+    "voice_speed": 1.2,
+    "narrator_voice": "am_adam",
+    "writer": "gemini (gemini-3.5-flash-lite)",
+    "media_ids": [],
+    "visual_mode": "analog",
+    "render_style": "classic",
+    "set_builder": "6 sets",
+    "cast_builder": "1 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 0,
+      "ai": 15
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 71,
+    "visuals": {
+      "distinct": 16,
+      "longest_s": 4.2,
+      "longest_share": 0.102,
+      "longest_name": "scene_07a.png"
+    },
+    "yt_title": "When A Dybbuk Enters Your Living Host | Jewish Folklore #shorts",
+    "hashtags": [
+      "dybbuk",
+      "safed",
+      "folklore",
+      "supernatural"
+    ],
+    "yt_tags": [
+      "dybbuk",
+      "dybbuk possession",
+      "dybbuk legend",
+      "safed folklore",
+      "jewish folklore",
+      "dybbuk spirit",
+      "possessed by a dybbuk",
+      "dybbuk exorcism",
+      "sixteenth century folklore",
+      "sinner soul possession",
+      "dybbuk history",
+      "traditional dybbuk accounts",
+      "scary legend",
+      "folklore",
+      "creepy legend"
+    ],
+    "opening": "You speak in another voice when a dybbuk enters your living host.",
+    "music_file": "km_darkest_child.mp3",
+    "buffered": "2026-11-30_0902",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
