@@ -60,6 +60,7 @@
     896
   ],
   "local_image_steps": 2,
+  "prompt_director": true,
   "horde_enabled": true,
   "horde_image_max": 8,
   "horde_timeout_seconds": 300,

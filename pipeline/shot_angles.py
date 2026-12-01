@@ -10,7 +10,7 @@ ANGLES = {
     "low": "low angle shot looking up, looming over the viewer",
     "high": "high angle shot looking down, the figure small and vulnerable",
     "closeup": "extreme close-up, filling the frame",
-    "ots": "over-the-shoulder shot from behind a figure, looking at what they see",
+    "ots": "shot past a dark foreground silhouette at the frame edge, looking toward what they see",
     "pov": "point-of-view shot through the character's eyes",
     "medium": "medium shot at eye level",
     "wide": "wide shot, figure in the middle distance",
