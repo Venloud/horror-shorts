@@ -469,5 +469,6 @@
   "voice_note": "2026-11-30 owner picked #12: am_liam + am_puck blended 50/50 (Kokoro averages comma-separated voices), humanized delivery, pace control to voice_target_wpm 155.",
   "voice_humanize": true,
   "voice_target_wpm": 145,
-  "voice_previous": ""
+  "voice_previous": "",
+  "voice_finish": "equalizer=f=160:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2,highshelf=f=9000:g=-2,aecho=0.8:0.5:18|31:0.12|0.07"
 }

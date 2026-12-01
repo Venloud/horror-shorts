@@ -59,6 +59,13 @@ THE CHANNEL'S PATTERN (studied line by line from its 9 best reels; copy the patt
   your first solo").
 - Always "you" (the student pilot); the instructor is "your instructor".
 
+DELIVERY TAGS (like ElevenLabs audio tags; the narrator performs them, viewers never see them). Use them SPARINGLY,
+only where a real narrator would change delivery, at most 1 per scene:
+  tone [excited] [curious] [serious] [warm] at the start of a line; pace [slow] [fast]; volume [louder] [softer];
+  pauses [short pause] [pause] [long pause] (also mid-sentence, e.g. "And the crazy part? [pause] This is only the
+  beginning."); sounds [sigh] [breath]; *word* = the one word to stress.
+  Example: "[serious] Things can go wrong *really* fast."
+
 STRUCTURE
 - 6 to 9 scenes, {words} words of narration in total.
 - Exactly ONE scene is the lesson card: its "board_title" (max 6 words) and "board_items" (2 to 5 items, max 4
@@ -120,6 +127,12 @@ def lesson_story(history: list[dict], api_key: str, sfx_list: str) -> dict:
 def finish(story: dict, item: dict, facts: str = "") -> dict:
     """Fixed cast + places (whatever the model returned), the mode tags, and at most one valid lesson card."""
     story["characters"] = [dict(c) for c in CAST]
+    import voice
+    for sc in story.get("scenes") or []:  # the tagged line is for the voice; captions and checks get clean words
+        raw = sc.get("narration", "")
+        clean = voice.strip_tags(raw)
+        if clean != raw:
+            sc["voice_text"], sc["narration"] = raw, clean
     story["locations"] = [dict(l) for l in LOCATIONS]
     names = {l["name"] for l in LOCATIONS}
     story.update({"mode": "lesson", "lesson": item["title"], "subgenre": f"pilot lesson ({item.get('level', '')})",
