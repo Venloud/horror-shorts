@@ -172,11 +172,11 @@ def _sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-EMOTIONS = {  # pitch factor (tone), speed factor (pace), gain dB (volume)
-    "excited": (1.045, 1.03, 1.8),   # the hook, a win ("you're flying")
-    "curious": (1.03, 1.0, 0.8),     # questions
-    "serious": (0.965, 0.94, 0.4),   # danger, rules, safety
-    "warm": (0.985, 0.95, -0.6),     # the closing line
+EMOTIONS = {  # pitch factor (tone), speed factor (pace), gain dB (volume). Owner 2026-11-30: never slower or lower
+    "excited": (1.04, 1.04, 1.8),    # than the voice itself (stretching / lowering sounded like a tape slowing down)
+    "curious": (1.025, 1.02, 0.8),
+    "serious": (1.0, 0.99, 0.6),
+    "warm": (1.0, 1.0, -0.3),
     "neutral": (1.0, 1.0, 0.0),
 }
 _SERIOUS = re.compile(r"\b(danger\w*|careful|never|emergency|wrong|crash\w*|stall\w*|fatal|scary|must|"
@@ -234,11 +234,11 @@ def _line_plan(line: str, k: int, rng, base: float, tags: dict | None = None, la
         else "warm" if last or re.search(r"\bfollow for\b", line, re.IGNORECASE)
         else "serious" if _SERIOUS.search(line) else "neutral")
     pitch, pace, gain = EMOTIONS[emotion]
-    speed = base * pace * float(rng.uniform(0.98, 1.02))
+    speed = base * pace * float(rng.uniform(0.99, 1.03))
     gain_db = gain + float(rng.uniform(-0.8, 0.5))
-    if n <= 5 and k:  # short punch line: slower, a little louder
-        speed, gain_db = speed * 0.94, gain_db + 0.8
-    return {"speed": round(speed, 3), "pitch": round(pitch * float(rng.uniform(0.995, 1.005)), 4),
+    if n <= 5 and k:  # short punch line: a little louder (no slow-down)
+        gain_db += 0.8
+    return {"speed": round(speed, 3), "pitch": round(max(1.0, pitch * float(rng.uniform(0.997, 1.006))), 4),
             "gain_db": round(gain_db, 2), "question": line.endswith("?"), "words": n, "emotion": emotion,
             "emphasis": tags.get("emphasis") or _emphasis_word(line), "pause": bool(tags.get("pause"))}
 
@@ -289,14 +289,14 @@ def _shape(audio, plan: dict):
     g = 10 ** (plan.get("gain_db", 0.0) / 20)
     env = np.ones(len(audio), dtype=np.float32)
     if not plan.get("question") and len(audio) > SR // 2:
-        k = len(audio) // 3
-        env[-k:] = np.linspace(1.0, 10 ** (-1.8 / 20), k, dtype=np.float32)
+        k = len(audio) // 5
+        env[-k:] = np.linspace(1.0, 10 ** (-0.7 / 20), k, dtype=np.float32)
     return (audio * env * g).astype(np.float32)
 
 
 def _pause_after(line: str, nxt: str, rng) -> float:
     end = line.rstrip("\"')]")[-1:] if line else "."
-    base = {"?": 0.42, "!": 0.32, "…": 0.45, ":": 0.34}.get(end, 0.27)
+    base = {"?": 0.34, "!": 0.26, "…": 0.36, ":": 0.28}.get(end, 0.22)
     if _REVEAL.match(nxt or ""):  # a beat before the turn / the answer
         base += 0.12
     if len(line.split()) <= 4:  # let a punch line land

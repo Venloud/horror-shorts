@@ -264,7 +264,7 @@
   "voice_test_pool": [
     "am_liam"
   ],
-  "voice_speed": 0.85,
+  "voice_speed": 0.95,
   "voice_lang": "a",
   "caption_font": "Anton",
   "caption_font_file": "assets/fonts/Anton-Regular.ttf",

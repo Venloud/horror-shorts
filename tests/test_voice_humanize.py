@@ -28,7 +28,7 @@ class Humanize(unittest.TestCase):
         punch = voice._line_plan("It's called wake turbulence.", 3, rng, 1.0)
         self.assertEqual(hook["emotion"], "excited")
         self.assertGreater(hook["pitch"], 1.0)
-        self.assertLess(punch["speed"], 1.0)
+        self.assertGreater(punch["gain_db"], -0.5)
         self.assertEqual(punch["emphasis"].lower(), "wake")
 
     def test_tags_and_emotions(self):
@@ -53,7 +53,7 @@ class Humanize(unittest.TestCase):
 
     def test_statement_falls_question_does_not(self):
         a = np.ones(voice.SR, np.float32)
-        self.assertLess(voice._shape(a, {"gain_db": 0, "question": False})[-1], 0.9)
+        self.assertLess(voice._shape(a, {"gain_db": 0, "question": False})[-1], 0.95)
         self.assertAlmostEqual(float(voice._shape(a, {"gain_db": 0, "question": True})[-1]), 1.0, places=3)
 
 
