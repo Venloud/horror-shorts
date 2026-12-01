@@ -56,6 +56,23 @@ _PIPE = {}
 
 
 def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
+    """Voice the story. With config voice_target_wpm (owner 2026-11-30: human narration pace, ~150-160 words a
+    minute including pauses) and no speed forced by the caller, the first take is measured and, if it is more than
+    4% off, voiced once more at a corrected speed."""
+    narr = _narrate_once(story, outdir, speed)
+    target = CONFIG.get("voice_target_wpm")
+    if target and speed is None and narr["duration"] > 5:
+        wpm = len(narr["words"]) / narr["duration"] * 60
+        if abs(wpm / float(target) - 1) > 0.04:
+            new = round(min(1.25, max(0.75, narr["speed"] * float(target) / wpm)), 3)
+            log(f"Pace {wpm:.0f} wpm vs target {target}: re-voicing at speed {new}")
+            narr = _narrate_once(story, outdir, new)
+        narr["wpm"] = round(len(narr["words"]) / narr["duration"] * 60)
+        log(f"Pace: {narr['wpm']} words per minute")
+    return narr
+
+
+def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict:
     from kokoro import KPipeline  # heavy import, keep local
 
     if "pipe" not in _PIPE:  # re-voicing at another speed reuses the loaded model
@@ -88,7 +105,8 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     for i, scene in enumerate(story["scenes"]):
         text = _clean(scene["narration"])
         scene_start = t
-        lines = _sentences(text) if human else [text]
+        nxt_scene = story["scenes"][i + 1]["narration"] if i + 1 < len(story["scenes"]) else ""
+        lines = _groups(_sentences(text)) if human else [text]
         for li, line in enumerate(lines):
           line, tags = _read_tags(line) if human else (line, {})
           if not line:
@@ -136,8 +154,9 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
             t += dur
           if human:
               last = i == len(story["scenes"]) - 1 and li == len(lines) - 1
-              nxt = lines[li + 1] if li + 1 < len(lines) else ""
-              pause = 0.0 if last else _pause_after(line, nxt, rng) + (0.3 if plan.get("pause") else 0.0)
+              nxt = lines[li + 1] if li + 1 < len(lines) else (_sentences(_clean(nxt_scene)) or [""])[0]
+              pause = 0.0 if last else _pause_after(line, nxt, rng, scene_end=li + 1 == len(lines)) + (
+                  0.3 if plan.get("pause") else 0.0)
               pieces.append(np.zeros(int(pause * SR), dtype=np.float32))
               t += pause
           k_global += 1
@@ -294,14 +313,53 @@ def _shape(audio, plan: dict):
     return (audio * env * g).astype(np.float32)
 
 
-def _pause_after(line: str, nxt: str, rng) -> float:
-    end = line.rstrip("\"')]")[-1:] if line else "."
-    base = {"?": 0.34, "!": 0.26, "…": 0.36, ":": 0.28}.get(end, 0.22)
-    if _REVEAL.match(nxt or ""):  # a beat before the turn / the answer
-        base += 0.12
-    if len(line.split()) <= 4:  # let a punch line land
-        base += 0.08
-    return round(base + float(rng.uniform(-0.05, 0.06)), 3)
+_TURN = re.compile(r"^(here's|here is|it's called|that's why|remember|the trick|wait|turns out)\b", re.IGNORECASE)
+_JOIN = re.compile(r"^(but|so|then|and|now|because|until|before you know it|suddenly)\b", re.IGNORECASE)
+_FACT = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand|feet|miles|knots|"
+                   r"percent|called|means|rule|always|never|must)\b", re.IGNORECASE)
+
+
+def _boundary(line: str, nxt: str) -> tuple[str, float]:
+    """How a speaker moves from one sentence to the next (owner 2026-11-30: not a stop after every sentence).
+    answer  - a question the next line answers: wait as if for the viewer's reply
+    process - a fact, number, definition or punch line: let it land
+    beat    - a turn ("But...", "Here's...", "It's called..."): a short breath of a pause
+    flow    - the same thought continues: read straight on, no stop"""
+    if not nxt:
+        return "beat", 0.25
+    end = line.rstrip("\"')]")[-1:]
+    n_next = len(nxt.split())
+    if end == "?" and not nxt.rstrip().endswith("?"):
+        return ("answer", 0.62) if n_next <= 10 else ("beat", 0.3)
+    if _JOIN.match(nxt) and not line.endswith("?"):  # "...say. But the moment..." runs straight on
+        return "flow", 0.0
+    if len(line.split()) <= 5:
+        return "process", 0.36
+    if _TURN.match(nxt):
+        return "beat", 0.16
+    if _FACT.search(line) and n_next >= 4:
+        return "process", 0.34
+    return "flow", 0.0
+
+
+def _groups(sentences: list[str]) -> list[str]:
+    """Sentences that flow into each other are voiced together, in one breath (the voice keeps its intonation
+    across them); a new group starts only where a real pause belongs."""
+    out: list[str] = []
+    for s_ in sentences:
+        if out and _boundary(_sentences(out[-1])[-1], s_)[0] == "flow":
+            out[-1] = f"{out[-1]} {s_}"
+        else:
+            out.append(s_)
+    return out
+
+
+def _pause_after(line: str, nxt: str, rng, scene_end: bool = False) -> float:
+    last = (_sentences(line) or [line])[-1]
+    kind, sec = _boundary(last, (_sentences(nxt) or [""])[0])
+    if kind == "flow":
+        sec = 0.1 if scene_end else 0.04  # a scene cut still needs a breath
+    return round(max(0.0, sec + float(rng.uniform(-0.04, 0.05))), 3)
 
 
 def _breath(rng):
