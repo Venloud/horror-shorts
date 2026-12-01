@@ -44,11 +44,23 @@ class Humanize(unittest.TestCase):
     def test_tags_and_emotions(self):
         line, tags = voice._read_tags("[serious] Never fly *behind* a heavy jet. [pause]")
         self.assertEqual(line, "Never fly behind a heavy jet.")
-        self.assertEqual(tags, {"emotion": "serious", "emphasis": "behind", "pause": True})
+        self.assertEqual(tags, {"emotion": "serious", "emphasis": "behind", "pause_s": 0.35})
         rng = np.random.default_rng(1)
         self.assertEqual(voice._line_plan("Ever wonder why?", 2, rng, 1.0)["emotion"], "curious")
         self.assertEqual(voice._line_plan("That can be extremely dangerous near the ground.", 2, rng, 1.0)["emotion"],
                          "serious")
+
+    def test_elevenlabs_style_tags(self):
+        self.assertEqual(voice.strip_tags("[serious] Things go wrong *really* fast. [long pause]"),
+                         "Things go wrong really fast.")
+        self.assertEqual(voice._sentences("And the crazy part? [pause] This is only the beginning."),
+                         ["And the crazy part? [pause]", "This is only the beginning."])
+        self.assertEqual(voice._sentences("Wait for it [pause] there."), ["Wait for it [pause]", "there."])
+        line, tags = voice._read_tags("[sigh] [slow] [softer] You forget everything.")
+        self.assertEqual(line, "You forget everything.")
+        self.assertEqual((tags["sound"], tags["speed"], tags["gain"]), ("sigh", 0.9, -2.5))
+        rng = np.random.default_rng(3)
+        self.assertGreater(len(voice._breath(rng, sigh=True)), len(voice._breath(rng)))
 
     def test_tone_keeps_word_times_in_step(self):
         a = np.ones(24000, np.float32)

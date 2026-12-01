@@ -115,9 +115,9 @@ def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict
     delivery: list[dict] = []
 
     for i, scene in enumerate(story["scenes"]):
-        text = _clean(scene["narration"])
+        text = _clean(scene.get("voice_text") or scene["narration"]) if human else _clean(scene["narration"])
         scene_start = t
-        nxt_scene = story["scenes"][i + 1]["narration"] if i + 1 < len(story["scenes"]) else ""
+        nxt_scene = strip_tags(story["scenes"][i + 1]["narration"]) if i + 1 < len(story["scenes"]) else ""
         lines = _groups(_sentences(text)) if human else [text]
         for li, line in enumerate(lines):
           line, tags = _read_tags(line) if human else (line, {})
@@ -128,7 +128,12 @@ def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict
           if human:
               delivery.append({"line": line, **{k: plan[k] for k in ("emotion", "pitch", "speed", "gain_db",
                                                                       "emphasis")}})
-          if human and k_global and since_breath >= 3 and len(line.split()) >= 10:
+          if human and tags.get("sound"):  # [sigh] / [breath] / [inhale] from the script
+              snd = _breath(rng, sigh=tags["sound"] == "sigh")
+              pieces.append(snd)
+              t += len(snd) / SR
+              since_breath = 0
+          elif human and k_global and since_breath >= 3 and len(line.split()) >= 10:
               br = _breath(rng)  # a soft inhale before a long line, never two lines in a row
               pieces.append(br)
               t += len(br) / SR
@@ -168,7 +173,7 @@ def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict
               last = i == len(story["scenes"]) - 1 and li == len(lines) - 1
               nxt = lines[li + 1] if li + 1 < len(lines) else (_sentences(_clean(nxt_scene)) or [""])[0]
               pause = 0.0 if last else _pause_after(line, nxt, rng, scene_end=li + 1 == len(lines)) + (
-                  0.3 if plan.get("pause") else 0.0)
+                  plan.get("pause_s", 0.0))
               pieces.append(np.zeros(int(pause * SR), dtype=np.float32))
               t += pause
           k_global += 1
@@ -182,6 +187,16 @@ def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict
     wav = wav / peak * 0.9
     path = outdir / "narration.wav"
     sf.write(path, wav, SR)
+    finish = CONFIG.get("voice_finish")
+    if finish:  # owner 2026-11-30 "level 1": warmth + small room, never vibrato
+        import subprocess
+        tmp = path.with_name("narration_finish.wav")
+        try:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af", finish, "-ar", str(SR), "-ac", "1",
+                            str(tmp)], check=True)
+            tmp.replace(path)
+        except Exception as e:  # noqa: BLE001  the plain voice is still fine
+            log(f"Voice finish skipped ({str(e)[:120]})")
     log(f"Narration: {t:.1f}s at speed {speed:.2f}, {len(words)} words timed")
     if delivery:
         story["voice_delivery"] = delivery  # the per-line tone plan, for review
@@ -199,8 +214,18 @@ _REVEAL = re.compile(r"^(it's called|here's|but|then|and the|now|so|that's why|r
 
 
 def _sentences(text: str) -> list[str]:
-    parts = re.findall(r"[^.!?…]+(?:[.!?…]+[\"')\]]*|$)", text)
-    return [p.strip() for p in parts if p.strip()]
+    text = _PAUSE_TAG.sub(lambda m: m.group(0) + "\n", text or "")  # a pause tag ends the piece there
+    out = []
+    for chunk in text.split("\n"):
+        parts = re.findall(r"[^.!?…]+(?:[.!?…]+[\"')\]]*|$)", chunk)
+        out += [p.strip() for p in parts if p.strip()]
+    merged: list[str] = []
+    for p_ in out:  # a lone tag (e.g. "[pause]" right after a full stop) belongs to the piece before it
+        if merged and not strip_tags(p_):
+            merged[-1] = f"{merged[-1]} {p_}"
+        else:
+            merged.append(p_)
+    return merged
 
 
 EMOTIONS = {  # pitch factor (tone), speed factor (pace), gain dB (volume). Owner 2026-11-30: never slower or lower
@@ -215,23 +240,48 @@ _SERIOUS = re.compile(r"\b(danger\w*|careful|never|emergency|wrong|crash\w*|stal
 _EXCITED = re.compile(r"\b(finally|you're flying|amazing|first solo|hooked|cleared for|made it|congrat\w*)\b",
                       re.IGNORECASE)
 _TAG = re.compile(r"\[(excited|curious|serious|warm|neutral)\]", re.IGNORECASE)
+# ElevenLabs-style audio tags (owner 2026-11-30). Kokoro has no real acting, so each tag maps to what we can do:
+#   tone      [excited] [curious] [serious] [warm] [neutral]
+#   pace      [slow] [fast]                 volume  [louder] [softer]
+#   pauses    [short pause] [pause] [beat] [long pause]  (mid-sentence too: the line is cut there)
+#   sounds    [sigh] [breath] [inhale]      stress  *word*
+PAUSES = {"short pause": 0.18, "pause": 0.35, "beat": 0.35, "long pause": 0.7}
+_PAUSE_TAG = re.compile(r"\[(short pause|long pause|pause|beat)\]", re.IGNORECASE)
+_ALL_TAGS = re.compile(r"\[(?:excited|curious|serious|warm|neutral|slow|fast|louder|softer|short pause|long pause|"
+                       r"pause|beat|sigh|breath|inhale|laughs?|chuckles?|whispers?)\]", re.IGNORECASE)
+
+
+def strip_tags(text: str) -> str:
+    """The spoken words without any delivery tag or *stress* mark (captions, word counts, checks)."""
+    text = _ALL_TAGS.sub("", text or "")
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _read_tags(line: str) -> tuple[str, dict]:
-    """Optional script tags: [excited]/[curious]/[serious]/[warm]/[neutral] set the line's tone, *word* marks
-    the word to stress, [pause] adds a beat. Tags are removed before the voice reads the line."""
-    tags = {}
+    """Tags of one line -> (clean line, {emotion, emphasis, pause_s, speed, gain, sound})."""
+    tags: dict = {}
     m = _TAG.search(line)
     if m:
         tags["emotion"] = m.group(1).lower()
     e = re.search(r"\*([^*]+)\*", line)
     if e:
         tags["emphasis"] = e.group(1).strip()
-    if re.search(r"\[(pause|beat)\]", line, re.IGNORECASE):
-        tags["pause"] = True
-    clean = re.sub(r"\[(?:excited|curious|serious|warm|neutral|pause|beat)\]", "", line, flags=re.IGNORECASE)
-    clean = re.sub(r"\*([^*]+)\*", r"\1", clean)
-    return re.sub(r"\s+", " ", clean).strip(), tags
+    pz = _PAUSE_TAG.findall(line)
+    if pz:
+        tags["pause_s"] = max(PAUSES[x.lower()] for x in pz)
+    if re.search(r"\[slow\]", line, re.IGNORECASE):
+        tags["speed"] = 0.9
+    if re.search(r"\[fast\]", line, re.IGNORECASE):
+        tags["speed"] = 1.08
+    if re.search(r"\[louder\]", line, re.IGNORECASE):
+        tags["gain"] = 2.0
+    if re.search(r"\[softer\]", line, re.IGNORECASE):
+        tags["gain"] = -2.5
+    snd = re.search(r"\[(sigh|breath|inhale)\]", line, re.IGNORECASE)
+    if snd:
+        tags["sound"] = "sigh" if snd.group(1).lower() == "sigh" else "breath"
+    return strip_tags(line), tags
 
 
 _STOP = set("a an the and or but so to of in on at for with is are was were be it its this that you your i we "
@@ -269,9 +319,11 @@ def _line_plan(line: str, k: int, rng, base: float, tags: dict | None = None, la
     gain_db = gain + float(rng.uniform(-0.8, 0.5))
     if n <= 5 and k:  # short punch line: a little louder (no slow-down)
         gain_db += 0.8
+    speed *= tags.get("speed", 1.0)
+    gain_db += tags.get("gain", 0.0)
     return {"speed": round(speed, 3), "pitch": 1.0,
             "gain_db": round(gain_db, 2), "question": line.endswith("?"), "words": n, "emotion": emotion,
-            "emphasis": tags.get("emphasis") or _emphasis_word(line), "pause": bool(tags.get("pause"))}
+            "emphasis": tags.get("emphasis") or _emphasis_word(line), "pause_s": tags.get("pause_s", 0.0)}
 
 
 def _tone(audio, words: list[dict], t0: float, pitch: float):
@@ -360,7 +412,8 @@ def _groups(sentences: list[str]) -> list[str]:
     across them); a new group starts only where a real pause belongs."""
     out: list[str] = []
     for s_ in sentences:
-        if out and _boundary(_sentences(out[-1])[-1], s_)[0] == "flow":
+        if out and not _PAUSE_TAG.search(out[-1]) and not re.search(r"\[(sigh|breath|inhale)\]", s_, re.I) \
+                and _boundary(strip_tags(_sentences(out[-1])[-1]), strip_tags(s_))[0] == "flow":
             out[-1] = f"{out[-1]} {s_}"
         else:
             out.append(s_)
@@ -368,21 +421,25 @@ def _groups(sentences: list[str]) -> list[str]:
 
 
 def _pause_after(line: str, nxt: str, rng, scene_end: bool = False) -> float:
-    last = (_sentences(line) or [line])[-1]
-    kind, sec = _boundary(last, (_sentences(nxt) or [""])[0])
+    last = strip_tags((_sentences(line) or [line])[-1])
+    kind, sec = _boundary(last, strip_tags((_sentences(nxt) or [""])[0]))
     if kind == "flow":
         sec = 0.1 if scene_end else 0.04  # a scene cut still needs a breath
     return round(max(0.0, sec + float(rng.uniform(-0.04, 0.05))), 3)
 
 
-def _breath(rng):
-    """A soft synthetic inhale (shaped band-limited noise, about -32 dB under the voice peak), 0.22-0.3 s."""
-    n = int(float(rng.uniform(0.22, 0.30)) * SR)
+def _breath(rng, sigh: bool = False):
+    """A soft synthetic inhale (shaped band-limited noise, about -32 dB under the voice peak), 0.22-0.3 s;
+    sigh=True: a longer, lower, slightly louder exhale (0.5-0.65 s)."""
+    n = int(float(rng.uniform(0.5, 0.65) if sigh else rng.uniform(0.22, 0.30)) * SR)
     noise = rng.standard_normal(n).astype(np.float32)
     spec = np.fft.rfft(noise)
     f = np.fft.rfftfreq(n, 1 / SR)
-    spec *= ((f > 400) & (f < 3500)) * (1 / np.sqrt(np.maximum(f, 1) / 400))
+    hi = 2200 if sigh else 3500
+    spec *= ((f > 250) & (f < hi)) * (1 / np.sqrt(np.maximum(f, 1) / 300))
     x = np.fft.irfft(spec, n).astype(np.float32)
     x /= (np.max(np.abs(x)) or 1.0)
-    env = np.sin(np.linspace(0, np.pi, n)) ** 1.5
-    return (x * env * 0.03).astype(np.float32)
+    env = np.sin(np.linspace(0, np.pi, n)) ** (1.2 if sigh else 1.5)
+    if sigh:  # an exhale fades out slowly
+        env *= np.linspace(1.0, 0.35, n)
+    return (x * env * (0.045 if sigh else 0.03)).astype(np.float32)
