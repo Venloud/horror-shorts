@@ -264,7 +264,7 @@
   "voice_test_pool": [
     "am_liam,am_puck"
   ],
-  "voice_speed": 0.95,
+  "voice_speed": 0.88,
   "voice_lang": "a",
   "caption_font": "Anton",
   "caption_font_file": "assets/fonts/Anton-Regular.ttf",
@@ -468,7 +468,8 @@
   "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here.",
   "voice_note": "2026-11-30 owner picked #12: am_liam + am_puck blended 50/50 (Kokoro averages comma-separated voices), humanized delivery, pace control to voice_target_wpm 155.",
   "voice_humanize": true,
-  "voice_target_wpm": 145,
+  "voice_target_wpm": 155,
   "voice_previous": "",
-  "voice_finish": "equalizer=f=160:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2,highshelf=f=9000:g=-2,aecho=0.8:0.5:18|31:0.12|0.07"
+  "voice_finish": "equalizer=f=160:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2,highshelf=f=9000:g=-2,aecho=0.8:0.5:18|31:0.12|0.07,acompressor=threshold=0.125:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-14:TP=-1.2:LRA=7,alimiter=limit=0.89",
+  "voice_one_take": true
 }
