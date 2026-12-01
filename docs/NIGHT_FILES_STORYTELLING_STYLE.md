@@ -169,3 +169,28 @@ Analytics are diagnostic context, not a writing formula: average view duration i
 - Stronger: “Then the flight reached the stretch of ocean where contact was lost.”
 
 This guide is writing guidance, not source evidence. Never use it to add facts to a story.
+
+## What the top competitor Shorts do (study, owner request November 30, 2026)
+
+Source: the 14 most-viewed Shorts of MrBallen, Scary Interesting and Mr Nightmare (1.4M to 8.3M views each), read from
+their transcripts (study tool: homebeacon\tools\competitor-study). Measured, not guessed:
+
+1. **Time, place and person in the first sentence.** 13 of 14 say a year or date, an age and a name or role in the
+   first five seconds; the first number lands within 0.2 to 2.4 s. "In 1984, 19-year-old Timothy Molnar was living at
+   home with his parents in Daytona Beach, Florida." "On August 6th, 2011, a 32-year-old seafood vendor named Karla
+   Flores stepped out the front door." No teaser, no question, no "Did you know": the story simply starts.
+2. **An ordinary day first, told with oddly specific everyday details** (a brand-new yellow Camaro, the leftover sweet
+   and sour pork, a Mountain Dew at a picnic table). Those details make it real and make the viewer picture it.
+3. **Then ONE thing is off** ("he notices something odd about this lamp", "something about it was off, it almost
+   looked fake"), said plainly, and each next beat makes it stranger.
+4. **Spoken, not written.** "There's this dude...", "this guy", short quoted lines of what people said or thought
+   ("He's like, 'Okay, I don't know what this is about.'"). Past tense for the setup, present tense allowed when the
+   moment gets close.
+5. **Almost no questions to the viewer** (0-1 in most). Tension comes from what happens next, not from asking.
+6. **Fast and dense:** 200-275 spoken words a minute, no filler, no recap.
+7. **Titles:** one word in capitals and a superlative ("The STRANGEST Missing Persons Case Ever!", "The WEIRDEST
+   Medical Case In History"), or a personal-stakes line ("How This One Small Thing RUINED His Life").
+
+Apply to every Night Files script: open with date + age + name/role + place in sentence one, start inside an ordinary
+moment with two concrete everyday details, name the one odd thing plainly, escalate, and use at most one viewer
+question. These lessons never override the truth rules: only facts the sources support.
