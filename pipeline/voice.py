@@ -420,7 +420,7 @@ def _boundary(line: str, nxt: str) -> tuple[str, float]:
     end = line.rstrip("\"')]")[-1:]
     n_next = len(nxt.split())
     if end == "?" and not nxt.rstrip().endswith("?"):
-        return ("answer", 0.5) if n_next <= 10 else ("beat", 0.24)
+        return ("answer", 0.48) if n_next <= 10 else ("beat", 0.24)  # measured gap ~0.8 s, like the reference
     if _JOIN.match(nxt) and not line.endswith("?"):  # "...say. But the moment..." runs straight on
         return "flow", 0.0
     if len(line.split()) <= 5:
@@ -579,6 +579,17 @@ def _narrate_flow(story: dict, outdir: Path, speed: float | None = None) -> dict
             cursor_t += len(snd) / SR
         _ramp_gain(seg, 0, len(seg), 10 ** (plan.get("gain_db", 0.0) / 20))
         my_words = [dict(w) for w in words[first[k]:last[k] + 1]]
+        # owner 2026-11-30 (waveform vs the reference): a person's loudness rises and falls word by word - a softer
+        # start, a lift through the middle, a lighter end, and every word a little different
+        nw = len(my_words)
+        for j, w in enumerate(my_words):
+            x = j / max(1, nw - 1)
+            arc = -2.5 * (1 - x) ** 3 + 1.0 * np.sin(np.pi * x) - 4.0 * x ** 3  # dB: soft in, lift, tapering out (like the reference)
+            g_db = arc + float(rng.normal(0, 1.3))
+            a = int((w["start"] - seg_t0) * SR)
+            b = int((w["end"] - seg_t0) * SR)
+            if 0 <= a < b <= len(seg):
+                _ramp_gain(seg, a, b, 10 ** (g_db / 20), ramp=360)
         # stress one word: +2.5 dB on it and a 60 ms beat before it
         target = plan.get("emphasis")
         if target:
@@ -600,7 +611,8 @@ def _narrate_flow(story: dict, outdir: Path, speed: float | None = None) -> dict
             if kind == "flow":
                 want = 0.14 if pieces[nxt]["scene"] != pc["scene"] else max(0.08, min(natural, 0.12))
             scale = float(story.get("_pause_scale", 1.0))
-            want = max(0.03, (want + float(rng.uniform(-0.03, 0.04))) * (scale if kind != "flow" else 1.0))                 + plan.get("pause_s", 0.0)
+            want = max(0.03, (want + float(rng.uniform(-0.03, 0.04))) * (scale if kind != "flow" else 1.0),
+                       plan.get("pause_s", 0.0))  # a tagged pause sets the length, it never stacks on top
             half = natural / 2  # the cut sits mid-gap: this segment ends with half the natural gap
             tail_keep = int(min(half, want / 2) * SR)
             speech_end = int((gap_a - seg_t0) * SR) + (int(0.06 * SR) if target else 0)
