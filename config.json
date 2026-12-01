@@ -60,6 +60,9 @@
     896
   ],
   "local_image_steps": 2,
+  "horde_enabled": true,
+  "horde_image_max": 8,
+  "horde_timeout_seconds": 300,
   "local_image_budget_minutes": 12,
   "local_image_max": 6,
   "space_images_max": 12,
