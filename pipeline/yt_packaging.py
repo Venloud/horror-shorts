@@ -26,9 +26,11 @@ NICHE = {
              "unsolved", "strangehistory", "heist"],
     "fiction": ["scarystories", "horrorstory", "creepypasta", "shortstory", "thriller", "scary", "creepy",
                 "horrorstories"],
+    "lesson": ["aviation", "pilot", "pilotlife", "flighttraining", "studentpilot", "flightschool", "avgeek",
+               "pilottraining", "learntofly", "airlinepilot"],
 }
 NICHE_DEFAULT = {"lore": ["folklore", "scarystories"], "true": ["truecrime", "unsolvedmysteries"],
-                 "fiction": ["scarystories", "horrorstory"]}
+                 "fiction": ["scarystories", "horrorstory"], "lesson": ["aviation", "pilotlife"]}
 BANNED = {"fyp", "foryou", "foryoupage", "fy", "viral", "trending", "xyzbca", "tiktok", "explore", "blowthisup",
           "goviral", "shorts", "youtube", "youtubeshorts", "follow", "like", "subscribe", "fypage", "capcut",
           "nsfw", "gore", "18plus"}
@@ -42,7 +44,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF☀-➿\U0001F000-\U0001F2FF]")
 ACRONYMS = {"FBI", "CIA", "DNA", "UFO", "USA", "UK", "US", "NASA", "KGB", "NYC", "LA", "DB", "D.B.", "II", "III",
             "WWII", "WW2", "LAPD", "NYPD", "TV"}
 
-PROMPT = """You package a short illustrated horror video (YouTube Shorts + TikTok) for search and curiosity.
+PROMPT = """You package a short illustrated {genre} video (YouTube Shorts + TikTok) for search and curiosity.
 Use ONLY what the story below says. Never promise anything the video doesn't deliver, never invent facts.
 
 STORY KIND: {kind}{label_note}
@@ -71,6 +73,8 @@ Return JSON:
 
 def _kind(story: dict) -> str:
     """true (real case) / lore (legend) / fiction (anything else, incl. the owner's SCRIPT stories)."""
+    if story.get("mode") == "lesson":
+        return "lesson"
     if story.get("true_story") or story.get("mode") in ("case", "mystery", "inbox-true"):
         return "true"
     return "lore" if story.get("mode") == "lore" else "fiction"
@@ -91,6 +95,8 @@ def _misleading(text: str, story: dict, kind: str) -> bool:
 
 def _default_category(story: dict, kind: str, place: str) -> str:
     import notify
+    if kind == "lesson":
+        return "Pilot Lesson"
     if kind == "lore":
         return f"{place} Folklore" if place else "Folklore"
     if kind == "true":
@@ -219,9 +225,13 @@ def search_tags(raw: list, subject: str, place: str, kind: str) -> list[str]:
                          "crime documentary short", "history mystery"],
                 "fiction": ["scary story", "horror story", "creepy story", "short horror story", "scary stories",
                             "horror short", "creepy stories", "fictional horror", "illustrated horror",
-                            "bedtime horror", "thriller story", "suspense story"]}
+                            "bedtime horror", "thriller story", "suspense story"],
+                "lesson": ["pilot lesson", "flight training", "student pilot", "how to become a pilot",
+                           "aviation explained", "pilot life", "learn to fly", "flight school", "airline pilot",
+                           "aviation tips", "private pilot", "pilot training"]}
     subj = _phrase(re.sub(r"^the\s+", "", subject or "", flags=re.IGNORECASE))
-    extra = [subj, f"{subj} legend" if kind == "lore" else f"{subj} story"] if subj else []
+    extra = ([subj, f"{subj} legend" if kind == "lore" else f"{subj} explained" if kind == "lesson"
+              else f"{subj} story"] if subj else [])
     if place:
         extra.append(f"{_phrase(place)} folklore" if kind == "lore" else f"{_phrase(place)} mystery")
     out, total = [], 0
@@ -248,7 +258,7 @@ def package(story: dict, use_llm: bool = True) -> dict:
     if use_llm and CONFIG.get("packaging", True):
         try:
             from story import _json_call
-            prompt = PROMPT.format(
+            prompt = PROMPT.format(genre=CONFIG.get("packaging_genre", "horror"),
                 kind={"true": "true story (real case)", "lore": "legend / folklore (told as a legend)",
                       "fiction": "invented fictional story"}[kind],
                 label_note=" - the video says it is fictional" if label.startswith("Fictional") else "",
@@ -354,7 +364,8 @@ def tiktok_caption(story: dict) -> str:
     elif p["label"]:
         first = f"{first} (fictional story)"
     credit = _credits(story)
-    return "\n".join([first] + ([credit] if credit else []) + ["", p["tiktok_hashtag_line"]]).strip()
+    body = ["", str(story["description"]).strip()] if story.get("description") else []
+    return "\n".join([first] + body + ([credit] if credit else []) + ["", p["tiktok_hashtag_line"]]).strip()
 
 
 def youtube_description(story: dict) -> str:
@@ -364,6 +375,8 @@ def youtube_description(story: dict) -> str:
     lines = [p["hook_sentence"]]
     if p["label"]:
         lines.append(p["label"])
+    if story.get("description"):  # pilot lessons: the full lesson paragraph (owner reference @pilotslifedaily)
+        lines += ["", str(story["description"]).strip(), ""]
     credit = CONFIG.get("music_credits", {}).get(story.get("music_file") or "", "")
     if credit:
         lines.append(credit)

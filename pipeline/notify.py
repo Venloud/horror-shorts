@@ -21,7 +21,7 @@ def is_fiction(story: dict) -> bool:
 
 SPAM_TAGS = {"fyp", "foryou", "foryoupage", "foryourpage", "fy", "viral", "trending", "xyzbca", "tiktok", "explore",
              "blowthisup", "goviral"}
-SEARCH_SUFFIX = "illustrated horror story"
+SEARCH_SUFFIX = CONFIG.get("search_suffix", "illustrated horror story")
 # An official ruling / solved case in the story's own facts: then it is not "unsolved" (no #unsolved, no "unsolved").
 RESOLVED = re.compile(r"\b(ruled|ruling|convicted|sentenced|confess(?:ed|ion)|pleaded guilty|found guilty|"
                       r"was solved|case (?:was )?closed|cause of death|coroner (?:found|said|determined)|"
@@ -49,7 +49,8 @@ def normalize_caption(story: dict) -> None:
         story["caption"] = re.sub(r"\bUnsolved\b", "Strange", story["caption"])
         story["caption"] = re.sub(r"\bunsolved\b", "strange", story["caption"], flags=re.IGNORECASE)
     tags = tags[:5]
-    tags += ["illustratedhorror", "horrorstory"] + (["truestory"] if story.get("true_story") else [])
+    tags += list(CONFIG.get("channel_tags") or ["illustratedhorror", "horrorstory"]) + (
+        ["truestory"] if story.get("true_story") else [])
     story["hashtags"] = list(dict.fromkeys(tags))
     lines = story["caption"].strip().split("\n")
     if SEARCH_SUFFIX not in lines[0].lower():
