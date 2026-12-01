@@ -122,8 +122,8 @@
   "real_media_max_candidates": 4,
   "stock_reuse_window": 20,
   "target_seconds": [
-    56,
-    73
+    40,
+    80
   ],
   "qa_max_visual_share": 0.2,
   "qa_min_visuals": 8,
@@ -466,5 +466,6 @@
   "packaging_genre": "aviation lesson",
   "mascot": false,
   "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here.",
-  "voice_note": "2026-11-30: am_fenrir at 0.92 is the closest Kokoro voice to the @pilotslifedaily narrator (F0 135 vs 133 Hz, timbre cos 0.95, ~160 wpm); runner-up am_michael at 1.04."
+  "voice_note": "2026-11-30: am_fenrir at 0.92 is the closest Kokoro voice to the @pilotslifedaily narrator (F0 135 vs 133 Hz, timbre cos 0.95, ~160 wpm); runner-up am_michael at 1.04.",
+  "voice_humanize": true
 }
