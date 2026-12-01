@@ -59,8 +59,27 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     """Voice the story. With config voice_target_wpm (owner 2026-11-30: human narration pace, ~150-160 words a
     minute including pauses) and no speed forced by the caller, the first take is measured and, if it is more than
     4% off, voiced once more at a corrected speed."""
-    narr = _narrate_once(story, outdir, speed)
     target = CONFIG.get("voice_target_wpm")
+    if CONFIG.get("voice_humanize") and CONFIG.get("voice_one_take", True):
+        # one take: the speech keeps its natural speed (slowing Kokoro drags the words); the pace comes from the
+        # pauses, scaled until the whole narration lands near the target words per minute
+        story["_pause_scale"] = 1.0
+        narr = _narrate_once(story, outdir, speed)
+        if target and speed is None and narr["duration"] > 5:
+            for _ in range(3):
+                wpm = len(narr["words"]) / narr["duration"] * 60
+                if abs(wpm / float(target) - 1) <= 0.03:
+                    break
+                n_gaps = max(1, len(story.get("voice_delivery") or []) - 1)
+                need = len(narr["words"]) / float(target) * 60 - narr["duration"]  # seconds to add (or remove)
+                step = need / n_gaps / 0.3  # average designed pause is ~0.3 s
+                story["_pause_scale"] = round(min(3.0, max(0.4, story["_pause_scale"] + step)), 3)
+                log(f"Pace {wpm:.0f} wpm vs target {target}: pauses x{story['_pause_scale']}")
+                narr = _narrate_once(story, outdir, speed)
+            narr["wpm"] = round(len(narr["words"]) / narr["duration"] * 60)
+            log(f"Pace: {narr['wpm']} words per minute")
+        return narr
+    narr = _narrate_once(story, outdir, speed)
     if target and speed is None and narr["duration"] > 5:
         tries = [(narr["speed"], len(narr["words"]) / narr["duration"] * 60)]
         for _ in range(2):  # pauses don't scale with speed: secant steps, then keep the closest take
@@ -85,6 +104,8 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
 
 
 def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict:
+    if CONFIG.get("voice_humanize") and CONFIG.get("voice_one_take", True):
+        return _narrate_flow(story, outdir, speed)
     from kokoro import KPipeline  # heavy import, keep local
 
     if "pipe" not in _PIPE:  # re-voicing at another speed reuses the loaded model
@@ -443,3 +464,189 @@ def _breath(rng, sigh: bool = False):
     if sigh:  # an exhale fades out slowly
         env *= np.linspace(1.0, 0.35, n)
     return (x * env * (0.045 if sigh else 0.03)).astype(np.float32)
+
+
+# ---------------------------------------------------------------- one-take narration (owner 2026-11-30)
+# "I feel like each sentence gets generated separately": the whole script is now voiced in ONE pass, so the
+# intonation runs on like one person talking. The designed delivery is then cut into that single take using the
+# word timings: each gap between two sentences is stretched (let it land / wait for the answer) or tightened (the
+# thought flows on), a sigh/breath goes into a gap, and volume/stress are shaped per sentence with soft ramps.
+
+def _voice_for(story: dict) -> str:
+    if not story.get("narrator_voice"):
+        candidates = list(dict.fromkeys(CONFIG.get("voice_test_pool") or ["am_adam", "am_michael"]))
+        previous = (story.get("_previous_narrator_voice") or CONFIG.get("voice_previous") or "").strip()
+        choices = [v for v in candidates if v != previous] or candidates
+        story["narrator_voice"] = secrets.choice(choices)
+    return story["narrator_voice"]
+
+
+def _letters(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (text or "").lower())
+
+
+def _ramp_gain(audio, a: int, b: int, gain: float, ramp: int = 240):
+    """Multiply audio[a:b] by gain with short linear ramps at both ends (no clicks between sentences)."""
+    if b - a <= 2 or abs(gain - 1.0) < 1e-3:
+        return
+    g = np.full(b - a, gain, dtype=np.float32)
+    r = min(ramp, (b - a) // 2)
+    if r:
+        g[:r] = np.linspace(1.0, gain, r)
+        g[-r:] = np.linspace(gain, 1.0, r)
+    audio[a:b] *= g
+
+
+def _narrate_flow(story: dict, outdir: Path, speed: float | None = None) -> dict:
+    from kokoro import KPipeline
+    if "pipe" not in _PIPE:
+        _PIPE["pipe"] = KPipeline(lang_code=CONFIG.get("voice_lang", "a"))
+    pipe = _PIPE["pipe"]
+    voice = _voice_for(story)
+    log(f"Narrator voice: {voice} (one take)")
+    speed = float(speed or CONFIG.get("voice_speed", 1.0))
+    rng = np.random.default_rng(int.from_bytes((story.get("title") or "x").encode()[:8].ljust(8, b"_"), "big"))
+
+    # 1) the sentences (pieces) with their tags, in order
+    pieces = []
+    n_scenes = len(story["scenes"])
+    for i, scene in enumerate(story["scenes"]):
+        for raw in _sentences(_clean(scene.get("voice_text") or scene["narration"])):
+            line, tags = _read_tags(raw)
+            if line:
+                pieces.append({"scene": i, "line": line, "tags": tags})
+    for k, pc in enumerate(pieces):
+        pc["plan"] = _line_plan(pc["line"], k, rng, speed, pc["tags"], last=pc["scene"] == n_scenes - 1)
+
+    # 2) ONE take of the whole script
+    full = " ".join(pc["line"] for pc in pieces)
+    chunks, words, t = [], [], 0.0
+    for result in pipe(full, voice=voice, speed=speed, split_pattern=None):
+        if result.audio is None:
+            continue
+        a = result.audio.detach().cpu().numpy() if hasattr(result.audio, "detach") else np.asarray(result.audio)
+        a = a.astype(np.float32).flatten()
+        ws = _tokens_to_words(getattr(result, "tokens", None), t) or \
+            _proportional_words(getattr(result, "graphemes", "") or "", t, len(a) / SR)
+        words += ws
+        chunks.append(a)
+        t += len(a) / SR
+    audio = np.concatenate(chunks) if chunks else np.zeros(1, np.float32)
+    if not words:
+        raise RuntimeError("one-take narration produced no word timings")
+
+    # 3) which words belong to which piece (by letters, robust to how the voice splits "what's")
+    ends, acc = [], 0
+    for pc in pieces:
+        acc += len(_letters(pc["line"]))
+        ends.append(acc)
+    owner, acc, k = [], 0, 0
+    for w in words:
+        acc += len(_letters(w["word"]))
+        while k < len(ends) - 1 and acc > ends[k] + 1:
+            k += 1
+        owner.append(k)
+    first = {}
+    for wi, k in enumerate(owner):
+        first.setdefault(k, wi)
+    last = {k: wi for wi, k in enumerate(owner)}
+
+    # 4) cut points in the natural gaps; rebuild with the designed pauses
+    out, new_words, scene_start, cursor_t = [], [], {}, 0.0
+    lead = max(0, int((words[0]["start"] - 0.02) * SR))
+    prev_cut = lead
+    for k, pc in enumerate(pieces):
+        if k not in first:
+            continue
+        nxt = next((j for j in range(k + 1, len(pieces)) if j in first), None)
+        end_w = words[last[k]]
+        if nxt is not None:
+            gap_a, gap_b = end_w["end"], words[first[nxt]]["start"]
+            cut = int(((gap_a + gap_b) / 2) * SR)
+        else:
+            gap_a = gap_b = end_w["end"]
+            cut = min(len(audio), int((end_w["end"] + 0.12) * SR))
+        seg = audio[prev_cut:cut].copy()
+        seg_t0 = prev_cut / SR
+        plan = pc["plan"]
+        if pc["tags"].get("sound"):  # [sigh] / [breath] before this sentence
+            snd = _breath(rng, sigh=pc["tags"]["sound"] == "sigh")
+            out.append(snd)
+            cursor_t += len(snd) / SR
+        _ramp_gain(seg, 0, len(seg), 10 ** (plan.get("gain_db", 0.0) / 20))
+        my_words = [dict(w) for w in words[first[k]:last[k] + 1]]
+        # stress one word: +2.5 dB on it and a 60 ms beat before it
+        target = plan.get("emphasis")
+        if target:
+            key = _letters(target.split()[0])
+            hit = next((j for j, w in enumerate(my_words) if _letters(w["word"]) == key), None)
+            if hit:
+                a = int((my_words[hit]["start"] - seg_t0) * SR)
+                b = int((my_words[hit]["end"] - seg_t0) * SR)
+                if 0 < a < b <= len(seg):
+                    _ramp_gain(seg, a, b, 10 ** (2.5 / 20))
+                    seg = np.concatenate([seg[:a], np.zeros(int(0.06 * SR), np.float32), seg[a:]])
+                    for w in my_words[hit:]:
+                        w["start"] += 0.06
+                        w["end"] += 0.06
+        # the gap after this sentence: stretch or tighten to the designed pause
+        if nxt is not None:
+            natural = max(0.0, gap_b - gap_a)
+            kind, want = _boundary(pc["line"], pieces[nxt]["line"])
+            if kind == "flow":
+                want = 0.1 if pieces[nxt]["scene"] != pc["scene"] else min(natural, 0.07)
+            scale = float(story.get("_pause_scale", 1.0))
+            want = max(0.03, (want + float(rng.uniform(-0.03, 0.04))) * (scale if kind != "flow" else 1.0))                 + plan.get("pause_s", 0.0)
+            half = natural / 2  # the cut sits mid-gap: this segment ends with half the natural gap
+            tail_keep = int(min(half, want / 2) * SR)
+            speech_end = int((gap_a - seg_t0) * SR) + (int(0.06 * SR) if target else 0)
+            seg = seg[:max(speech_end + tail_keep, 1)]
+            pad = want - (tail_keep / SR) - min(half, want / 2)
+            if pad > 0:
+                seg = np.concatenate([seg, np.zeros(int(pad * SR), np.float32)])
+            next_head_cut = int(max(0.0, half - min(half, want / 2)) * SR)  # trim the next segment's leading gap
+        else:
+            next_head_cut = 0
+        fade = min(len(seg), int(0.015 * SR))
+        if fade:
+            seg[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+        shift = cursor_t - seg_t0
+        for w in my_words:
+            w["start"], w["end"], w["scene"] = w["start"] + shift, w["end"] + shift, pc["scene"]
+        scene_start.setdefault(pc["scene"], cursor_t)
+        new_words += my_words
+        out.append(seg)
+        cursor_t += len(seg) / SR
+        prev_cut = cut + next_head_cut
+
+    wav = np.concatenate(out)
+    peak = float(np.max(np.abs(wav))) or 1.0
+    wav = wav / peak * 0.95
+    total = len(wav) / SR
+    starts = [scene_start.get(i) for i in range(n_scenes)]
+    for i in range(n_scenes):  # a scene with no words keeps the previous scene's end
+        if starts[i] is None:
+            starts[i] = starts[i - 1] if i else 0.0
+    scene_times = [(starts[i], starts[i + 1] if i + 1 < n_scenes else total) for i in range(n_scenes)]
+    story["voice_delivery"] = [{"line": pc["line"], "emotion": pc["plan"]["emotion"], "gain_db": pc["plan"]["gain_db"],
+                                "emphasis": pc["plan"].get("emphasis")} for pc in pieces]
+    path = outdir / "narration.wav"
+    sf.write(path, wav, SR)
+    _finish(path)
+    log(f"Narration (one take): {total:.1f}s at speed {speed:.2f}, {len(new_words)} words timed")
+    return {"path": path, "duration": total, "words": new_words, "scene_times": scene_times, "speed": speed,
+            "voice": voice}
+
+
+def _finish(path: Path) -> None:
+    finish = CONFIG.get("voice_finish")
+    if not finish:
+        return
+    import subprocess
+    tmp = path.with_name("narration_finish.wav")
+    try:
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-af", finish, "-ar", str(SR), "-ac", "1",
+                        str(tmp)], check=True)
+        tmp.replace(path)
+    except Exception as e:  # noqa: BLE001  the plain voice is still fine
+        log(f"Voice finish skipped ({str(e)[:120]})")
