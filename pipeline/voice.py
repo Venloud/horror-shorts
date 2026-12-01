@@ -83,20 +83,29 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     human = bool(CONFIG.get("voice_humanize"))
     rng = np.random.default_rng(int.from_bytes((story.get("title") or "x").encode()[:8].ljust(8, b"_"), "big"))
     k_global, since_breath = 0, 9
+    delivery: list[dict] = []
 
     for i, scene in enumerate(story["scenes"]):
         text = _clean(scene["narration"])
         scene_start = t
         lines = _sentences(text) if human else [text]
         for li, line in enumerate(lines):
-          plan = _line_plan(line, k_global, rng, speed) if human else {"speed": speed}
-          if human and k_global and since_breath >= 2 and len(line.split()) >= 9:
+          line, tags = _read_tags(line) if human else (line, {})
+          if not line:
+              continue
+          plan = _line_plan(line, k_global, rng, speed, tags, last=i == len(story["scenes"]) - 1) if human \
+              else {"speed": speed}
+          if human:
+              delivery.append({"line": line, **{k: plan[k] for k in ("emotion", "pitch", "speed", "gain_db",
+                                                                      "emphasis")}})
+          if human and k_global and since_breath >= 3 and len(line.split()) >= 10:
               br = _breath(rng)  # a soft inhale before a long line, never two lines in a row
               pieces.append(br)
               t += len(br) / SR
               since_breath = 0
           since_breath += 1
-          for result in pipe(line, voice=voice, speed=plan["speed"], split_pattern=r"\n+"):
+          for result in pipe(line, voice=voice, speed=plan["speed"] / plan.get("pitch", 1.0),
+                             split_pattern=r"\n+"):
             audio = result.audio
             if audio is None:
                 continue
@@ -110,14 +119,16 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
                 cut = max(0, int(loud[0]) - int(keep_lead * SR)) if len(loud) else 0
                 end = min(len(audio), int(loud[-1]) + int(edge * SR)) if len(loud) else len(audio)
                 audio, trim = audio[cut:end], cut / SR
-            if human:
-                audio = _shape(audio, plan)
-            dur = len(audio) / SR
             chunk_words = _tokens_to_words(getattr(result, "tokens", None), t - trim)
             for w in chunk_words:
                 w["start"], w["end"] = max(0.0, w["start"]), max(0.05, w["end"])
             if not chunk_words:
-                chunk_words = _proportional_words(getattr(result, "graphemes", text) or text, t, dur)
+                chunk_words = _proportional_words(getattr(result, "graphemes", text) or text, t, len(audio) / SR)
+            if human:
+                audio, chunk_words = _tone(audio, chunk_words, t, plan.get("pitch", 1.0))
+                audio = _shape(audio, plan)
+                audio, chunk_words = _emphasize(audio, chunk_words, t, plan.get("emphasis"))
+            dur = len(audio) / SR
             for w in chunk_words:
                 w["scene"] = i
             words.extend(chunk_words)
@@ -126,7 +137,7 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
           if human:
               last = i == len(story["scenes"]) - 1 and li == len(lines) - 1
               nxt = lines[li + 1] if li + 1 < len(lines) else ""
-              pause = 0.0 if last else _pause_after(line, nxt, rng)
+              pause = 0.0 if last else _pause_after(line, nxt, rng) + (0.3 if plan.get("pause") else 0.0)
               pieces.append(np.zeros(int(pause * SR), dtype=np.float32))
               t += pause
           k_global += 1
@@ -141,6 +152,10 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     path = outdir / "narration.wav"
     sf.write(path, wav, SR)
     log(f"Narration: {t:.1f}s at speed {speed:.2f}, {len(words)} words timed")
+    if delivery:
+        story["voice_delivery"] = delivery  # the per-line tone plan, for review
+        log("Delivery: " + " | ".join(f"{d['emotion']}{'*' + d['emphasis'] if d['emphasis'] else ''}"
+                                       for d in delivery))
     return {"path": path, "duration": t, "words": words, "scene_times": scene_times, "speed": speed, "voice": voice}
 
 # ---------------------------------------------------------------- humanized delivery (owner 2026-11-30)
@@ -157,17 +172,116 @@ def _sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
-def _line_plan(line: str, k: int, rng, base: float) -> dict:
+EMOTIONS = {  # pitch factor (tone), speed factor (pace), gain dB (volume)
+    "excited": (1.045, 1.03, 1.8),   # the hook, a win ("you're flying")
+    "curious": (1.03, 1.0, 0.8),     # questions
+    "serious": (0.965, 0.94, 0.4),   # danger, rules, safety
+    "warm": (0.985, 0.95, -0.6),     # the closing line
+    "neutral": (1.0, 1.0, 0.0),
+}
+_SERIOUS = re.compile(r"\b(danger\w*|careful|never|emergency|wrong|crash\w*|stall\w*|fatal|scary|must|"
+                      r"invisible|upside down|too (?:high|low|fast|slow)|go around)\b", re.IGNORECASE)
+_EXCITED = re.compile(r"\b(finally|you're flying|amazing|first solo|hooked|cleared for|made it|congrat\w*)\b",
+                      re.IGNORECASE)
+_TAG = re.compile(r"\[(excited|curious|serious|warm|neutral)\]", re.IGNORECASE)
+
+
+def _read_tags(line: str) -> tuple[str, dict]:
+    """Optional script tags: [excited]/[curious]/[serious]/[warm]/[neutral] set the line's tone, *word* marks
+    the word to stress, [pause] adds a beat. Tags are removed before the voice reads the line."""
+    tags = {}
+    m = _TAG.search(line)
+    if m:
+        tags["emotion"] = m.group(1).lower()
+    e = re.search(r"\*([^*]+)\*", line)
+    if e:
+        tags["emphasis"] = e.group(1).strip()
+    if re.search(r"\[(pause|beat)\]", line, re.IGNORECASE):
+        tags["pause"] = True
+    clean = re.sub(r"\[(?:excited|curious|serious|warm|neutral|pause|beat)\]", "", line, flags=re.IGNORECASE)
+    clean = re.sub(r"\*([^*]+)\*", r"\1", clean)
+    return re.sub(r"\s+", " ", clean).strip(), tags
+
+
+_STOP = set("a an the and or but so to of in on at for with is are was were be it its this that you your i we "
+            "they he she my our their what when where who how why there here then just".split())
+
+
+def _emphasis_word(line: str) -> str | None:
+    """The one word a speaker would lean on: a number, the named thing after 'called', a capitalized term, else
+    the longest content word of a short punch line."""
+    m = re.search(r"\bcalled (?:an? |the )?([\w'-]+)", line, re.IGNORECASE)
+    if m:
+        return m.group(1)
+    m = re.search(r"\b(\d[\d,]*|one|two|three|four|five|six|seven|eight|nine|ten|hundred|thousand)\b", line,
+                  re.IGNORECASE)
+    if m:
+        return m.group(1)
+    caps = [w for w in re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][\w'-]+", line) if w.lower() not in _STOP]
+    if caps:
+        return caps[0]
+    words = [w for w in re.findall(r"[\w'-]+", line) if w.lower() not in _STOP]
+    if len(line.split()) <= 7 and words:
+        return max(words, key=len)
+    return None
+
+
+def _line_plan(line: str, k: int, rng, base: float, tags: dict | None = None, last: bool = False) -> dict:
+    tags = tags or {}
     n = len(line.split())
-    gain_db = float(rng.uniform(-1.2, 0.6))
-    speed = base * float(rng.uniform(0.97, 1.03))
-    if k == 0:  # the hook: a touch louder, steady pace
-        gain_db, speed = 1.5, base
-    elif line.endswith("?"):
-        gain_db += 0.8
-    elif n <= 5:  # short punch line ("It's called a forward slip."): slower and a little louder
-        speed, gain_db = base * 0.94, gain_db + 1.0
-    return {"speed": round(speed, 3), "gain_db": gain_db, "question": line.endswith("?"), "words": n}
+    emotion = tags.get("emotion") or (
+        "excited" if k == 0 or _EXCITED.search(line) else "curious" if line.endswith("?")
+        else "warm" if last or re.search(r"\bfollow for\b", line, re.IGNORECASE)
+        else "serious" if _SERIOUS.search(line) else "neutral")
+    pitch, pace, gain = EMOTIONS[emotion]
+    speed = base * pace * float(rng.uniform(0.98, 1.02))
+    gain_db = gain + float(rng.uniform(-0.8, 0.5))
+    if n <= 5 and k:  # short punch line: slower, a little louder
+        speed, gain_db = speed * 0.94, gain_db + 0.8
+    return {"speed": round(speed, 3), "pitch": round(pitch * float(rng.uniform(0.995, 1.005)), 4),
+            "gain_db": round(gain_db, 2), "question": line.endswith("?"), "words": n, "emotion": emotion,
+            "emphasis": tags.get("emphasis") or _emphasis_word(line), "pause": bool(tags.get("pause"))}
+
+
+def _tone(audio, words: list[dict], t0: float, pitch: float):
+    """Raise/lower the line's pitch by resampling (the voice was asked for speed/pitch, so the pace stays as
+    planned); word times scale with it."""
+    if abs(pitch - 1.0) < 0.003 or len(audio) < 10:
+        return audio, words
+    n = max(1, int(round(len(audio) / pitch)))
+    out = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype(np.float32)
+    for w in words:
+        w["start"] = t0 + (w["start"] - t0) / pitch
+        w["end"] = t0 + (w["end"] - t0) / pitch
+    return out, words
+
+
+def _emphasize(audio, words: list[dict], t0: float, target: str | None):
+    """Lean on one word: a 70 ms beat before it and +2.5 dB on it (smooth edges); later word times shift."""
+    if not target:
+        return audio, words
+    key = re.sub(r"[^\w]", "", target.split()[0]).lower()
+    hit = next((k for k, w in enumerate(words) if re.sub(r"[^\w]", "", w["word"]).lower() == key), None)
+    if hit is None or hit == 0:
+        return audio, words
+    a, b = int((words[hit]["start"] - t0) * SR), int((words[hit]["end"] - t0) * SR)
+    a, b = max(0, min(a, len(audio))), max(0, min(b, len(audio)))
+    if b - a < 200:
+        return audio, words
+    gain = np.ones(b - a, dtype=np.float32)
+    ramp = min(240, (b - a) // 4)
+    boost = 10 ** (2.5 / 20)
+    gain[:] = boost
+    gain[:ramp] = np.linspace(1, boost, ramp)
+    gain[-ramp:] = np.linspace(boost, 1, ramp)
+    audio = audio.copy()
+    audio[a:b] *= gain
+    beat = 0.07
+    audio = np.concatenate([audio[:a], np.zeros(int(beat * SR), np.float32), audio[a:]])
+    for w in words[hit:]:
+        w["start"] += beat
+        w["end"] += beat
+    return audio, words
 
 
 def _shape(audio, plan: dict):

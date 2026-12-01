@@ -26,8 +26,25 @@ class Humanize(unittest.TestCase):
         rng = np.random.default_rng(1)
         hook = voice._line_plan("You get one shot at your first radio call.", 0, rng, 1.0)
         punch = voice._line_plan("It's called wake turbulence.", 3, rng, 1.0)
-        self.assertEqual(hook["speed"], 1.0)
+        self.assertEqual(hook["emotion"], "excited")
+        self.assertGreater(hook["pitch"], 1.0)
         self.assertLess(punch["speed"], 1.0)
+        self.assertEqual(punch["emphasis"].lower(), "wake")
+
+    def test_tags_and_emotions(self):
+        line, tags = voice._read_tags("[serious] Never fly *behind* a heavy jet. [pause]")
+        self.assertEqual(line, "Never fly behind a heavy jet.")
+        self.assertEqual(tags, {"emotion": "serious", "emphasis": "behind", "pause": True})
+        rng = np.random.default_rng(1)
+        self.assertEqual(voice._line_plan("Ever wonder why?", 2, rng, 1.0)["emotion"], "curious")
+        self.assertEqual(voice._line_plan("That can be extremely dangerous near the ground.", 2, rng, 1.0)["emotion"],
+                         "serious")
+
+    def test_tone_keeps_word_times_in_step(self):
+        a = np.ones(24000, np.float32)
+        out, w = voice._tone(a, [{"word": "x", "start": 1.0, "end": 2.0}], 0.0, 1.04)
+        self.assertAlmostEqual(len(out) / 24000, 1 / 1.04, places=2)
+        self.assertAlmostEqual(w[0]["end"], 2.0 / 1.04, places=3)
 
     def test_breath_is_quiet_and_short(self):
         b = voice._breath(np.random.default_rng(2))
