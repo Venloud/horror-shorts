@@ -63,29 +63,25 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     if CONFIG.get("voice_humanize") and CONFIG.get("voice_one_take", True):
         # one take: the speech keeps its natural speed (slowing Kokoro drags the words); the pace comes from the
         # pauses, scaled until the whole narration lands near the target words per minute
-        story["_pause_scale"] = 1.0
+        # Kokoro's speed jumps in steps, so the bot tries a few (speed, pause) settings and keeps the take closest
+        # to the target words per minute (owner 2026-11-30: 165)
+        story["_pause_scale"] = float(CONFIG.get("voice_pause_scale", 1.15))
         forced = speed is not None
         narr = _narrate_once(story, outdir, speed)
         if target and not forced and narr["duration"] > 5:
-            for _ in range(3):
-                wpm = len(narr["words"]) / narr["duration"] * 60
-                if abs(wpm / float(target) - 1) <= 0.04 or (story["_pause_scale"] >= 1.3 and speed and speed <= 0.8):
-                    break  # close enough, or at the limits (pauses x1.3, speed 0.8)
-                # owner 2026-11-30 ("blablabla PAUSE"): pauses may only grow a little; the rest comes from a
-                # slightly slower voice, so speech and silence stay in proportion
-                n_gaps = max(1, len(story.get("voice_delivery") or []) - 1)
-                need = len(narr["words"]) / float(target) * 60 - narr["duration"]
-                scale = min(1.3, max(0.7, story["_pause_scale"] + need / n_gaps / 0.3))
-                used = (scale - story["_pause_scale"]) * 0.3 * n_gaps
-                story["_pause_scale"] = round(scale, 3)
-                rest = need - used  # seconds still missing -> slow the speech by that share
-                cur = float(narr["speed"])
-                speech = max(1.0, narr["duration"] - n_gaps * 0.3 * scale)
-                speed = round(min(1.1, max(0.8, cur * speech / max(1.0, speech + rest))), 3)
-                log(f"Pace {wpm:.0f} wpm vs target {target}: pauses x{story['_pause_scale']}, speed {speed}")
-                narr = _narrate_once(story, outdir, speed)
-            narr["wpm"] = round(len(narr["words"]) / narr["duration"] * 60)
-            log(f"Pace: {narr['wpm']} words per minute")
+            pace = lambda n: len(n["words"]) / n["duration"] * 60  # noqa: E731
+            best = (abs(pace(narr) - float(target)), narr["speed"])
+            for sp in CONFIG.get("voice_speed_steps", [0.84, 0.82, 0.8, 0.79]):
+                if best[0] <= float(target) * 0.02:
+                    break
+                log(f"Pace {pace(narr):.0f} wpm vs target {target}: trying speed {sp}")
+                narr = _narrate_once(story, outdir, sp)
+                if abs(pace(narr) - float(target)) < best[0]:
+                    best = (abs(pace(narr) - float(target)), sp)
+            if narr["speed"] != best[1]:
+                narr = _narrate_once(story, outdir, best[1])
+            narr["wpm"] = round(pace(narr))
+            log(f"Pace: {narr['wpm']} words per minute (speed {narr['speed']})")
         return narr
     narr = _narrate_once(story, outdir, speed)
     if target and speed is None and narr["duration"] > 5:
