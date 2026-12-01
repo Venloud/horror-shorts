@@ -62,11 +62,23 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
     narr = _narrate_once(story, outdir, speed)
     target = CONFIG.get("voice_target_wpm")
     if target and speed is None and narr["duration"] > 5:
-        wpm = len(narr["words"]) / narr["duration"] * 60
-        if abs(wpm / float(target) - 1) > 0.04:
-            new = round(min(1.25, max(0.75, narr["speed"] * float(target) / wpm)), 3)
-            log(f"Pace {wpm:.0f} wpm vs target {target}: re-voicing at speed {new}")
+        tries = [(narr["speed"], len(narr["words"]) / narr["duration"] * 60)]
+        for _ in range(2):  # pauses don't scale with speed: secant steps, then keep the closest take
+            s_, w_ = tries[-1]
+            if abs(w_ / float(target) - 1) <= 0.03:
+                break
+            if len(tries) > 1 and tries[-1][1] != tries[-2][1]:
+                (s0, w0), (s1, w1) = tries[-2], tries[-1]
+                new = s1 + (float(target) - w1) * (s1 - s0) / (w1 - w0)
+            else:
+                new = s_ * float(target) / w_
+            new = round(min(1.25, max(0.7, new)), 3)
+            log(f"Pace {w_:.0f} wpm vs target {target}: re-voicing at speed {new}")
             narr = _narrate_once(story, outdir, new)
+            tries.append((new, len(narr["words"]) / narr["duration"] * 60))
+        best = min(tries, key=lambda x: abs(x[1] - float(target)))
+        if best[0] != tries[-1][0]:
+            narr = _narrate_once(story, outdir, best[0])
         narr["wpm"] = round(len(narr["words"]) / narr["duration"] * 60)
         log(f"Pace: {narr['wpm']} words per minute")
     return narr
@@ -132,7 +144,7 @@ def _narrate_once(story: dict, outdir: Path, speed: float | None = None) -> dict
             trim = 0.0
             if len(audio):  # cut dead air (owner 2026-11-29): the TTS's own silence around every chunk
                 loud = np.flatnonzero(np.abs(audio) > 0.02 * (float(np.max(np.abs(audio))) or 1.0))
-                edge = 0.03 if human else MAX_PAUSE / 2  # humanized: the designed pause below replaces it
+                edge = 0.08 if human else MAX_PAUSE / 2  # humanized: the designed pause below replaces it
                 keep_lead = 0.02 if not words else edge
                 cut = max(0, int(loud[0]) - int(keep_lead * SR)) if len(loud) else 0
                 end = min(len(audio), int(loud[-1]) + int(edge * SR)) if len(loud) else len(audio)
@@ -257,7 +269,7 @@ def _line_plan(line: str, k: int, rng, base: float, tags: dict | None = None, la
     gain_db = gain + float(rng.uniform(-0.8, 0.5))
     if n <= 5 and k:  # short punch line: a little louder (no slow-down)
         gain_db += 0.8
-    return {"speed": round(speed, 3), "pitch": round(max(1.0, pitch * float(rng.uniform(0.997, 1.006))), 4),
+    return {"speed": round(speed, 3), "pitch": 1.0,
             "gain_db": round(gain_db, 2), "question": line.endswith("?"), "words": n, "emotion": emotion,
             "emphasis": tags.get("emphasis") or _emphasis_word(line), "pause": bool(tags.get("pause"))}
 
@@ -304,12 +316,13 @@ def _emphasize(audio, words: list[dict], t0: float, target: str | None):
 
 
 def _shape(audio, plan: dict):
-    """Volume per line + a gentle fall over the last third of a statement (questions keep their energy)."""
+    """Volume per line. No fall at the end (owner 2026-11-30: it made the last sound drag); just a 30 ms fade-out
+    so the trimmed tail never clicks."""
     g = 10 ** (plan.get("gain_db", 0.0) / 20)
     env = np.ones(len(audio), dtype=np.float32)
-    if not plan.get("question") and len(audio) > SR // 2:
-        k = len(audio) // 5
-        env[-k:] = np.linspace(1.0, 10 ** (-0.7 / 20), k, dtype=np.float32)
+    k = min(len(audio), int(0.03 * SR))
+    if k:
+        env[-k:] = np.linspace(1.0, 0.0, k, dtype=np.float32)
     return (audio * env * g).astype(np.float32)
 
 

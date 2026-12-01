@@ -37,7 +37,7 @@ class Humanize(unittest.TestCase):
         hook = voice._line_plan("You get one shot at your first radio call.", 0, rng, 1.0)
         punch = voice._line_plan("It's called wake turbulence.", 3, rng, 1.0)
         self.assertEqual(hook["emotion"], "excited")
-        self.assertGreater(hook["pitch"], 1.0)
+        self.assertEqual(hook["pitch"], 1.0)  # owner: no pitch shifting
         self.assertGreater(punch["gain_db"], -0.5)
         self.assertEqual(punch["emphasis"].lower(), "wake")
 
@@ -63,8 +63,9 @@ class Humanize(unittest.TestCase):
 
     def test_statement_falls_question_does_not(self):
         a = np.ones(voice.SR, np.float32)
-        self.assertLess(voice._shape(a, {"gain_db": 0, "question": False})[-1], 0.95)
-        self.assertAlmostEqual(float(voice._shape(a, {"gain_db": 0, "question": True})[-1]), 1.0, places=3)
+        out = voice._shape(a, {"gain_db": 0, "question": False})
+        self.assertAlmostEqual(float(out[len(out) // 2]), 1.0, places=3)  # no drag-down over the sentence
+        self.assertLess(float(out[-1]), 0.05)  # only a tiny click-free fade at the very end
 
 
 if __name__ == "__main__":
