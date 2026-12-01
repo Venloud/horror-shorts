@@ -1,0 +1,44 @@
+"""Owner 2026-11-30: humanized delivery - per-sentence pauses, breaths, speed and volume variation."""
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+import voice  # noqa: E402
+
+
+class Humanize(unittest.TestCase):
+    def test_sentences(self):
+        self.assertEqual(voice._sentences("Ever wonder why? It's called a slip. Done"),
+                         ["Ever wonder why?", "It's called a slip.", "Done"])
+
+    def test_pauses_follow_punctuation(self):
+        rng = np.random.default_rng(1)
+        q = voice._pause_after("Ever wonder why pilots do this?", "Well, here is why.", rng)
+        s = voice._pause_after("You line up on the runway and wait.", "You wait.", rng)
+        r = voice._pause_after("You line up on the runway and wait.", "It's called a slip.", rng)
+        self.assertGreater(q, s)
+        self.assertGreater(r, 0.3)
+
+    def test_hook_and_punch_lines(self):
+        rng = np.random.default_rng(1)
+        hook = voice._line_plan("You get one shot at your first radio call.", 0, rng, 1.0)
+        punch = voice._line_plan("It's called wake turbulence.", 3, rng, 1.0)
+        self.assertEqual(hook["speed"], 1.0)
+        self.assertLess(punch["speed"], 1.0)
+
+    def test_breath_is_quiet_and_short(self):
+        b = voice._breath(np.random.default_rng(2))
+        self.assertLess(np.max(np.abs(b)), 0.05)
+        self.assertTrue(0.2 * voice.SR <= len(b) <= 0.31 * voice.SR)
+
+    def test_statement_falls_question_does_not(self):
+        a = np.ones(voice.SR, np.float32)
+        self.assertLess(voice._shape(a, {"gain_db": 0, "question": False})[-1], 0.9)
+        self.assertAlmostEqual(float(voice._shape(a, {"gain_db": 0, "question": True})[-1]), 1.0, places=3)
+
+
+if __name__ == "__main__":
+    unittest.main()
