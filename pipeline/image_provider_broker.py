@@ -191,22 +191,42 @@ def install(namespace: dict) -> None:
 
         # Tier 3: HF ZeroGPU. Ask the current quota endpoint before spending a
         # scheduler request. If the endpoint is unavailable, retain old behavior.
-        state["broker_counts"]["hf_quota_checks"] += 1
-        usable, remaining, reset = _quota_snapshot(namespace, hf_min_seconds)
-        if usable is False:
-            state["spaces_out"] = True
-            raise RuntimeError(
-                f"HF ZeroGPU quota too low ({remaining:.0f}s < {hf_min_seconds}s); "
-                f"resets_at={reset}"
-            )
+        hf_problem = None
+        if not state.get("hf_low"):
+            state["broker_counts"]["hf_quota_checks"] += 1
+            usable, remaining, reset = _quota_snapshot(namespace, hf_min_seconds)
+            if usable is False:
+                state["hf_low"] = True
+                hf_problem = f"HF ZeroGPU quota too low ({remaining:.0f}s < {hf_min_seconds}s); resets_at={reset}"
+            else:
+                try:
+                    raw = original_hf(prompt, seed, width=width, height=height, steps=steps)
+                    state["broker_counts"]["hf_space"] += 1
+                    namespace["log"](f"Image broker: provider=hf_space count={state['broker_counts']['hf_space']}")
+                    return raw
+                except Exception as exc:  # noqa: BLE001
+                    hf_problem = f"HF ZeroGPU failed: {type(exc).__name__}: {str(exc)[:180]}"
+        else:
+            hf_problem = "HF ZeroGPU quota already low this run"
 
-        raw = original_hf(prompt, seed, width=width, height=height, steps=steps)
-        state["broker_counts"]["hf_space"] += 1
-        namespace["log"](
-            f"Image broker: provider=hf_space "
-            f"count={state['broker_counts']['hf_space']}"
-        )
-        return raw
+        # Tier 5: AI Horde (owner 2026-11-30): free community GPUs, no key. Slow when busy, so capped by count and
+        # a per-image time limit; one timeout or refusal ends Horde for the run.
+        horde_max = int(config.get("horde_image_max", 8))
+        if config.get("horde_enabled", True) and not state.get("horde_out")                 and state["broker_counts"].get("horde", 0) < horde_max:
+            try:
+                from providers import horde
+                raw = horde.generate_image(prompt, seed, width or polli_width, height or polli_height,
+                                           negative=namespace.get("NEGATIVE", ""),
+                                           timeout=float(config.get("horde_timeout_seconds", 300)))
+                state["broker_counts"]["horde"] = state["broker_counts"].get("horde", 0) + 1
+                namespace["log"](f"Image broker: provider=ai_horde count={state['broker_counts']['horde']}/{horde_max}"
+                                 f" ({hf_problem})")
+                return raw
+            except Exception as exc:  # noqa: BLE001
+                state["horde_out"] = True
+                namespace["log"](f"Image broker: AI Horde failed, falling through: {type(exc).__name__}: {str(exc)[:180]}")
+        state["spaces_out"] = True
+        raise RuntimeError(hf_problem)
 
     broker_hf.__name__ = "_hf_space"
     namespace["_hf_space"] = broker_hf
@@ -220,7 +240,7 @@ def install(namespace: dict) -> None:
     namespace["_IMAGE_PROVIDER_BROKER_INSTALLED"] = True
 
     namespace["log"](
-        "Image provider broker installed: Cloudflare -> NVIDIA -> ModelScope -> Pollinations -> HF ZeroGPU -> local SD-Turbo; "
+        "Image provider broker installed: Cloudflare -> NVIDIA -> ModelScope -> Pollinations -> HF ZeroGPU -> AI Horde -> local SD-Turbo; "
         + ("NVIDIA key detected; " if (os.environ.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_NIM_API_KEY")) else "NVIDIA standby; ")
         + ("ModelScope key detected; " if (os.environ.get("MODELSCOPE_TOKEN") or os.environ.get("MODELSCOPE_API_KEY")) else "ModelScope standby; ")
         + ("Pollinations key detected" if _key() else "Pollinations standby (no key)")
