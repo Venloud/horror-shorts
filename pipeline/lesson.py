@@ -28,32 +28,46 @@ LOCATIONS = [
                              "control tower and palm trees in the distance"},
 ]
 
-PROMPT = """You write ONE short vertical video lesson for "{channel}", an aviation channel that takes the viewer
-"from student pilot to airline pilot". Calm, friendly, confident narrator over bright cartoon pictures of two
+PROMPT = """You write ONE short vertical video for "{channel}", an aviation channel that follows a student pilot
+"from student pilot to airline pilot". Calm, friendly, confident male narrator over bright cartoon pictures of two
 recurring characters: the student (the viewer, "you") and the instructor (a CFI).
 
-TODAY'S LESSON: {title}   (career level: {level})
+TODAY: {title}   (career level: {level}, format: {format})
 {key}
 SOURCE. Your ONLY source of facts. Every number, name, rule and value must come from it:
 \"\"\"
 {facts}
 \"\"\"
 
+THE CHANNEL'S PATTERN (studied line by line from its 9 best reels; copy the pattern, never their sentences)
+- Pace: 140-180 words per minute; short spoken lines of 4-12 words, often a phrase per line.
+- FORMAT "lesson" (one skill or rule):
+  1. Hook = a relatable question or comparison, max 14 words: "Ever wonder why pilots...?", "Ever been on final
+     and realized you're too high?", "You know what's more intimidating than X? Y."
+  2. Name it in one short line: "It's called a forward slip."
+  3. "Here's how it works." / "Here's a trick that makes it easier." then the steps in order, plain words.
+  4. ONE memory aid when the source supports it: a named rule, a mnemonic or a shape ("the five W's",
+     "the 3-152 rule", "the triangle method"), then the items one by one.
+  5. ONE concrete example: a real radio call, a real airplane type (Cessna 172, Piper Warrior) or a real number.
+  6. ONE light, relatable joke line ("why is my airplane flying sideways?", "your bank account starts sweating").
+  7. A safety or wisdom line ("If something doesn't feel right, go around.").
+  8. Close: "Follow for more aviation tips." (long topics may end "We'll cover that in part two.")
+- FORMAT "journey" (an episode of the student's path, second person, present tense):
+  "You finally made it to flight school." -> the steps of that day in order, each with its feeling ("suddenly your
+  mind goes completely blank") -> the honest struggle ("Sounds easy until you're the one controlling the
+  airplane.") -> end on a forward line ("And the crazy part? This is only the beginning." / "one step closer to
+  your first solo").
+- Always "you" (the student pilot); the instructor is "your instructor".
+
 STRUCTURE
-1. Scene 1 = the hook, spoken to YOU, max 18 words, with one concrete number, rule or surprising fact from the
-   source (e.g. "You get one shot at your first radio call, and it has five parts."). No "Hey guys", no "today we".
-2. Then TEACH it: 4 to 6 short scenes, one idea each, in plain words a beginner understands. Keep "you" (the
-   student) in the story: in the cockpit, on the ramp, in class with the instructor. One hard number or exact rule
-   in most scenes.
-3. Exactly ONE scene is the lesson card: its "board_title" (max 6 words) and "board_items" (2 to 5 items, max 4
-   words each, the exact list the narration of THAT scene says in the same order) are drawn on a whiteboard.
-   Every other scene leaves board_title "" and board_items [].
-4. Last scene: one line that sums up the lesson + at most one short call to action ("Follow for the next lesson.").
+- 6 to 9 scenes, {words} words of narration in total.
+- Exactly ONE scene is the lesson card: its "board_title" (max 6 words) and "board_items" (2 to 5 items, max 4
+  words each, the exact list the narration of THAT scene says in the same order) are drawn on a whiteboard (the
+  memory aid in a lesson; the day's checklist in a journey). Every other scene: board_title "", board_items [].
 
 RULES
-- Accurate: if the source doesn't support a detail, leave it out. Never give advice that contradicts FAA rules.
-- Second person ("you"), present tense, short spoken sentences. {words} words of narration in 6 to 8 scenes.
-- Characters: "characters" = exactly these two, names and looks word for word: {cast}
+- Accurate: if the source doesn't support a detail, leave it out. Never contradict FAA rules.
+- "characters" = exactly these two, names and looks word for word: {cast}
 - "locations" = exactly: {locations}; each scene's "location" is one of these names.
 - IMAGE PROMPTS: two per scene ("image_prompt", "image_prompt_2"), different pictures. Name "the student" and/or
   "the instructor" in most shots; simple, eye-level, one clear action (pointing at a gauge, talking on the radio,
@@ -62,7 +76,7 @@ RULES
   Leave image_prompt_3 / image_prompt_4 empty and their locations "none".
 - "sfx": "none" on almost every scene; at most 2 scenes may name ONE fitting sound from: {sfx_list}
 - fact_ledger: one "label: value" line per number, name or rule you use, copied from the source.
-- title: the lesson name, 3-7 words. hook_overlay: 2-5 words. twist_scene: the index of the lesson-card scene.
+- title: 3-7 words. hook_overlay: 2-5 words. twist_scene: the index of the lesson-card scene.
 - caption: line 1 = what people search ("How do pilots talk to ATC?"), line 2 = a question for comments.
 - hashtags: 5 without # (topic + aviation words), never fyp/viral.
 - description: 3-4 sentences that explain the lesson in full for the video description.
@@ -91,6 +105,7 @@ def lesson_story(history: list[dict], api_key: str, sfx_list: str) -> dict:
         log(f"Lesson research skipped ({str(e)[:120]})")
     prompt = PROMPT.format(
         channel=CONFIG["channel_name"], title=item["title"], level=item.get("level", "student"),
+        format=item.get("format", "lesson"),
         key=f"KEY POINTS TO COVER: {item['key']}" if item.get("key") else "", facts=mark_source(facts[:9000]),
         words="{} to {}".format(*CONFIG.get("story_words", [138, 152])),
         cast=json.dumps(CAST), locations=json.dumps(LOCATIONS), sfx_list=sfx_list)
