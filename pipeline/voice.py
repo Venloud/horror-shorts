@@ -64,17 +64,25 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
         # one take: the speech keeps its natural speed (slowing Kokoro drags the words); the pace comes from the
         # pauses, scaled until the whole narration lands near the target words per minute
         story["_pause_scale"] = 1.0
+        forced = speed is not None
         narr = _narrate_once(story, outdir, speed)
-        if target and speed is None and narr["duration"] > 5:
+        if target and not forced and narr["duration"] > 5:
             for _ in range(3):
                 wpm = len(narr["words"]) / narr["duration"] * 60
-                if abs(wpm / float(target) - 1) <= 0.03:
-                    break
+                if abs(wpm / float(target) - 1) <= 0.04 or (story["_pause_scale"] >= 1.3 and speed and speed <= 0.8):
+                    break  # close enough, or at the limits (pauses x1.3, speed 0.8)
+                # owner 2026-11-30 ("blablabla PAUSE"): pauses may only grow a little; the rest comes from a
+                # slightly slower voice, so speech and silence stay in proportion
                 n_gaps = max(1, len(story.get("voice_delivery") or []) - 1)
-                need = len(narr["words"]) / float(target) * 60 - narr["duration"]  # seconds to add (or remove)
-                step = need / n_gaps / 0.3  # average designed pause is ~0.3 s
-                story["_pause_scale"] = round(min(3.0, max(0.4, story["_pause_scale"] + step)), 3)
-                log(f"Pace {wpm:.0f} wpm vs target {target}: pauses x{story['_pause_scale']}")
+                need = len(narr["words"]) / float(target) * 60 - narr["duration"]
+                scale = min(1.3, max(0.7, story["_pause_scale"] + need / n_gaps / 0.3))
+                used = (scale - story["_pause_scale"]) * 0.3 * n_gaps
+                story["_pause_scale"] = round(scale, 3)
+                rest = need - used  # seconds still missing -> slow the speech by that share
+                cur = float(narr["speed"])
+                speech = max(1.0, narr["duration"] - n_gaps * 0.3 * scale)
+                speed = round(min(1.1, max(0.8, cur * speech / max(1.0, speech + rest))), 3)
+                log(f"Pace {wpm:.0f} wpm vs target {target}: pauses x{story['_pause_scale']}, speed {speed}")
                 narr = _narrate_once(story, outdir, speed)
             narr["wpm"] = round(len(narr["words"]) / narr["duration"] * 60)
             log(f"Pace: {narr['wpm']} words per minute")
@@ -416,15 +424,15 @@ def _boundary(line: str, nxt: str) -> tuple[str, float]:
     end = line.rstrip("\"')]")[-1:]
     n_next = len(nxt.split())
     if end == "?" and not nxt.rstrip().endswith("?"):
-        return ("answer", 0.62) if n_next <= 10 else ("beat", 0.3)
+        return ("answer", 0.5) if n_next <= 10 else ("beat", 0.24)
     if _JOIN.match(nxt) and not line.endswith("?"):  # "...say. But the moment..." runs straight on
         return "flow", 0.0
     if len(line.split()) <= 5:
-        return "process", 0.36
+        return "process", 0.3
     if _TURN.match(nxt):
         return "beat", 0.16
     if _FACT.search(line) and n_next >= 4:
-        return "process", 0.34
+        return "process", 0.28
     return "flow", 0.0
 
 
@@ -594,7 +602,7 @@ def _narrate_flow(story: dict, outdir: Path, speed: float | None = None) -> dict
             natural = max(0.0, gap_b - gap_a)
             kind, want = _boundary(pc["line"], pieces[nxt]["line"])
             if kind == "flow":
-                want = 0.1 if pieces[nxt]["scene"] != pc["scene"] else min(natural, 0.07)
+                want = 0.14 if pieces[nxt]["scene"] != pc["scene"] else max(0.08, min(natural, 0.12))
             scale = float(story.get("_pause_scale", 1.0))
             want = max(0.03, (want + float(rng.uniform(-0.03, 0.04))) * (scale if kind != "flow" else 1.0))                 + plan.get("pause_s", 0.0)
             half = natural / 2  # the cut sits mid-gap: this segment ends with half the natural gap
