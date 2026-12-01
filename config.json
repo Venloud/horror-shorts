@@ -262,10 +262,9 @@
   ],
   "voice": "am_adam",
   "voice_test_pool": [
-    "am_adam",
-    "am_michael"
+    "am_fenrir"
   ],
-  "voice_speed": 1.1,
+  "voice_speed": 0.92,
   "voice_lang": "a",
   "caption_font": "Anton",
   "caption_font_file": "assets/fonts/Anton-Regular.ttf",
@@ -466,5 +465,6 @@
   ],
   "packaging_genre": "aviation lesson",
   "mascot": false,
-  "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here."
+  "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here.",
+  "voice_note": "2026-11-30: am_fenrir at 0.92 is the closest Kokoro voice to the @pilotslifedaily narrator (F0 135 vs 133 Hz, timbre cos 0.95, ~160 wpm); runner-up am_michael at 1.04."
 }
