@@ -20,7 +20,17 @@ class Humanize(unittest.TestCase):
         s = voice._pause_after("You line up on the runway and wait.", "You wait.", rng)
         r = voice._pause_after("You line up on the runway and wait.", "It's called a slip.", rng)
         self.assertGreater(q, s)
-        self.assertGreater(r, 0.3)
+        self.assertGreater(r, s)
+
+    def test_rhetorical_question_waits_and_thoughts_flow(self):
+        self.assertEqual(voice._boundary("You know what's scarier than flying?", "Talking to ATC.")[0], "answer")
+        self.assertEqual(voice._boundary("You know exactly what you want to say.",
+                                         "You press the button and wait.")[0], "flow")
+        self.assertEqual(voice._boundary("Class A starts at 18,000 feet.", "Pilots must fly under IFR there.")[0],
+                         "process")
+        g = voice._groups(["You key the mic.", "You know exactly what you want to say.",
+                           "You press the button and your mind goes blank.", "But then you remember the trick."])
+        self.assertEqual(len(g), 2)  # "But then..." runs straight on
 
     def test_hook_and_punch_lines(self):
         rng = np.random.default_rng(1)
