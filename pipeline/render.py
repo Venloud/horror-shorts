@@ -466,7 +466,7 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     # Background music is deliberately a separate post-render stage.
     story["music_file"] = None
     story["music_source"] = "pending_separate_post_mix"
-    sting = _pick_file(ROOT / "assets" / "stings")
+    sting = None if CONFIG.get("bright_look") else _pick_file(ROOT / "assets" / "stings")
     ins = ["-i", str(joined), "-i", str(narration["path"])]
     achain = ["[1:a]anull[narr]"]
     mix = ["[narr]"]
@@ -527,6 +527,9 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     end_start = narration["duration"] + END_CARD_DELAY
     base = ("[0:v]eq=saturation=1.0:contrast=1.06:brightness=0.0:gamma=1.08,"
             "colorbalance=bs=0.05:bm=0.03:rh=-0.02,noise=alls=6:allf=t+u,vignette=PI/4.2")
+    bright = bool(CONFIG.get("bright_look"))  # pilot channel: clean, sunny, no horror grade or effects
+    if bright:
+        base = "[0:v]eq=saturation=1.06:contrast=1.02"
     if mode == "analog":  # VHS: softer, colour bleed, heavier grain (scanlines + timestamp below)
         base = ("[0:v]eq=saturation=0.82:contrast=1.1:brightness=-0.01:gamma=1.05,gblur=sigma=0.7,"
                 "chromashift=cbh=4:crh=-4,colorbalance=rs=0.04:bs=-0.02,noise=alls=14:allf=t+u,vignette=PI/3.8")
@@ -549,13 +552,13 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
                           f"s={W}x{H}:fps={FPS}[vz]"); cur = "[vz]"
             log(f"Zoom punches on {len(hits)} key words")
     hook_end = [max(0.0, starts[1] - 0.45)] if mode == "fast" and len(starts) > 1 else []
-    shake = effects.shake_expr(story, starts, extra=hook_end)
+    shake = None if bright else effects.shake_expr(story, starts, extra=hook_end)
     if shake:
         vparts.append(f"{cur}scale={int(W * 1.04)}:{int(H * 1.04)},crop={W}:{H}:x='{shake[0]}':y='{shake[1]}'[vs]"); cur = "[vs]"
-    flick = effects.flicker_expr(story, starts, total)
+    flick = None if bright else effects.flicker_expr(story, starts, total)
     if flick:
         vparts.append(f"{cur}eq=brightness='{flick}':eval=frame[vf]"); cur = "[vf]"
-    tex = effects.make_textures(workdir)
+    tex = {} if bright else effects.make_textures(workdir)
     if "fog" in tex:
         ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.2f}", "-i", str(tex["fog"])]
         vparts.append(f"{cur}[{idx}:v]overlay=x='-mod(t*22,{W})':y=0:shortest=1[vfog]"); cur = "[vfog]"; idx += 1

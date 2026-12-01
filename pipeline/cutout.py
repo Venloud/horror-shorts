@@ -146,6 +146,9 @@ def plan(story: dict) -> list[list[dict]]:
         shots = [v for v in (_valid(story, i, s, chars, locs) for s in shots) if v]
         if not shots:
             shots = _keyword_plan(story, i, chars, locs, n_shots)
+        if sc.get("board_title") and sc.get("board_items"):  # pilot lesson card, drawn by code, first in its scene
+            shots = [{"type": "screen", "kind": "whiteboard", "title": sc["board_title"],
+                      "items": list(sc["board_items"])[:5]}] + shots[:1]
         out.append(shots)
     log(f"Cutout plan: {sum(len(s) for s in out)} shots "
         f"({'LLM' if raw else 'keyword fallback'}): " +
@@ -565,6 +568,8 @@ def _wrap(draw: ImageDraw.ImageDraw, text: str, font, width: int) -> list[str]:
 
 def draw_screen(shot: dict, dest: Path, backdrop: Path | None = None) -> Path:
     """Dark-mode phone chat / handwritten note / laptop line, 1080x1920. Only the narration's own words."""
+    if shot.get("kind") == "whiteboard":
+        return draw_whiteboard(shot, dest, backdrop)
     if backdrop and backdrop.exists():
         bg = ImageOps.fit(Image.open(backdrop).convert("RGB"), (W, H)).filter(ImageFilter.GaussianBlur(18))
         bg = ImageEnhance.Brightness(bg).enhance(0.35)
@@ -631,6 +636,44 @@ def draw_screen(shot: dict, dest: Path, backdrop: Path | None = None) -> Path:
             for k, r in enumerate(rows):
                 d.text((bx + 32, y + 20 + k * 58), r, font=f, fill=(255, 255, 255))
             y += bh + 28
+    bg.save(dest)
+    return dest
+
+
+BOARD_COLORS = [(52, 120, 246), (46, 170, 90), (245, 150, 40), (230, 70, 70), (150, 90, 220)]
+
+
+def draw_whiteboard(shot: dict, dest: Path, backdrop: Path | None = None) -> Path:
+    """Pilot lesson card: a whiteboard with a title and 2-5 numbered items in colored circles (owner reference
+    @pilotslifedaily, "THE 5 W's OF ATC COMMUNICATION"). Text drawn here, never by the image model."""
+    if backdrop and backdrop.exists():
+        bg = ImageOps.fit(Image.open(backdrop).convert("RGB"), (W, H)).filter(ImageFilter.GaussianBlur(10))
+    else:
+        bg = Image.new("RGB", (W, H), (205, 225, 240))
+    d = ImageDraw.Draw(bg)
+    x0, y0, x1, y1 = 70, 330, W - 70, 1530
+    d.rounded_rectangle([x0 + 10, y0 + 16, x1 + 10, y1 + 16], 26, fill=(60, 60, 70))  # shadow
+    d.rounded_rectangle([x0 - 22, y0 - 22, x1 + 22, y1 + 22], 30, fill=(150, 156, 166))  # metal frame
+    d.rounded_rectangle([x0, y0, x1, y1], 18, fill=(250, 250, 247))
+    tf = _font(70, bold=True)
+    y = y0 + 70
+    for row in _wrap(d, str(shot.get("title", "")).upper(), tf, x1 - x0 - 120):
+        d.text((W // 2, y), row, font=tf, fill=(30, 34, 44), anchor="mt")
+        y += 86
+    d.line([(x0 + 70, y + 20), (x1 - 70, y + 20)], fill=(30, 34, 44), width=6)
+    items = [str(t) for t in shot.get("items") or []][:5]
+    f = _font(64, bold=True)
+    gap = (y1 - 60 - (y + 60)) / max(1, len(items))
+    gap = min(gap, 200)
+    yy = y + 70
+    for k, text in enumerate(items):
+        cx, cy = x0 + 140, int(yy + gap / 2)
+        d.ellipse([cx - 50, cy - 50, cx + 50, cy + 50], fill=BOARD_COLORS[k % len(BOARD_COLORS)])
+        d.text((cx, cy), str(k + 1), font=_font(58, bold=True), fill=(255, 255, 255), anchor="mm")
+        rows = _wrap(d, text.upper(), f, x1 - cx - 110)
+        for r_i, r in enumerate(rows[:2]):
+            d.text((cx + 90, cy + (r_i - (len(rows[:2]) - 1) / 2) * 72), r, font=f, fill=(30, 34, 44), anchor="lm")
+        yy += gap
     bg.save(dest)
     return dest
 

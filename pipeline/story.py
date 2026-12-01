@@ -68,6 +68,8 @@ SCHEMA = {
                     "image_query_2": {"type": "STRING"},
                     "image_query_3": {"type": "STRING"},
                     "image_query_4": {"type": "STRING"},
+                    "board_title": {"type": "STRING"},  # pilot lesson card (lesson.py)
+                    "board_items": {"type": "ARRAY", "items": {"type": "STRING"}},
                 },
                 "required": ["narration", "image_prompt", "image_prompt_2", "image_prompt_3", "image_prompt_4", "sfx",
                              "image_location", "image_location_2", "image_location_3", "image_location_4",
@@ -87,6 +89,7 @@ SCHEMA = {
         "pinned_comment": {"type": "STRING"},
         "hook_candidates": {"type": "ARRAY", "items": {"type": "STRING"}},
         "fact_ledger": {"type": "ARRAY", "items": {"type": "STRING"}},
+        "description": {"type": "STRING"},
         "hook_scores": {"type": "ARRAY", "items": {"type": "STRING"}},
     },
     "required": ["title", "premise", "hook_overlay", "scenes", "twist_scene",
@@ -2103,6 +2106,11 @@ def _write_story(history: list[dict], skipped: list[dict]) -> dict:
                 log(f"Inbox item {item['key']} SKIPPED for good. Reason: {reason}")
                 skipped.append({"source": item["key"], "skipped": True, "reason": reason})
             item = None
+
+    # Pilot lessons (owner 2026-11-30): one aviation lesson per video, fixed cast, whiteboard card
+    if mode == "lesson":
+        import lesson
+        return lesson.lesson_story(history, api_key, sfx_list)
 
     # 2) FBI case files
     if mode == "case" and not inspiration:

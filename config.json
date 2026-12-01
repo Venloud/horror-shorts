@@ -16,11 +16,11 @@
   "blocked_topics": [
     "Lizzie Borden"
   ],
-  "channel_name": "Night Files",
+  "channel_name": "Pilot Life",
   "story_min_score": 80,
   "story_words": [
-    138,
-    152
+    140,
+    160
   ],
   "subgenre_prompts": {
     "randomly catching feelings for a stranger (fictional romantic psychological horror)": "fiction_stranger_feelings.txt",
@@ -73,8 +73,8 @@
     "max_outputs": 3
   },
   "cutout_for_modes": [],
-  "cutout_look": "painted",
-  "cutout_style": "flat 2D cartoon illustration, clean dark outlines, simple shading, muted night palette, no text",
+  "cutout_look": "flat",
+  "cutout_style": "bright flat 2D cartoon illustration, clean bold dark outlines, simple cel shading, cheerful saturated colors, sunny daytime light, clear blue sky, friendly rounded characters with simple faces, vertical composition, no text, no letters, no speech bubbles, no watermark",
   "cutout_max_images": 18,
   "cutout_hard_max_images": 20,
   "explainer_for_modes": [],
@@ -160,11 +160,7 @@
     ]
   },
   "story_modes": [
-    "lore",
-    "mystery",
-    "lore",
-    "case",
-    "coldcase"
+    "lesson"
   ],
   "occasional_trilogies": {
     "enabled": false,
@@ -178,10 +174,10 @@
   "critic_min_score": 75,
   "gemini_min_interval": 4,
   "caption_search_style": true,
-  "trend_picking": true,
+  "trend_picking": false,
   "trend_min_ratio": 1.5,
   "trend_sample": 25,
-  "discovery": true,
+  "discovery": false,
   "discovery_sources": {
     "ntsb": true,
     "newspapers": true,
@@ -279,69 +275,56 @@
   "caption_words_per_group": 1,
   "music_volume": 0.14,
   "music_policy": "approved_files",
-  "music_owner_files": true,
+  "music_owner_files": false,
   "publish_priority_stamps": [
     "2026-10-25_0354"
   ],
-  "publish_music_overrides": {
-    "2026-10-25_0354": "unsolved_mystery.mp3"
-  },
+  "publish_music_overrides": {},
   "approved_music": [
-    "unsolved_mystery.mp3",
-    "bk_grnde.mp3",
-    "km_oppressive_gloom.mp3",
-    "km_unseen_horrors.mp3",
-    "km_gathering_darkness.mp3",
-    "km_darkest_child.mp3",
-    "km_lightless_dawn.mp3",
-    "km_ossuary_6_air.mp3",
-    "km_some_amount_of_evil.mp3",
-    "km_ghost_story.mp3"
+    "km_airport_lounge.mp3",
+    "km_carefree.mp3",
+    "km_wallpaper.mp3",
+    "km_easy_lemon.mp3",
+    "km_inspired.mp3",
+    "km_life_of_riley.mp3",
+    "km_local_forecast_elevator.mp3"
   ],
   "music_rotation": [
-    "unsolved_mystery.mp3",
-    "km_oppressive_gloom.mp3",
-    "km_unseen_horrors.mp3",
-    "bk_grnde.mp3",
-    "km_gathering_darkness.mp3",
-    "km_darkest_child.mp3",
-    "km_lightless_dawn.mp3",
-    "km_ossuary_6_air.mp3",
-    "km_some_amount_of_evil.mp3",
-    "km_ghost_story.mp3"
+    "km_airport_lounge.mp3",
+    "km_carefree.mp3",
+    "km_wallpaper.mp3",
+    "km_easy_lemon.mp3",
+    "km_inspired.mp3",
+    "km_life_of_riley.mp3",
+    "km_local_forecast_elevator.mp3"
   ],
   "track_volumes": {
-    "unsolved_mystery.mp3": 0.14,
-    "bk_grnde.mp3": 0.1,
-    "km_oppressive_gloom.mp3": 0.12,
-    "km_unseen_horrors.mp3": 0.12,
-    "km_gathering_darkness.mp3": 0.12,
-    "km_darkest_child.mp3": 0.12,
-    "km_lightless_dawn.mp3": 0.12,
-    "km_ossuary_6_air.mp3": 0.12,
-    "km_some_amount_of_evil.mp3": 0.12,
-    "km_ghost_story.mp3": 0.12
+    "km_airport_lounge.mp3": 0.12,
+    "km_carefree.mp3": 0.12,
+    "km_wallpaper.mp3": 0.12,
+    "km_easy_lemon.mp3": 0.12,
+    "km_inspired.mp3": 0.12,
+    "km_life_of_riley.mp3": 0.12,
+    "km_local_forecast_elevator.mp3": 0.12
   },
   "music_credits": {
-    "bk_grnde.mp3": "🎵 Music: bk grnde by Kitty katzzz",
-    "procedural_original": "Generated locally by FFmpeg for Night Files; no third-party recording.",
-    "km_oppressive_gloom.mp3": "🎵 Music: \"Oppressive Gloom\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_unseen_horrors.mp3": "🎵 Music: \"Unseen Horrors\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_gathering_darkness.mp3": "🎵 Music: \"Gathering Darkness\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_darkest_child.mp3": "🎵 Music: \"Darkest Child\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_lightless_dawn.mp3": "🎵 Music: \"Lightless Dawn\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_ossuary_6_air.mp3": "🎵 Music: \"Ossuary 6 - Air\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_some_amount_of_evil.mp3": "🎵 Music: \"Some Amount of Evil\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
-    "km_ghost_story.mp3": "🎵 Music: \"Ghost Story\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/"
+    "km_airport_lounge.mp3": "🎵 Music: \"Airport Lounge\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_carefree.mp3": "🎵 Music: \"Carefree\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_wallpaper.mp3": "🎵 Music: \"Wallpaper\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_easy_lemon.mp3": "🎵 Music: \"Easy Lemon\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_inspired.mp3": "🎵 Music: \"Inspired\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_life_of_riley.mp3": "🎵 Music: \"Life of Riley\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "km_local_forecast_elevator.mp3": "🎵 Music: \"Local Forecast - Elevator\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/",
+    "procedural_original": "Generated locally by FFmpeg; no third-party recording."
   },
   "sting_volume": 0.55,
   "sfx_volume": 0.32,
   "sfx_max_seconds": 4.5,
-  "sfx_max_per_video": 3,
-  "image_style_cf": "dark cinematic horror illustration, painterly digital art, bold ink linework, semi-realistic adult proportions and faces, moody cinematic lighting, deep shadows, muted desaturated colors with warm lamp and moonlight highlights, eerie atmosphere, detailed background, vertical composition, NOT a photograph, not cute, not childlike, not Pixar or Disney style, no text, no speech bubbles, no watermark, no gore",
+  "sfx_max_per_video": 2,
+  "image_style_cf": "bright flat 2D cartoon illustration, clean bold dark outlines, simple cel shading, cheerful saturated colors, sunny daytime light, clear blue sky, friendly rounded characters with simple faces, vertical composition, no text, no letters, no speech bubbles, no watermark",
   "image_check_per_minute": 10,
   "image_check_cloudflare": true,
-  "image_style_fallback": "single full-frame cinematic horror illustration, painterly, dark lighting, realistic adult proportions, vertical composition",
+  "image_style_fallback": "bright flat 2D cartoon illustration, sunny daytime, clean outlines, vertical composition",
   "mascot_intro": false,
   "tiktok_mode": "buffer",
   "buffer_purge": true,
@@ -364,18 +347,12 @@
   "hook_styles": {
     "enabled": true,
     "styles": [
-      "control",
-      "true_story",
-      "did_you_know",
-      "date",
-      "description",
-      "ending_first",
       "you_pov"
     ],
-    "note": "you_pov added 2026-11-29 (owner, Baldy POV reference): whole script in second person with hard numbers. Owner experiment 2026-11-24: each written story opens in the least-used eligible style (true_story and date only on true stories); history.json hook_style tags each video. Switch off: enabled false."
+    "note": "Pilot channel 2026-11-30: every lesson is told to 'you' (the student). you_pov added 2026-11-29 (owner, Baldy POV reference): whole script in second person with hard numbers. Owner experiment 2026-11-24: each written story opens in the least-used eligible style (true_story and date only on true stories); history.json hook_style tags each video. Switch off: enabled false."
   },
   "short_cut": {
-    "enabled": true,
+    "enabled": false,
     "label": "40s",
     "target_seconds": [
       36,
@@ -480,5 +457,14 @@
   "cover_seconds": 0.8,
   "year_reel_max_per_video": 4,
   "phrase_overlay_max": 3,
-  "music_rights_note": "2026-11-29: km_* tracks downloaded from incompetech.com (Kevin MacLeod, CC BY 4.0, commercial use OK, attribution required: music_credits goes in every description). Trimmed to 100 s. Full originals in Cody asset-library/inbox/kevin-macleod."
+  "music_rights_note": "2026-11-30: calm Kevin MacLeod tracks (CC BY 4.0, credit line in every description), trimmed to 100 s. Horror tracks removed from this fork (they stay in horror-shorts).",
+  "bright_look": true,
+  "search_suffix": "",
+  "channel_tags": [
+    "aviation",
+    "pilotlife"
+  ],
+  "packaging_genre": "aviation lesson",
+  "mascot": false,
+  "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here."
 }
