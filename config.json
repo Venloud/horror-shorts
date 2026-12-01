@@ -468,6 +468,6 @@
   "pilot_note": "Owner 2026-11-30: pilot lesson channel forked from Night Files (horror-shorts). Reference @pilotslifedaily. Lessons in data/pilot_lessons.json, writer pipeline/lesson.py. Never use Night Files accounts or secrets here.",
   "voice_note": "2026-11-30 owner picked #12: am_liam + am_puck blended 50/50 (Kokoro averages comma-separated voices), humanized delivery, pace control to voice_target_wpm 155.",
   "voice_humanize": true,
-  "voice_target_wpm": 155,
+  "voice_target_wpm": 145,
   "voice_previous": ""
 }
