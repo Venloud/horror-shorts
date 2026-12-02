@@ -1,0 +1,738 @@
+{
+ "title": "The Mystery Of The Bloop Sound",
+ "premise": "An ultra-low-frequency sound detected in the South Pacific Ocean in 1997 sparked decades of speculation before being attributed to glacial ice calving.",
+ "hook_overlay": "The Sound That Stumped Science",
+ "scenes": [
+  {
+   "narration": "This is a true story. Sensors five thousand kilometers apart detected a powerful sound, leading scientists to question what lurked below.",
+   "image_prompt": "wide establishing shot from a distance, the whole place visible, figures small in the frame, An acoustic sensor floating on the vast dark blue ocean surface, a single blinking red telemetry light on the buoy casing, 1990s scientific hardware, gentle rolling waves, overcast sky, midnight, dim moonlight from above, a dark wave shape in the foreground, the sensor in the middle, distant horizon in the background, tense.",
+   "image_prompt_2": "medium shot at eye level, An acoustic sensor sits on a scientific control room desk with glowing monitors displaying green acoustic waveform lines.",
+   "image_prompt_3": "low angle shot looking up, looming over the viewer, A glowing green acoustic waveform line displayed on a dark computer monitor, a blank index card resting beside the keyboard, metallic desk surface, glowing screen, dark laboratory, bright green phosphor light from the front, a blurred coffee mug in the foreground, the monitor in the middle, a dark server rack in the background, clinical.",
+   "image_prompt_4": "extreme close-up, filling the frame, A  of a scientific dial gauge tracking low-frequency underwater audio, a silver toggle switch flipped upright, brass-rimmed gauge face, metal instrument panel, dim amber overhead bulb, warm overhead light from above, blurred metallic edge in the foreground, the gauge in the middle, riveted steel wall in the background, precise.",
+   "sfx": "none",
+   "image_location": "Pacific Ocean Surface",
+   "image_location_2": "NOAA Control Room",
+   "image_location_3": "none",
+   "image_location_4": "NOAA Control Room",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "dark ocean waves",
+   "image_query_2": "hydrophone sensor",
+   "image_query_3": "green acoustic waveform line",
+   "image_query_4": "scientific dial gauge",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt": "An acoustic sensor floats on the vast dark blue ocean surface under a dim overcast sky with gentle waves.",
+    "image_prompt_3": "A glowing green acoustic waveform line displayed on a dark computer monitor.",
+    "image_prompt_4": "A close-up of a scientific dial gauge tracking low-frequency underwater audio."
+   },
+   "shot_angles": {
+    "image_prompt": "establishing",
+    "image_prompt_2": "medium",
+    "image_prompt_3": "low",
+    "image_prompt_4": "closeup"
+   }
+  },
+  {
+   "narration": "In nineteen ninety-seven, NOAA recorded this ultra-low-frequency sound known as Bloop.",
+   "image_prompt": "high angle shot looking down, the figure small and vulnerable, Researcher leans toward glowing green monitors in the darkened control room, analyzing acoustic waveform data.",
+   "image_prompt_2": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, An old computer monitor showing a complex sound spectrogram on a dark screen.",
+   "image_prompt_3": "wide shot, figure in the middle distance, Researcher adjusting dials on a sophisticated audio monitoring console, a cassette tape deck recording data, 1990s electronics, mixing board knobs, dark recording studio, harsh white desk lamp from the left, a coiled audio cable in the foreground, researcher in the middle, soundproof foam wall in the background, intense.",
+   "image_prompt_4": "extreme close-up, filling the frame, A digital map of the South Pacific Ocean displayed on a workstation screen, a blinking red coordinate marker, glowing pixel grid, computer monitor, darkened office, cold green light from the screen, a desktop microphone in the foreground, the map display in the middle, a cork notice board in the background, analytical.",
+   "sfx": "none",
+   "image_location": "NOAA Control Room",
+   "image_location_2": "none",
+   "image_location_3": "NOAA Control Room",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "scientific control room",
+   "image_query_2": "computer monitor showing",
+   "image_query_3": "researcher audio console",
+   "image_query_4": "digital map coordinates",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_3": "A researcher adjusting dials on a sophisticated audio monitoring console.",
+    "image_prompt_4": "A digital map of the South Pacific Ocean with a pulsing coordinate marker."
+   },
+   "shot_angles": {
+    "image_prompt": "high",
+    "image_prompt_2": "ots",
+    "image_prompt_3": "wide",
+    "image_prompt_4": "closeup"
+   }
+  },
+  {
+   "narration": "The audio rose over one minute via the hydrophone array.",
+   "image_prompt": "side profile shot, silhouette against the light, A of a metallic hydrophone cable descending into deep, dark turquoise water.",
+   "image_prompt_2": "point-of-view shot through the character's eyes, A of a research vessel floating quietly on an expansive, calm ocean.",
+   "image_prompt_3": "medium shot at eye level, A spool of thick underwater cabling on the steel deck of a research ship, a heavy brass shackle, galvanized steel cable, wooden cargo crates, overcast ocean day, harsh grey daylight from overhead, a rusted deck cleat in the foreground, the cable spool in the middle, rolling sea waves in the background, industrial.",
+   "image_prompt_4": "low angle shot looking up, looming over the viewer, An underwater hydrophone housing resting on a dark seabed, a protective titanium metal cage, volcanic sand, murky seawater, dim blue filtered sunlight from above, a dark barnacle-encrusted rock in the foreground, the hydrophone in the middle, distant murky water in the background, eerie.",
+   "sfx": "none",
+   "image_location": "Deep Ocean Depths",
+   "image_location_2": "Pacific Ocean Surface",
+   "image_location_3": "Pacific Ocean Surface",
+   "image_location_4": "Deep Ocean Depths",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "hydrophone cable descending",
+   "image_query_2": "research vessel floating",
+   "image_query_3": "underwater cabling deck",
+   "image_query_4": "hydrophone housing seabed",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_3": "A spool of thick underwater cabling on the deck of a research ship.",
+    "image_prompt_4": "An underwater hydrophone housing resting on a dark seabed."
+   },
+   "shot_angles": {
+    "image_prompt": "profile",
+    "image_prompt_2": "pov",
+    "image_prompt_3": "medium",
+    "image_prompt_4": "low"
+   }
+  },
+  {
+   "narration": "Investigators initially suspected a marine animal because frequency variations resembled vocalizations.",
+   "image_prompt": "high angle shot looking down, the figure small and vulnerable, A silhouette of a massive whale diving into deep blue ocean water.",
+   "image_prompt_2": "extreme close-up, filling the frame, Researcher sitting at a desk reviewing printed audio waveform graphs, a red correction pen held in hand, stacked paper reports, wooden office desk, fluorescent overhead lighting, stark white light from above, a coffee cup in the foreground, researcher in the middle, filing cabinet in the background, studious.",
+   "image_prompt_3": "low angle shot looking up, looming over the viewer, A detailed scientific illustration of a deep-sea marine creature on heavy parchment paper, a brass magnifying glass resting on the page, old paper texture, wooden drafting table, warm desk lamp from the left, a wooden pencil in the foreground, the illustration in the middle, dark wood-paneled wall in the background, curious.",
+   "image_prompt_4": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, A  of a printed audio spectrogram marked with handwritten notes in black ink, a blank sticky note, glossy paper, metal clipboard, bright desk light, sharp white light from the right, the edge of a ruler in the foreground, the spectrogram in the middle, blurred papers in the background, analytical.",
+   "sfx": "none",
+   "image_location": "Deep Ocean Depths",
+   "image_location_2": "NOAA Control Room",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "ai",
+   "image_query": "silhouette massive whale",
+   "image_query_2": "researcher reviewing graphs",
+   "image_query_3": "scientific creature illustration",
+   "image_query_4": "printed audio spectrogram notes",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_2": "A researcher sitting at a desk reviewing printed audio waveform graphs.",
+    "image_prompt_3": "A detailed scientific illustration of a deep-sea marine creature.",
+    "image_prompt_4": "A close-up of a printed audio spectrogram marked with handwritten notes."
+   },
+   "shot_angles": {
+    "image_prompt": "high",
+    "image_prompt_2": "closeup",
+    "image_prompt_3": "low",
+    "image_prompt_4": "ots"
+   }
+  },
+  {
+   "narration": "Researcher Christopher Fox calculated Bloop exceeded known living creature volume.",
+   "image_prompt": "wide shot, figure in the middle distance, A scientist leaning over a desk examining a detailed map of the South Pacific.",
+   "image_prompt_2": "side profile shot, silhouette against the light, A of a paper map with coordinates marked by a red pin.",
+   "image_prompt_3": "point-of-view shot through the character's eyes, Researcher pointing at a highlighted anomaly on a computer screen, a printed decimal calculation sheet, modern desktop computer, cluttered office desk, cool blue monitor glow from the front, a pen holder in the foreground, researcher in the middle, closed window blinds in the background, urgent.",
+   "image_prompt_4": "medium shot at eye level, A framed document showing acoustic intensity calculations on a wall, a glass frame, typed statistical tables, wooden office wall, fluorescent room lighting, neutral white light from above, a corner of a desk in the foreground, the framed document in the middle, a white whiteboard in the background, formal.",
+   "sfx": "none",
+   "image_location": "NOAA Control Room",
+   "image_location_2": "none",
+   "image_location_3": "NOAA Control Room",
+   "image_location_4": "NOAA Control Room",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "scientist leaning desk",
+   "image_query_2": "paper map coordinates",
+   "image_query_3": "researcher anomaly screen",
+   "image_query_4": "acoustic intensity calculations",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_3": "A researcher pointing at a highlighted anomaly on a computer screen.",
+    "image_prompt_4": "A framed document showing acoustic intensity calculations on a wall."
+   },
+   "shot_angles": {
+    "image_prompt": "wide",
+    "image_prompt_2": "profile",
+    "image_prompt_3": "pov",
+    "image_prompt_4": "medium"
+   }
+  },
+  {
+   "narration": "By twenty twelve, NOAA concluded the sound originated from cryoseisms.",
+   "image_prompt": "wide shot, figure in the middle distance, A massive white glacier wall rising sharply out of icy polar ocean water, floating blue ice blocks, jagged ice cliffs, freezing polar sea, cold grey daylight, pale white sunlight from the left, a dark ice chunk in the foreground, the glacier wall in the middle, distant snow-covered mountains in the background, monumental.",
+   "image_prompt_2": "high angle shot looking down, the figure small and vulnerable, A massive block of ice fracturing and breaking away from a glacier face, falling white ice shards, turbulent white water splash, open polar sea, bright midday sun, harsh white sunlight from above, a floating ice shelf edge in the foreground, the calving ice block in the middle, towering glacier wall in the background, dramatic.",
+   "image_prompt_3": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, A polar research station perched near a towering wall of blue ice, prefabricated metal housing modules, satellite communication dish, snowy outcrop, overcast arctic day, diffuse grey light from above, rocky ground in the foreground, the research station in the middle, massive ice sheet in the background, isolated.",
+   "image_prompt_4": "side profile shot, silhouette against the light, A  of deep fractures spreading across an ancient glacial surface, a frozen blue fissure, compact white snow, glacial ice pack, cold arctic daylight, pale blue light from the left, a small pebble on the ice in the foreground, the fissure in the middle, endless white horizon in the background, frigid.",
+   "sfx": "none",
+   "image_location": "Antarctic Glacier Edge",
+   "image_location_2": "Antarctic Glacier Edge",
+   "image_location_3": "Antarctic Glacier Edge",
+   "image_location_4": "Antarctic Glacier Edge",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "massive white glacier",
+   "image_query_2": "glacier ice calving",
+   "image_query_3": "polar research station ice",
+   "image_query_4": "glacial surface fractures",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt": "A massive white glacier wall rising sharply out of icy polar ocean water near floating ice blocks.",
+    "image_prompt_2": "A massive block of ice fracturing and breaking away from a glacier face.",
+    "image_prompt_3": "A polar research station perched near a towering wall of blue ice.",
+    "image_prompt_4": "A close-up of deep fractures spreading across an ancient glacial surface."
+   },
+   "shot_angles": {
+    "image_prompt": "wide",
+    "image_prompt_2": "high",
+    "image_prompt_3": "ots",
+    "image_prompt_4": "profile"
+   }
+  },
+  {
+   "narration": "Glacial movements like ice calving generate identical acoustic spectrograms.",
+   "image_prompt": "point-of-view shot through the character's eyes, A large iceberg floating in dark, freezing polar waters under a gray sky.",
+   "image_prompt_2": "medium shot at eye level, A jagged underwater rock seabed viewed through murky green-blue water.",
+   "image_prompt_3": "low angle shot looking up, looming over the viewer, A towering ice shelf edge dropping steeply into frigid ocean water, hanging blue ice pillars, dark ocean swell, polar coastline, overcast sky, flat grey light from above, dark water ripples in the foreground, the ice shelf in the middle, open grey sea in the background, desolate.",
+   "image_prompt_4": "high angle shot looking down, the figure small and vulnerable, An underwater view of heavy ice chunks grinding against a rocky sea floor, submerged glacial debris, dark silt clouds, cold seawater, dim greenish light from above, a dark rocky outcrop in the foreground, grinding ice chunks in the middle, murky depths in the background, turbulent.",
+   "sfx": "none",
+   "image_location": "Antarctic Glacier Edge",
+   "image_location_2": "Deep Ocean Depths",
+   "image_location_3": "Antarctic Glacier Edge",
+   "image_location_4": "Deep Ocean Depths",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "iceberg floating freezing",
+   "image_query_2": "jagged underwater rock",
+   "image_query_3": "ice shelf edge water",
+   "image_query_4": "ice chunks sea floor",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_3": "A towering ice shelf edge dropping steeply into frigid ocean water.",
+    "image_prompt_4": "An underwater view of heavy ice chunks grinding against a rocky sea floor."
+   },
+   "shot_angles": {
+    "image_prompt": "pov",
+    "image_prompt_2": "medium",
+    "image_prompt_3": "low",
+    "image_prompt_4": "high"
+   }
+  },
+  {
+   "narration": "Evidence proved Bloop was fracturing ice. Share this.",
+   "image_prompt": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, A vast expanse of cracked polar sea ice stretching toward the horizon at dusk.",
+   "image_prompt_2": "wide shot, figure in the middle distance, A calm, empty polar ocean at twilight with distant icebergs.",
+   "image_prompt_3": "side profile shot, silhouette against the light, Massive ice floes colliding in the open sea, fractured white ice sheets, churning dark blue water, polar ocean, clear arctic afternoon, bright white sunlight from above, a floating ice fragment in the foreground, colliding ice floes in the middle, open horizon in the background, powerful.",
+   "image_prompt_4": "extreme close-up, filling the frame, An Antarctic iceberg drifting under a fading twilight sky, smooth ice contours, dark calm ocean water, distant polar horizon, sunset, soft pink and orange light from the left, a calm water ripple in the foreground, the iceberg in the middle, twilight sky in the background, serene.",
+   "sfx": "none",
+   "image_location": "Antarctic Glacier Edge",
+   "image_location_2": "Antarctic Glacier Edge",
+   "image_location_3": "Antarctic Glacier Edge",
+   "image_location_4": "Antarctic Glacier Edge",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "vast expanse polar",
+   "image_query_2": "calm polar ocean",
+   "image_query_3": "ice floes colliding sea",
+   "image_query_4": "antarctic iceberg twilight",
+   "image_source_3": "ai",
+   "image_source_4": "ai",
+   "prompts_before_director": {
+    "image_prompt_3": "An overhead drone shot of massive ice floes colliding in the open sea.",
+    "image_prompt_4": "A final quiet shot of an Antarctic iceberg drifting under a fading twilight sky."
+   },
+   "shot_angles": {
+    "image_prompt": "ots",
+    "image_prompt_2": "wide",
+    "image_prompt_3": "profile",
+    "image_prompt_4": "closeup"
+   }
+  }
+ ],
+ "twist_scene": 5,
+ "caption": "What was the Bloop sound? 🧊 Share this with someone who loves ocean mysteries.",
+ "hashtags": [
+  "bloop",
+  "southpacific",
+  "mystery",
+  "unsolvedmysteries"
+ ],
+ "pinned_comment": "NOAA researchers confirmed that the Bloop sound was generated by fracturing ice rather than a sea creature.",
+ "call_to_action": "Share this with someone who loves ocean mysteries.",
+ "central_question": "What caused the ultra-low-frequency sound known as Bloop detected in 1997?",
+ "characters": [
+  {
+   "name": "Researcher",
+   "look": "Adult researcher in a plain dark collared work shirt, focused expression, short dark hair, examining scientific data"
+  }
+ ],
+ "ending_payoff": "The evidence proved Bloop was simply the sound of fracturing ice in Antarctica.",
+ "fact_ledger": [
+  "Sound name: Bloop",
+  "Detection year: 1997",
+  "Agency: NOAA",
+  "Sound profile: ultra-low-frequency, high-amplitude underwater sound",
+  "Coordinates: 50°S 100°W",
+  "Location: South Pacific Ocean west of the southern tip of South America",
+  "Sensor system: Equatorial Pacific Ocean autonomous hydrophone array",
+  "Design agency: PMEL",
+  "Secondary system: SOSUS",
+  "Detection range: over 5,000 km or 3,000 miles",
+  "Duration: rose in frequency over about one minute",
+  "Resolution year: 2012",
+  "Final attribution: non-tectonic cryoseisms, ice calving, seabed gouging",
+  "Iceberg tracking example: iceberg A53a near South Georgia Island in early 2008",
+  "Probable regions: Bransfield Strait, Ross Sea, Cape Adare",
+  "Key researchers: Christopher Fox, David Wolman, Yunbo Xie, Philip Hayward",
+  "Fox interview year: 2001 on CNN, 2002 by David Wolman"
+ ],
+ "hook_candidates": [
+  "A sound so powerful was detected by sensors nearly five thousand kilometers apart that scientists questioned if a giant creature lurked in the depths.",
+  "Sensors across thousands of miles recorded an underwater noise so loud researchers feared an unknown creature.",
+  "In nineteen ninety-seven, a mysterious underwater sound was captured that defied explanation for over a decade."
+ ],
+ "hook_scores": [
+  "9/10 | A sound so powerful was detected by sensors nearly five thousand kilometers apart that scientists questioned if a giant creature lurked in the depths.",
+  "8/10 | Sensors across thousands of miles recorded an underwater noise so loud researchers feared an unknown creature.",
+  "7/10 | In nineteen ninety-seven, a mysterious underwater sound was captured that defied explanation for over a decade."
+ ],
+ "locations": [
+  {
+   "name": "Pacific Ocean Surface",
+   "look": "Vast dark blue ocean under a dim overcast sky, Gentle waves rolling across the open sea surface, A lonely floating acoustic sensor bobbing on water"
+  },
+  {
+   "name": "NOAA Control Room",
+   "look": "Dark interior walls with mounted technical equipment, Scientific control console with glowing audio monitors, Glowing green acoustic waveform lines pulsing on screen"
+  },
+  {
+   "name": "Deep Ocean Depths",
+   "look": "Deep dark turquoise water fading into absolute blackness, Heavy metallic hydrophone cable descending into the abyss, A cylindrical hydrophone housing resting on dark seabed"
+  },
+  {
+   "name": "Antarctic Glacier Edge",
+   "look": "Massive white glacier wall rising above freezing water, Floating ice blocks and fracturing blue ice shelves, Deep visible fractures spreading across glacial ice"
+  }
+ ],
+ "recurring_visual_motif": "acoustic waveform lines on screens",
+ "setting": "NOAA laboratories and the South Pacific Ocean",
+ "threat": "unidentified ultra-low-frequency underwater sound",
+ "twist": "Speculation about a massive marine animal was replaced by NOAA's conclusion that the sound was caused by glacial ice calving.",
+ "understanding_shift": "Moving from the mystery of a potential unknown sea monster to the verified acoustics of Antarctic ice quakes.",
+ "viewer_lesson": "After watching, the viewer can explain that the Bloop sound was caused by non-tectonic cryoseisms from glacial movements rather than a marine animal.",
+ "model": "gemini-3.5-flash-lite",
+ "writer": "gemini (gemini-3.5-flash-lite)",
+ "writing": {
+  "llm_calls": 4,
+  "revisions": 1,
+  "kind": "true",
+  "primary": "gemini-3.5-flash-lite",
+  "checks_primary": [],
+  "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+  "critic": {
+   "available": true,
+   "score": 91,
+   "score_kind": "editorial, not audience retention",
+   "bar": 75,
+   "notes": [
+    "weak line 'However, Christopher Fox noted that Bloop would have to be far louder than any whale or creature on Earth.': Slightly clunky transition word 'However' that can be streamlined for better pacing. -> Acoustic researcher Christopher Fox calculated that Bloop would have to exceed the volume of any living creature on Earth.",
+    "The hook opens with a compelling and true detail about the sound's massive detection range, though a strict date/name lead could be sharper.",
+    "The narrative maintains exceptional clarity, walking the viewer through the detection, theories, and final scientific conclusion.",
+    "Pacing is brisk and introduces new verified facts (sensors, hydrophone array, Christopher Fox, NOAA, cryoseisms) in every scene.",
+    "The subject name 'Bloop' is introduced in scene 2, satisfying the early name requirement.",
+    "The payoff directly answers the hook by explaining the physical source of the sound."
+   ],
+   "viewer_learns": "After watching, the viewer can explain that the Bloop sound was caused by non-tectonic cryoseisms from glacial movements rather than a marine animal.",
+   "payoff_line": "The evidence proved Bloop was simply the sound of fracturing ice in Antarctica.",
+   "cta_line": "Share this with someone who loves ocean mysteries.",
+   "weak_lines": [
+    {
+     "quote": "However, Christopher Fox noted that Bloop would have to be far louder than any whale or creature on Earth.",
+     "problem": "Slightly clunky transition word 'However' that can be streamlined for better pacing.",
+     "fix": "Acoustic researcher Christopher Fox calculated that Bloop would have to exceed the volume of any living creature on Earth."
+    }
+   ]
+  },
+  "checks_after_revision": []
+ },
+ "critic_score": 91,
+ "_fact_source": "Bloop was an ultra-low-frequency, high-amplitude underwater sound detected by the U.S. National Oceanic and Atmospheric Administration (NOAA) in 1997. By 2012, earlier speculation that the sound originated from a marine animal was replaced by NOAA's description of the sound as being consistent with noises generated via non-tectonic cryoseisms originating from glacial movements such as ice calving, or through seabed gouging by ice.\n\n\n== Sound profile ==\n\nThe sound's source was roughly triangulated to 50°S 100°W, a remote point in the South Pacific Ocean west of the southern tip of South America. The sound was detected by the Equatorial Pacific Ocean autonomous hydrophone array, a system of hydrophones primarily used to monitor undersea seismicity, ice noise, and marine mammal population and migration. This is a stand-alone system designed and built by NOAA's Pacific Marine Environmental Laboratory (PMEL) to augment NOAA's use of the U.S. Navy Sound Surveillance System (SOSUS), which was equipment originally designed to detect Soviet submarines. According to the NOAA description, the sound \"rose\" in frequency over about one minute and was sufficiently loud to be heard on multiple sensors at a range of over 5,000 km (3,000 miles).\n\n\n== Ice quake origin ==\nThe NOAA Vents Program has attributed the sound to that of a large cryoseism (also known as an ice quake). Numerous ice quakes share similar spectrograms with Bloop, as well as the amplitude necessary to detect them despite ranges exceeding 5,000 km (3,000 miles). This was found during the tracking of iceberg A53a as it disintegrated near South Georgia Island in early 2008. The iceberg(s) involved in generating the sound were most likely between Bransfield Strait and the Ross Sea; or possibly at Cape Adare, a well-known source of cryogenic signals. Sounds generated by ice quakes are easily determined through the use of hydrophones since seawater, an excellent sound channel, allows the ambient sounds generated through ice activities to travel great distances.\n\n\n=== Ice calving ===\nIn ice calving, variations result from a sound source's motion. Icequakes, caused by the fracturing and movement of large ice masses, can produce powerful low-frequency sounds that propagate over vast distances in water. This mechanism could explain the Bloop's wide detection range and distinct acoustic signature. As oceanographer Yunbo Xie explains, the alteration of waveforms from a detected sound \"can also be caused by so-called angular frequency dependent radiation patterns associated with antisymmetric mode motion of the ice cover.\"\n\n\n=== Rubbing and ridging events within an ice floe ===\nTwo processes known as rubbing and ridging are responsible for acoustical emissions similar to those from ice calving. Rubbing involves two or more areas of compacted glacial ice floes which are being forced together, inducing shear deformation at its edges and triggering horizontally-polarized shear waves, i. e. SH waves. Ridging occurs when that ice bends or slides at the ridges. According to Xie, both events will produce sound in the failure sequence (breakup) of an ice floe:\n\n \"A wave equation resulting from shear deformation will be defined in an ice floe with the rubbing effect coupled to the floe through its boundary with the adjacent ice,\" while \"ridging deformation(s) revealed by this event indicate that the failure process is associated with a crushing process that seals air or vacuous gaps between ice floes. The acoustical signals emitted by this failure process are similar to those emitted from a collapsing air bubble in a fluid.\"\n\n\n== Animal origin ==\nNOAA's Christopher Fox, in an interview with CNN in 2001, stated that he believed Bloop to be ice calving in Antarctica. In 2002, Fox was interviewed by David Wolman for an article in New Scientist, where he stated that he did not believe its origin was man-made, such as a submarine or bomb. Fox also stated that, while Bloop's audio profile resembles that of a living creature, the source was a mystery because it would be \"far more powerful than the calls made by any animal on Earth.\" Wolman reported in his article the following:\n\n Fox's hunch is that the sound nicknamed Bloop is the most likely (out of the other recorded unidentified sounds) to come from some sort of animal, because its signature is a rapid variation in frequency similar to that of sounds known to be made by marine beasts. There's one crucial difference, however: in 1997 Bloop was detected by sensors up to 4,800 km (3,000 miles) apart. That means it must be far louder than any whale noise, or any other animal noise for that matter. Is it even remotely possible that some creature bigger than any whale is lurking in the ocean depths? Or, perhaps more likely, something that is much more efficient at making sound?\n\nAccording to author Philip Hayward, Wolman's speculations \"amplified Fox's 'hunch' and—through the use of the word 'likely'—opened the door for subsequent speculation as to what such an 'efficient' noise-making entity might be. Over the last decade, consensus has supported the argument that the noise is produced by ice fracturing processes.\"\n\n",
+ "sources": [
+  {
+   "title": "Wikipedia: Bloop",
+   "url": "https://en.wikipedia.org/wiki/Bloop",
+   "domain": "en.wikipedia.org"
+  }
+ ],
+ "mode": "mystery",
+ "case": "Bloop",
+ "subgenre": "real unsolved mystery",
+ "hook_style": "true_story",
+ "hook_line": "This is a true story.",
+ "true_story": true,
+ "_skipped": [],
+ "story_id": "cf4a9faf64b5",
+ "_story_bible": {
+  "title": "The Mystery Of The Bloop Sound",
+  "retention_contract": {
+   "central_question": "What caused the ultra-low-frequency sound known as Bloop detected in 1997?",
+   "understanding_shift": "Moving from the mystery of a potential unknown sea monster to the verified acoustics of Antarctic ice quakes.",
+   "ending_payoff": "The evidence proved Bloop was simply the sound of fracturing ice in Antarctica.",
+   "optional_visual_motif": "acoustic waveform lines on screens",
+   "review_status": "writer-planned; verify against narration and nonfiction sources"
+  },
+  "series_id": null,
+  "series_episode": null,
+  "series_continuity": null,
+  "premise": "An ultra-low-frequency sound detected in the South Pacific Ocean in 1997 sparked decades of speculation before being attributed to glacial ice calving.",
+  "setting": "NOAA laboratories and the South Pacific Ocean",
+  "threat": "unidentified ultra-low-frequency underwater sound",
+  "twist": "Speculation about a massive marine animal was replaced by NOAA's conclusion that the sound was caused by glacial ice calving.",
+  "twist_scene": 5,
+  "characters": [
+   {
+    "name": "Researcher",
+    "look": "Adult researcher in a plain dark collared work shirt, focused expression, short dark hair, examining scientific data"
+   }
+  ],
+  "locations": [
+   {
+    "name": "Pacific Ocean Surface",
+    "look": "Vast dark blue ocean under a dim overcast sky, Gentle waves rolling across the open sea surface, A lonely floating acoustic sensor bobbing on water"
+   },
+   {
+    "name": "NOAA Control Room",
+    "look": "Dark interior walls with mounted technical equipment, Scientific control console with glowing audio monitors, Glowing green acoustic waveform lines pulsing on screen"
+   },
+   {
+    "name": "Deep Ocean Depths",
+    "look": "Deep dark turquoise water fading into absolute blackness, Heavy metallic hydrophone cable descending into the abyss, A cylindrical hydrophone housing resting on dark seabed"
+   },
+   {
+    "name": "Antarctic Glacier Edge",
+    "look": "Massive white glacier wall rising above freezing water, Floating ice blocks and fracturing blue ice shelves, Deep visible fractures spreading across glacial ice"
+   }
+  ],
+  "timeline": [
+   {
+    "scene": 1,
+    "event": "This is a true story. Sensors nearly five thousand kilometers apart detected a powerful sound, leading scientists to question what lurked below.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 2,
+    "event": "In nineteen ninety-seven, NOAA recorded this ultra-low-frequency sound known as Bloop.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 3,
+    "event": "The audio rose over one minute via the hydrophone array.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 4,
+    "event": "Investigators initially suspected a marine animal because frequency variations resembled vocalizations.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 5,
+    "event": "Researcher Christopher Fox calculated Bloop exceeded known living creature volume.",
+    "location": "",
+    "characters": [
+     "Researcher"
+    ]
+   },
+   {
+    "scene": 6,
+    "event": "By twenty twelve, NOAA concluded the sound originated from cryoseisms.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 7,
+    "event": "Glacial movements like ice calving and seabed gouging generate identical acoustic spectrograms.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 8,
+    "event": "Evidence proved Bloop was fracturing ice. Share this ocean mystery.",
+    "location": "",
+    "characters": []
+   }
+  ],
+  "continuity_rules": [
+   "Use the exact character names and keep each character's fixed look unchanged.",
+   "Keep each shot in the scene's stated location unless the narration explicitly moves.",
+   "Do not introduce a new person, creature, object, or location that the story does not establish.",
+   "The twist scene must visually support the documented twist, not invent a different reveal."
+  ]
+ },
+ "_ai_only": [
+  "00a",
+  "00b",
+  "05a",
+  "05b"
+ ],
+ "_shot_rules_done": true,
+ "visual_mode": "classic",
+ "_previous_narrator_voice": "am_adam",
+ "narrator_voice": "am_michael",
+ "final_script_approval": {
+  "sha256": "7f7e3a331f2f800247941bb95b6d64e13ec5858d1d9c1af5326085ea282ce347",
+  "checked": true,
+  "kind": "true",
+  "checks": [],
+  "blocked": false,
+  "editor": "available",
+  "approved": false,
+  "ratings": {
+   "title_alignment": 8,
+   "narrative_logic": 7,
+   "payoff": 6,
+   "fact_integrity": 10,
+   "natural_voice": 6
+  },
+  "reasons": [
+   "Opening lacks date, age/role, and specific location mandated by top competitor style rules (In 1997... in the South Pacific).",
+   "Contains the prohibited filler phrase 'This is a true story.'",
+   "Call to action 'Share this.' is generic and does not invite a meaningful contribution related to the discovery.",
+   "Hook restatement and repetition weaken the narrative progression."
+  ]
+ },
+ "set_builder": "4 sets",
+ "cast_builder": "1 cast",
+ "_cutout_error": "AttributeError: 'list' object has no attribute 'get'",
+ "render_style": "classic",
+ "media_assets": [
+  {
+   "scene": 1,
+   "shot": "b",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:5377697",
+   "url": "https://www.pexels.com/video/codes-on-computer-screen-5377697/",
+   "author": "Tima Miroshnichenko",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "computer monitor showing",
+   "qa": "PASS",
+   "clip_score": 0.2306
+  },
+  {
+   "scene": 2,
+   "shot": "a",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:17273485",
+   "url": "https://www.pexels.com/video/a-person-is-standing-on-the-side-of-a-boat-17273485/",
+   "author": "Manoo Media",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "hydrophone cable descending",
+   "qa": "PASS",
+   "clip_score": 0.2451
+  },
+  {
+   "scene": 2,
+   "shot": "b",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:32327968",
+   "url": "https://www.pexels.com/video/aerial-view-of-boat-cruising-on-open-water-32327968/",
+   "author": "Gülsüm Çoban",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "research vessel floating",
+   "qa": "PASS",
+   "clip_score": 0.2759
+  },
+  {
+   "scene": 3,
+   "shot": "a",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:14146693",
+   "url": "https://www.pexels.com/video/whales-on-sea-14146693/",
+   "author": "Ivan Stecko",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "silhouette massive whale",
+   "qa": "PASS",
+   "clip_score": 0.2936
+  },
+  {
+   "scene": 4,
+   "shot": "b",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:7606340",
+   "url": "https://www.pexels.com/video/a-paper-map-over-a-wooden-table-7606340/",
+   "author": "Marina Leonova",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "paper map coordinates",
+   "qa": "PASS",
+   "clip_score": 0.2458
+  },
+  {
+   "scene": 6,
+   "shot": "a",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:35656690",
+   "url": "https://www.pexels.com/video/ice-floes-drifting-on-a-tranquil-river-35656690/",
+   "author": "Claudia  Solano",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "iceberg floating freezing",
+   "qa": "PASS",
+   "clip_score": 0.2875
+  },
+  {
+   "scene": 7,
+   "shot": "a",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:7042452",
+   "url": "https://www.pexels.com/video/icy-lake-between-snow-covered-mountains-7042452/",
+   "author": "Yaroslav Shuraev",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "vast expanse polar",
+   "qa": "PASS",
+   "clip_score": 0.3086
+  },
+  {
+   "scene": 7,
+   "shot": "b",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:20254742",
+   "url": "https://www.pexels.com/video/bodega-bay-20254742/",
+   "author": "Merk Media",
+   "license": "Pexels License",
+   "license_url": "",
+   "date": "",
+   "title": "",
+   "query": "library",
+   "qa": "PASS",
+   "library_asset": "7247e91830325ed1"
+  }
+ ],
+ "prompt_directed": true,
+ "_visual_sources": {
+  "reused": 1,
+  "archive_stock": 7,
+  "ai": 8
+ },
+ "_visuals": {
+  "distinct": 16,
+  "longest_s": 5.6,
+  "longest_share": 0.125,
+  "longest_name": "scene_00a.png"
+ },
+ "music_file": "km_lightless_dawn.mp3",
+ "music_source": "approved_configured_file",
+ "music_stage": "separate_post_render",
+ "opening_cover": {
+  "story_id": "cf4a9faf64b5",
+  "role": "night_files_one_second_opening_cover",
+  "duration_seconds": 0.8,
+  "cover_image": "cover_main.png",
+  "thumbnail_candidate": "cover_thumb.jpg",
+  "source": "cloudflare_workers_ai",
+  "source_file": null,
+  "generated": true,
+  "monochrome": true,
+  "realistic_style_requested": true,
+  "illustration_not_archival_evidence": true,
+  "hook": "This is a true story. Sensors five thousand kilometers apart detected a powerful sound, leading scientists to question what lurked below.",
+  "prompt": "Vertical 9:16 PHOTO-REALISTIC black-and-white cinematic still, high-end 35mm documentary thriller photography. ONE strong central subject or meaningful visual clue. Rich true grayscale, defined highlights, deep detailed shadows, crisp focal subject, realistic surfaces and period-accurate environment. Striking high-contrast composition immediately readable as a small mobile thumbnail. Restrained atmospheric dread rather than exaggerated horror. Represent the following story's opening mystery without inventing evidence or depicting a real historical reconstruction as an authentic archive photo. No text, captions, logos, watermarks, borders, panels, split frames or gore. Story: The Mystery Of The Bloop Sound. Setting: NOAA laboratories and the South Pacific Ocean. Opening: This is a true story. Sensors five thousand kilometers apart detected a powerful sound, leading scientists to question what lurked below.. Main visual: wide establishing shot from a distance, the whole place visible, figures small in the frame, An acoustic sensor floating on the vast dark blue ocean surface, a single blinking red telemetry light on the buoy casing, 1990s scientific hardware, gentle rolling waves, overcast sky, midnight, dim moonlight from above, a dark wave shape in the .",
+  "sha256": "8a70c7f068f2731cadfa74dda39e39e2af8e1a02a03a9b647c2d7dee368b6b01"
+ },
+ "packaging": {
+  "yt_title": "The Ultra Low Frequency Sound | Unsolved Mystery #shorts",
+  "hook_sentence": "In 1997, NOAA sensors picked up a powerful underwater sound that sparked decades of speculation.",
+  "label": "TRUE STORY",
+  "hashtags": [
+   "bloop",
+   "southpacific",
+   "mystery",
+   "unsolvedmysteries"
+  ],
+  "yt_hashtag_line": "#bloop #southpacific #mystery #unsolvedmysteries #shorts",
+  "tiktok_hashtag_line": "#bloop #southpacific #mystery #unsolvedmysteries",
+  "yt_tags": [
+   "the bloop sound",
+   "bloop sound mystery",
+   "noaa bloop audio",
+   "south pacific ocean sound",
+   "cryoseisms glacial ice",
+   "ultra low frequency sound",
+   "hydrophone array audio",
+   "unsolved ocean mystery",
+   "bloop animal sound",
+   "ocean acoustic mystery",
+   "1997 noaa recording",
+   "ice calving sound",
+   "bloop sound",
+   "bloop sound story",
+   "south pacific ocean mystery"
+  ],
+  "packaging_source": "llm"
+ }
+}

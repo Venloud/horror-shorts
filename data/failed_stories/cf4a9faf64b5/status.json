@@ -1,0 +1,9 @@
+{
+ "story_id": "cf4a9faf64b5",
+ "title": "The Mystery Of The Bloop Sound",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-02T22:29:08+00:00",
+ "last_stage": "production_gate",
+ "last_error": "RuntimeError: final video duration 45.03s is outside 36-44s"
+}

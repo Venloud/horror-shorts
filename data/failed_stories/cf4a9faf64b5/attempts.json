@@ -1,0 +1,17 @@
+[
+ {
+  "at": "2026-12-01T17:22:28+00:00",
+  "stage": "production_gate",
+  "error": "RuntimeError: final video duration 54.97s is outside 36-44s"
+ },
+ {
+  "at": "2026-12-02T13:38:51+00:00",
+  "stage": "production_gate",
+  "error": "RuntimeError: final video duration 47.50s is outside 36-44s"
+ },
+ {
+  "at": "2026-12-02T22:29:08+00:00",
+  "stage": "production_gate",
+  "error": "RuntimeError: final video duration 45.03s is outside 36-44s"
+ }
+]
