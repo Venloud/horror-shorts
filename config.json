@@ -274,6 +274,7 @@
     "am_michael"
   ],
   "voice_speed": 1.1,
+  "voice_polish": true,
   "voice_lang": "a",
   "caption_font": "Anton",
   "caption_font_file": "assets/fonts/Anton-Regular.ttf",
