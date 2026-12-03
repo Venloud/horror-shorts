@@ -14,6 +14,26 @@ MAX_PAUSE = 0.24   # longest pause the TTS may keep between its chunks
 LEAD_IN = 0.0      # first word at 0.0 s: the hook must be heard instantly
 
 
+def _polish(wav: np.ndarray) -> np.ndarray:
+    """Studio-style voice chain (homebeacon audio-fx voice_polish, 2026-12-02): cut rumble, lift presence, even out
+    the level, a touch of room. Same length and sample rate, so word timings stay exact. Off or failing = raw voice."""
+    if not CONFIG.get("voice_polish", True):
+        return wav
+    try:
+        from pedalboard import Compressor, HighpassFilter, PeakFilter, Pedalboard, Reverb
+        board = Pedalboard([
+            HighpassFilter(cutoff_frequency_hz=80),
+            PeakFilter(cutoff_frequency_hz=3500, gain_db=2.5, q=0.8),
+            Compressor(threshold_db=-20, ratio=3, attack_ms=5, release_ms=120),
+            Reverb(room_size=0.12, wet_level=0.06, dry_level=0.94),
+        ])
+        out = board(wav.astype(np.float32), SR)
+        return out[: len(wav)] if len(out) >= len(wav) else np.pad(out, (0, len(wav) - len(out)))
+    except Exception as e:  # noqa: BLE001
+        log(f"Voice polish skipped ({type(e).__name__}: {str(e)[:120]})")
+        return wav
+
+
 def _clean(text: str) -> str:
     text = text.replace("—", ", ").replace("–", ", ").replace("...", "…")
     return re.sub(r"\s+", " ", text).strip()
@@ -112,7 +132,7 @@ def narrate(story: dict, outdir: Path, speed: float | None = None) -> dict:
         t += gap
         scene_times.append((scene_start, t))
 
-    wav = np.concatenate(pieces)
+    wav = _polish(np.concatenate(pieces))
     peak = float(np.max(np.abs(wav))) or 1.0
     wav = wav / peak * 0.9
     path = outdir / "narration.wav"
