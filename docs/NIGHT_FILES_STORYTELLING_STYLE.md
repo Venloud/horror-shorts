@@ -197,4 +197,4 @@ question. These lessons never override the truth rules: only facts the sources s
 
 
 ## Length comes first (2026-12-04)
-The competitor lessons above never make a script longer. Stay inside the word budget you were given; for the 40 s cut that is about 80-92 words. Cut a detail before going over.
+The competitor lessons above never make a script longer. Stay inside the word budget you were given. Cut a detail before going over.
