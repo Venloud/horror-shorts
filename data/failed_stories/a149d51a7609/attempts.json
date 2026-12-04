@@ -1,0 +1,17 @@
+[
+ {
+  "at": "2026-12-03T18:11:34+00:00",
+  "stage": "production_gate",
+  "error": "RuntimeError: final video duration 74.67s is outside 36-44s"
+ },
+ {
+  "at": "2026-12-04T01:52:26+00:00",
+  "stage": "production_gate",
+  "error": "RuntimeError: final video duration 55.00s is outside 36-44s"
+ },
+ {
+  "at": "2026-12-04T22:51:34+00:00",
+  "stage": "qa",
+  "error": "QA gate: one picture (scene_01a.png) is on screen 25.8s = 44% of the video (max 20%); the finished video shows the same picture for 24% of it (longest unchanged 11.0s): frozen or one-image video"
+ }
+]
