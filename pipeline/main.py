@@ -73,11 +73,11 @@ def fit_duration(story: dict, workdir, narrate, allow_rewrite: bool) -> tuple[di
     if not allow_rewrite:
         log(f"Exact-words script: keeping it at {narr['duration']:.1f}s (speed {narr['speed']}), no rewrite")
         return story, narr
-    for attempt in range(1, 3):
-        want = hi - 1.5 if narr["duration"] > hi else lo + 1.5
+    for attempt in range(1, 4):
+        want = hi - 2.5 if narr["duration"] > hi else lo + 1.5  # aim inside, not at the edge: the writer under-trims
         words = sum(len(s["narration"].split()) for s in story["scenes"])
         want_words = max(60, round(words * want / narr["duration"]))
-        log(f"Still {narr['duration']:.1f}s: asking for {want_words} words instead of {words} ({attempt}/2)")
+        log(f"Still {narr['duration']:.1f}s: asking for {want_words} words instead of {words} ({attempt}/3)")
         try:
             story = resize_story(story, env("GEMINI_API_KEY"), want_words)
         except Exception as e:  # noqa: BLE001
