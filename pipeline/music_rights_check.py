@@ -27,6 +27,11 @@ elif policy == "approved_files":
         # Owner decision 2026-11-29: songs the owner drops in assets/music are used without a rights record.
         print("Music rights check: owner-added files without a rights record: " + ", ".join(unapproved))
         unapproved = []
+    elif unapproved:
+        # Owner 2026-12-04: songs switched off (music_owner_files false) stay in the folder but the picker only plays
+        # approved_music, so they are parked, not played.
+        print("Music rights check: parked owner files (not played): " + ", ".join(unapproved))
+        unapproved = []
     if unapproved:
         raise SystemExit(
             "Music rights check failed: unapproved files: " + ", ".join(unapproved)
