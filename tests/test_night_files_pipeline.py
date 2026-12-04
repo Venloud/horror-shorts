@@ -810,6 +810,9 @@ class ShortCutExperiment(unittest.TestCase):
 
     def setUp(self):
         self.saved = {k: common.CONFIG.get(k) for k in ("target_seconds", "story_words", "short_cut")}
+        # These tests cover the 40 s cut itself; it is switched off in config since 2026-12-04 (owner: full length).
+        common.CONFIG["short_cut"] = dict(common.CONFIG["short_cut"], enabled=True)
+        common.apply_length()
 
     def tearDown(self):
         common.CONFIG.update(self.saved)
@@ -817,7 +820,6 @@ class ShortCutExperiment(unittest.TestCase):
 
     def test_default_is_a_40_second_cut_for_every_written_story(self):
         cut = common.CONFIG["short_cut"]
-        self.assertTrue(cut["enabled"])
         self.assertEqual(cut["label"], "40s")
         self.assertEqual(common.apply_length({"mode": "lore"}), "40s")
         self.assertEqual(common.CONFIG["target_seconds"], [36, 44])
