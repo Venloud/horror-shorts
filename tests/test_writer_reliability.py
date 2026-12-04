@@ -222,6 +222,9 @@ class StoryBank(unittest.TestCase):
 
     def test_fill_fits_a_long_script_to_the_cut_while_strong_writers_answer(self):
         import common
+        saved = {k: common.CONFIG.get(k) for k in ("target_seconds", "story_words", "short_cut")}
+        self.addCleanup(lambda: (common.CONFIG.update(saved), common.apply_length()))
+        common.CONFIG["short_cut"] = dict(common.CONFIG["short_cut"], enabled=True)  # off in config since 2026-12-04
         common.apply_length({"mode": "lore"})
         long = {"title": "Long", "mode": "lore", "model": "openrouter:openai/gpt-oss-120b",
                 "scenes": [{"narration": " ".join(["word"] * 34)} for _ in range(4)]}  # 136 words (MV Joyita)

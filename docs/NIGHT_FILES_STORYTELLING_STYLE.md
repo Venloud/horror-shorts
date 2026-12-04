@@ -194,3 +194,7 @@ their transcripts (study tool: homebeacon\tools\competitor-study). Measured, not
 Apply to every Night Files script: open with date + age + name/role + place in sentence one, start inside an ordinary
 moment with two concrete everyday details, name the one odd thing plainly, escalate, and use at most one viewer
 question. These lessons never override the truth rules: only facts the sources support.
+
+
+## Length comes first (2026-12-04)
+The competitor lessons above never make a script longer. Stay inside the word budget you were given. Cut a detail before going over.

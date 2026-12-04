@@ -380,7 +380,7 @@
     "note": "you_pov added 2026-11-29 (owner, Baldy POV reference): whole script in second person with hard numbers. Owner experiment 2026-11-24: each written story opens in the least-used eligible style (true_story and date only on true stories); history.json hook_style tags each video. Switch off: enabled false."
   },
   "short_cut": {
-    "enabled": true,
+    "enabled": false,
     "label": "40s",
     "target_seconds": [
       36,
