@@ -1,0 +1,284 @@
+{
+  "title": "The Legend of Monsieur Omnès",
+  "premise": "A retired French army colonel's failing suburban bathhouse inadvertently sparks the origin of the modern omnibus.",
+  "hook_overlay": "1826: The Carriage of Monsieur Omnès",
+  "scenes": [
+    {
+      "narration": "A horse carriage rolls forward in eighteen twenty-six: retired French army colonel Stanislas Baudry heads straight into the legend of Monsieur Omnès.",
+      "image_prompt": "Cinematic historical painting of 1820s French crowds climbing into an enclosed horse-drawn carriage on wet cobblestones",
+      "image_prompt_2": "Wide shot of a vintage two-horse carriage waiting under dim gas lamps on an old French avenue",
+      "image_prompt_3": "Close-up of wooden carriage wheels resting on slick stone pavers in evening mist",
+      "image_prompt_4": "Low-angle shot looking up at passengers crowding inside an antique wooden transit carriage",
+      "sfx": "none",
+      "image_location": "cobblestone street",
+      "image_location_2": "cobblestone street",
+      "image_location_3": "cobblestone street",
+      "image_location_4": "cobblestone street",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "vintage horse omnibus night",
+      "image_query_2": "crowded omnibus 19th century",
+      "location": "cobblestone street"
+    },
+    {
+      "narration": "He had opened a public bathhouse in Richebourg, outside Nantes, hoping to attract paying crowds.",
+      "image_prompt": "Historical painting of stanislas baudry reviewing architectural blueprints outside a brick flour mill",
+      "image_prompt_2": "Establishing shot of a nineteenth-century brick mill complex along a riverbank in Richebourg",
+      "image_prompt_3": "Exterior view of an empty arched bathhouse building adjoining a stone mill",
+      "image_prompt_4": "Medium shot of iron pipes carrying hot water into quiet stone bathhouse basins",
+      "sfx": "none",
+      "image_location": "richebourg bathhouse",
+      "image_location_2": "richebourg bathhouse",
+      "image_location_3": "richebourg bathhouse",
+      "image_location_4": "richebourg bathhouse",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "19th century flour mill",
+      "image_query_2": "old bathhouse exterior",
+      "location": "richebourg bathhouse"
+    },
+    {
+      "narration": "He channeled waste heat from his steam flour mill, but paying bathers refused to travel that far.",
+      "image_prompt": "Interior painting of empty steaming stone pools inside a quiet 1820s bathhouse hall",
+      "image_prompt_2": "Moody shot of warm vapor rising from undisturbed water in an abandoned French bathhouse",
+      "image_prompt_3": "Medium shot of stanislas baudry standing alone by quiet empty pools looking frustrated",
+      "image_prompt_4": "Detail shot of unused folded towels and iron keys sitting on an empty wooden reception desk",
+      "sfx": "none",
+      "image_location": "richebourg bathhouse",
+      "image_location_2": "richebourg bathhouse",
+      "image_location_3": "richebourg bathhouse",
+      "image_location_4": "richebourg bathhouse",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "empty vintage bathhouse",
+      "image_query_2": "steam rising stone pool",
+      "location": "richebourg bathhouse"
+    },
+    {
+      "narration": "To save his investment, Baudry launched a large horse-drawn carriage to shuttle residents from the city center.",
+      "image_prompt": "Painting of stanislas baudry hitching two strong horses to a newly built wooden shuttle coach",
+      "image_prompt_2": "Medium shot of the large shuttle carriage parked in central Nantes awaiting riders",
+      "image_prompt_3": "Passengers in nineteenth-century attire stepping onto the wooden carriage steps",
+      "image_prompt_4": "Wide view of the carriage rolling down a busy French avenue flanked by stone townhouses",
+      "sfx": "none",
+      "image_location": "cobblestone street",
+      "image_location_2": "cobblestone street",
+      "image_location_3": "cobblestone street",
+      "image_location_4": "cobblestone street",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "1820s horse shuttle coach",
+      "image_query_2": "nantes street carriage",
+      "location": "cobblestone street"
+    },
+    {
+      "narration": "The wagons departed completely full, yet when they arrived at Richebourg, the bathhouse pools remained completely empty.",
+      "image_prompt": "Interior painting of a packed carriage compartment filled with French working citizens conversing",
+      "image_prompt_2": "Exterior shot of the horse carriage arriving outside the quiet Richebourg bathhouse gate",
+      "image_prompt_3": "Interior view of the deserted stone pools with nobody swimming despite the arriving shuttle",
+      "image_prompt_4": "Close-up of stanislas baudry staring at his empty pools in utter disbelief",
+      "sfx": "none",
+      "image_location": "richebourg bathhouse",
+      "image_location_2": "richebourg bathhouse",
+      "image_location_3": "richebourg bathhouse",
+      "image_location_4": "richebourg bathhouse",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "passengers inside 19th century carriage",
+      "image_query_2": "empty bathhouse pool",
+      "location": "richebourg bathhouse"
+    },
+    {
+      "narration": "Urban locals were simply using the cheap ride to get around town, walking away at intermediate stops.",
+      "image_prompt": "Painting of passengers hopping off the slow-moving carriage along intermediate Nantes street corners",
+      "image_prompt_2": "Group of townspeople walking briskly toward markets along cobblestone alleys after leaving the coach",
+      "image_prompt_3": "Medium shot of an empty carriage bench as riders disembark into town squares",
+      "image_prompt_4": "Overhead view of pedestrians dispersing into Nantes streets leaving the carriage route",
+      "sfx": "footsteps_gravel",
+      "image_location": "cobblestone street",
+      "image_location_2": "cobblestone street",
+      "image_location_3": "cobblestone street",
+      "image_location_4": "cobblestone street",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "passengers disembarking carriage",
+      "image_query_2": "pedestrians old european street",
+      "location": "cobblestone street"
+    },
+    {
+      "narration": "Baudry shut down the baths, relocated his transit line, and parked outside a hatter named Monsieur Omnès.",
+      "image_prompt": "Painting of stanislas baudry locking the iron padlock on his defunct bathhouse entrance",
+      "image_prompt_2": "Street view of Baudry's horse carriage establishing a permanent terminal stop on a town square",
+      "image_prompt_3": "Medium shot of monsieur omnès standing in the doorway of his vintage French hat boutique",
+      "image_prompt_4": "Wide view of the coach waiting directly in front of the quaint wooden hat shop",
+      "sfx": "none",
+      "image_location": "hat shop exterior",
+      "image_location_2": "cobblestone street",
+      "image_location_3": "hat shop exterior",
+      "image_location_4": "hat shop exterior",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "closed vintage bathhouse",
+      "image_query_2": "19th century french hat shop",
+      "location": "hat shop exterior"
+    },
+    {
+      "narration": "Omnès had painted the Latin pun Omnès Omnibus above his shop, meaning Omnès for everyone.",
+      "image_prompt": "Detailed painting of the painted wooden sign reading OMNES OMNIBUS above the hat store door",
+      "image_prompt_2": "Close-up of weathered gold and black Latin lettering on timber siding reading OMNES OMNIBUS",
+      "image_prompt_3": "Monsieur omnès gesturing proudly at his witty storefront sign from his boutique window",
+      "image_prompt_4": "Passengers gathered under the signboard laughing and pointing up at the Latin pun",
+      "sfx": "none",
+      "image_location": "hat shop exterior",
+      "image_location_2": "hat shop exterior",
+      "image_location_3": "hat shop exterior",
+      "image_location_4": "hat shop exterior",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "vintage sign omnes omnibus",
+      "image_query_2": "old french storefront sign",
+      "location": "hat shop exterior"
+    },
+    {
+      "narration": "Riders quickly began calling the vehicle an omnibus, creating the origin of our modern word bus.",
+      "image_prompt": "Atmospheric painting of an early horse-drawn omnibus carrying passengers through 1820s Nantes at dusk",
+      "image_prompt_2": "Wide shot of multiple omnibus carriages operating along a grand French boulevard",
+      "image_prompt_3": "Archival historical photograph of a nineteenth-century horse-drawn public omnibus carriage",
+      "image_prompt_4": "Fading evening shot of an omnibus rolling into history under flickering street lanterns",
+      "sfx": "none",
+      "image_location": "cobblestone street",
+      "image_location_2": "cobblestone street",
+      "image_location_3": "cobblestone street",
+      "image_location_4": "cobblestone street",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "horse omnibus 1820s",
+      "image_query_2": "19th century horse bus",
+      "location": "cobblestone street"
+    }
+  ],
+  "twist_scene": 5,
+  "caption": "Ever wonder where the word bus actually comes from? 🚌 It started with a failed French bathhouse.",
+  "hashtags": [
+    "historyfacts",
+    "wordorigins",
+    "etymology",
+    "urbanlegends",
+    "historytok"
+  ],
+  "pinned_comment": "Did you know that every city bus you ride traces its name back to a French hatter's Latin pun?",
+  "call_to_action": "Follow for more forgotten origins behind everyday words.",
+  "central_question": "How did a failing French bathhouse give rise to the modern word bus?",
+  "characters": [
+    {
+      "name": "stanislas baudry",
+      "look": "stout 19th-century retired French army colonel, heavy dark wool overcoat, neat sideburns, weathered determined expression, top hat"
+    },
+    {
+      "name": "monsieur omnès",
+      "look": "slender 19th-century French shopkeeper and hatter, dark vest, grey mutton chops, standing proudly by his storefront"
+    }
+  ],
+  "ending_payoff": "The popular shuttle adoption turned an obscure hatter's Latin sign into the universal name omnibus, later contracted to bus.",
+  "fact_ledger": [
+    "founder_name: Stanislas Baudry",
+    "military_background: retired army colonel on half pay",
+    "city_origin: Nantes, France",
+    "year_service_started: 1826",
+    "initial_business: steam-powered flour mill and bathhouse in Richebourg",
+    "problem: bathhouse was too far from Nantes city center and attracted no customers",
+    "accidental_success: passengers rode the shuttle carriage for local transit rather than bathing",
+    "hatter_name: Monsieur Omnes",
+    "storefront_sign: OMNES OMNIBUS",
+    "latin_meaning: Omnes for everyone",
+    "etymology_result: riders called the vehicle an omnibus, which contracted to bus"
+  ],
+  "hook_candidates": [
+    "In 1826, retired French army colonel Stanislas Baudry launched a horse carriage that headed straight into the legend of Monsieur Omnès.",
+    "People packed inside a horse-drawn carriage merely to circle past a strange Latin sign.",
+    "Passengers crammed aboard an empty coach just to shout the surname of a mysterious shopkeeper."
+  ],
+  "hook_scores": [
+    "9 | In 1826, retired French army colonel Stanislas Baudry launched a horse carriage that headed straight into the legend of Monsieur Omnès.",
+    "0 | People packed inside a horse-drawn carriage merely to circle past a strange Latin sign.",
+    "0 | Passengers crammed aboard an empty coach just to shout the surname of a mysterious shopkeeper."
+  ],
+  "locations": [
+    {
+      "name": "cobblestone street",
+      "look": "narrow nineteenth-century French street paved in wet stone, gas lanterns, horse carriage tracks, stone facades"
+    },
+    {
+      "name": "richebourg bathhouse",
+      "look": "brick steam-powered mill annex with iron water pipes, warm mist, stone bathing pools, arched windows"
+    },
+    {
+      "name": "hat shop exterior",
+      "look": "two-story timber and stone French shopfront with display windows and a hand-painted wooden sign reading OMNES OMNIBUS"
+    }
+  ],
+  "recurring_visual_motif": "painted wooden omnibus signboard",
+  "setting": "1820s Nantes, France",
+  "threat": "Financial ruin after building an empty bathhouse in the French suburbs",
+  "twist": "Passengers were not visiting the bathhouse; they were using the shuttle carriage for public city transit.",
+  "understanding_shift": "The word bus is revealed not as an engineered technical term, but as a contraction of a Latin shop sign pun.",
+  "viewer_lesson": "After watching, the viewer can explain how Stanislas Baudry's 1826 bathhouse shuttle and Monsieur Omnès's hat shop sign created the word omnibus, contracted to bus.",
+  "model": "gemini-3.8-flash",
+  "writer": "gemini (gemini-3.8-flash)",
+  "writing": {
+    "llm_calls": 4,
+    "revisions": 1,
+    "kind": "lore",
+    "primary": "gemini-3.8-flash",
+    "checks_primary": [
+      {
+        "code": "no_discovery",
+        "severity": "revise",
+        "detail": "the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'Did your hometown invent its own folk legend?'). Add the sourced origin / earliest record / version difference, labelled as history, folklore, disputed or unknown"
+      }
+    ],
+    "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+    "critic": {
+      "available": true,
+      "score": 94,
+      "score_kind": "editorial, not audience retention",
+      "bar": 75,
+      "notes": [
+        "weak line 'Crowds piled into a horse carriage heading nowhere, repeating a Latin name painted over a shopfront.': Slightly abstract opening that doesn't immediately ground the specific person or date per competitor rules. -> In 1826, retired French army colonel Stanislas Baudry launched a horse carriage that headed straight into etymological history.",
+        "The narrative moves briskly through concrete historical developments without filler.",
+        "Clear cause-and-effect structure connecting the failed bathhouse to the etymological origin.",
+        "Strong adherence to the requested output format and viewer-value contract."
+      ],
+      "viewer_learns": "After watching, the viewer can explain how Stanislas Baudry's 1826 bathhouse shuttle and Monsieur Omnès's hat shop sign created the word omnibus, contracted to bus.",
+      "payoff_line": "Riders quickly began calling the vehicle an omnibus, creating the origin of our modern word bus.",
+      "cta_line": "Follow for more forgotten origins behind everyday words.",
+      "weak_lines": [
+        {
+          "quote": "Crowds piled into a horse carriage heading nowhere, repeating a Latin name painted over a shopfront.",
+          "problem": "Slightly abstract opening that doesn't immediately ground the specific person or date per competitor rules.",
+          "fix": "In 1826, retired French army colonel Stanislas Baudry launched a horse carriage that headed straight into etymological history."
+        }
+      ]
+    },
+    "checks_after_revision": []
+  },
+  "critic_score": 94,
+  "sources": [
+    {
+      "title": "The Legend of Monsieur Omn&#xE8;s",
+      "url": "https://blogs.loc.gov/folklife/2020/02/the-legend-of-monsieur-omnes/"
+    }
+  ],
+  "mode": "lore",
+  "case": "The Legend of Monsieur Omn&#xE8;s",
+  "subgenre": "legend / folklore",
+  "source": "https://blogs.loc.gov/folklife/2020/02/the-legend-of-monsieur-omnes/",
+  "source_name": "Library of Congress, Folklife Today",
+  "hook_style": "description",
+  "hook_line": "A horse carriage rolls forward in 1826: retired French army colonel Stanislas Baudry heads straight into the legend of Monsieur Omnès.",
+  "true_story": false,
+  "_skipped": [],
+  "story_id": "ece803700dd8",
+  "banked_at": "2026-12-05T20:43:20+00:00",
+  "banked_length": "full"
+}
