@@ -6606,5 +6606,90 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-05_0828",
+    "story_id": "1bbf4894c63d",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Werehorse of Philippine Lore",
+    "premise": "A lost traveler in the Philippine jungle must outwit the Tikbalang, an ancient forest spirit whose equine form emerged centuries after Spanish colonization.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Tikbalang",
+    "source": null,
+    "prompt_file": null,
+    "setting": "Philippine mountain rainforest",
+    "threat": "The Tikbalang, an ancient forest spirit that traps travelers in endless spatial loops.",
+    "twist": "The traveler escapes the endless loop by inverting his shirt, dissolving the illusion into a sunshower.",
+    "score": null,
+    "seconds": 53.3,
+    "hook_style": "did_you_know",
+    "length_variant": "full",
+    "video_seconds": 56.7,
+    "voice_speed": 1.062,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [
+      "pexels:37431627"
+    ],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "3 sets",
+    "cast_builder": "2 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 0,
+      "ai": 15
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 94,
+    "visuals": {
+      "distinct": 16,
+      "longest_s": 7.6,
+      "longest_share": 0.134,
+      "longest_name": "scene_01a.png"
+    },
+    "yt_title": "Squatting Motionless in High Branches... The Tikbalang #shorts",
+    "hashtags": [
+      "tikbalang",
+      "philippines",
+      "folklore",
+      "legends"
+    ],
+    "yt_tags": [
+      "the tikbalang",
+      "tikbalang legend",
+      "philippines folklore",
+      "philippine mountain rainforest",
+      "balete tree spirit",
+      "tikbalang equine form",
+      "philippine mythology",
+      "forest ghost legends",
+      "spanish colonization folklore",
+      "tikbalang trick",
+      "creepy philippine stories",
+      "tikbalang",
+      "scary legend",
+      "folklore",
+      "creepy legend"
+    ],
+    "opening": "Did you know his knees rose above his head while he squatted motionless in the high branches?",
+    "music_file": "km_gathering_darkness.mp3",
+    "buffered": "2026-12-05_0828",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
