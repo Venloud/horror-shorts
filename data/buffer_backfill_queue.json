@@ -624,10 +624,10 @@
       "title": "When A Dybbuk Enters Your Living Host | Jewish Folklore #shorts"
     },
     "2026-12-05_0828": {
-      "status": "attempt_started",
-      "title": "Squatting Motionless in High Branches... The Tikbalang #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-05_0828.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b13d09b440ea31429782b2a",
+      "due_at": "2026-12-05T13:57:00.000Z",
+      "title": "Squatting Motionless in High Branches... The Tikbalang #shorts"
     }
   }
 }
