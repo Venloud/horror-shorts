@@ -6756,6 +6756,12 @@
     "opening": "Trading his own sister's life for his wife's immunity cost Ethel Rosenberg everything.",
     "music_file": "background_music.mp3",
     "buffered": "2026-12-05_2339",
-    "tiktok": null
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
