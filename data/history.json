@@ -6691,5 +6691,71 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-05_2339",
+    "story_id": "d81d553782d3",
+    "title": "The Rosenberg Spy Case",
+    "premise": "During the Cold War, Julius and Ethel Rosenberg were executed for passing atomic secrets after a brother traded his sister's life for his wife's immunity.",
+    "subgenre": "true crime case file",
+    "mode": "case",
+    "true_story": true,
+    "case": "The Rosenberg Spy Case",
+    "source": null,
+    "prompt_file": null,
+    "setting": "United States during the early Cold War era (1950-1953)",
+    "threat": "Execution by electric chair under intense Cold War anti-communist pressure",
+    "twist": "David Greenglass changed his testimony against his sister Ethel specifically to secure immunity for his own wife.",
+    "score": null,
+    "seconds": 62.2,
+    "voice_speed": 1.1,
+    "narrator_voice": "am_adam",
+    "writer": "gemini (gemini-3.5-flash-lite)",
+    "media_ids": [
+      "pexels:30308829"
+    ],
+    "visual_mode": "fast",
+    "render_style": "explainer",
+    "story_shape": null,
+    "research_sources": [],
+    "visual_sources": null,
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 96,
+    "visuals": {
+      "distinct": 24,
+      "longest_s": 5.7,
+      "longest_share": 0.086,
+      "longest_name": "image:scene_03a.png:full"
+    },
+    "yt_title": "Trading His Sister's Life... The Rosenberg Spy Case #shorts",
+    "hashtags": [
+      "rosenberg",
+      "unitedstates",
+      "truecrime",
+      "history"
+    ],
+    "yt_tags": [
+      "the rosenberg spy case",
+      "ethel rosenberg",
+      "julius rosenberg",
+      "david greenglass",
+      "cold war spy case",
+      "manhattan project spies",
+      "true crime story",
+      "atomic secrets spies",
+      "sing sing execution",
+      "j edgar hoover",
+      "historical true crime",
+      "espionage case",
+      "rosenberg spy case",
+      "rosenberg spy case story",
+      "united states mystery"
+    ],
+    "opening": "Trading his own sister's life for his wife's immunity cost Ethel Rosenberg everything.",
+    "music_file": "background_music.mp3",
+    "buffered": "2026-12-05_2339",
+    "tiktok": null
   }
 ]
