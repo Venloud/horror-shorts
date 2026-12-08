@@ -1,0 +1,305 @@
+{
+  "title": "The Hand of Glory",
+  "premise": "An eighteenth-century burglar infiltrates a dark manor holding a dried criminal hand used as a candlestick that paralyzes sleeping victims.",
+  "hook_overlay": "A hand grips a cursed candle",
+  "scenes": [
+    {
+      "narration": "A dried murderer’s hand grips a candle of human fat, its flame freezing sleeping victims in their beds.",
+      "image_prompt": "Cinematic close-up of a withered, mummified human hand clutching a burning yellowish tallow candle.",
+      "image_prompt_2": "A sinister yellow flame flickering gently atop the mummified hand in a dark room.",
+      "image_prompt_3": "A terrified homeowner lying frozen rigid beneath bed linens in an eighteenth-century bedroom.",
+      "image_prompt_4": "Wide shot of a dark Georgian bedchamber illuminated only by the pale candlelight of the dried hand.",
+      "sfx": "none",
+      "image_location": "manor bedroom",
+      "image_location_2": "manor bedroom",
+      "image_location_3": "manor bedroom",
+      "image_location_4": "manor bedroom",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "mummified hand holding candle",
+      "image_query_2": "candle flame close up darkness",
+      "image_query_3": "frozen person bed historical bedroom",
+      "image_query_4": "dark 18th century bedroom candlelight",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "manor bedroom"
+    },
+    {
+      "narration": "Old European grimoires called this macabre burglar tool the Hand of Glory, carved straight from a hanged highwayman.",
+      "image_prompt": "An ominous wooden gibbet silhouetted against a stormy twilight sky beside an empty dirt road.",
+      "image_prompt_2": "A cloaked thief reaching up toward a gallows cage with an iron knife.",
+      "image_prompt_3": "A desiccated severed left hand wrapped tightly in a frayed funeral shroud.",
+      "image_prompt_4": "The thief slipping through the misty countryside carrying the wrapped talisman.",
+      "sfx": "none",
+      "image_location": "highway gibbet",
+      "image_location_2": "highway gibbet",
+      "image_location_3": "highway gibbet",
+      "image_location_4": "highway gibbet",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "wooden gallows gibbet dusk road",
+      "image_query_2": "cloaked thief reaching gallows",
+      "image_query_3": "severed hand wrapped cloth shroud",
+      "image_query_4": "cloaked figure running misty landscape",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "highway gibbet"
+    },
+    {
+      "narration": "Scholars trace the name to mandragore, the mystical mandrake plant once believed to glow like a lamp at night.",
+      "image_prompt": "An ancient botanical illustration of a humanoid mandrake root glowing with faint bioluminescence.",
+      "image_prompt_2": "A leafy mandrake plant sitting in dark damp earth surrounded by faint ghostly white light.",
+      "image_prompt_3": "An open antique parchment manuscript with faded Latin text and drawings of luminous plants.",
+      "image_prompt_4": "An eighteenth-century scholar examining an old book under candlelight in a shadowy library.",
+      "sfx": "none",
+      "image_location": "scholar study",
+      "image_location_2": "scholar study",
+      "image_location_3": "scholar study",
+      "image_location_4": "scholar study",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "glowing humanoid mandrake root sketch",
+      "image_query_2": "mandrake root shining pale light earth",
+      "image_query_3": "ancient parchment manuscript book open",
+      "image_query_4": "scholar reading antique book candle",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "scholar study"
+    },
+    {
+      "narration": "The seventeen twenty-two Petit Albert instructed thieves to pickle the severed hand in salt, nitre, and peppers before baking it dry.",
+      "image_prompt": "A glazed earthenware jar filled with preserving brine and pickling spices beside a stone hearth.",
+      "image_prompt_2": "Coarse salt, saltpeter, and dried long peppers resting on a rustic wooden worktable.",
+      "image_prompt_3": "A dried mummified hand resting on a metal baking tray near an old brick oven.",
+      "image_prompt_4": "A completed withered Hand of Glory resting upright, stiff and mummified like dark leather.",
+      "sfx": "none",
+      "image_location": "alchemist workshop",
+      "image_location_2": "alchemist workshop",
+      "image_location_3": "alchemist workshop",
+      "image_location_4": "alchemist workshop",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "earthenware jar stone cellar hearth",
+      "image_query_2": "salt nitre spices wooden table",
+      "image_query_3": "dried hand brick oven baking",
+      "image_query_4": "mummified hand artifact leathery skin",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "alchemist workshop"
+    },
+    {
+      "narration": "Carried into a darkened manor, the hideous candlestick supposedly unlocked barred doors and paralyzed every resident in their bed.",
+      "image_prompt": "A heavy iron bolt on an oak manor door slowly sliding backward on its own.",
+      "image_prompt_2": "The heavy oak door slowly swinging open into a cavernous, dark stone foyer.",
+      "image_prompt_3": "A cloaked burglar raising the flaming mummified hand inside a shadowed corridor.",
+      "image_prompt_4": "A man and woman lying in bed wide awake, pupils dilated, completely unable to move a muscle.",
+      "sfx": "door_unlock",
+      "image_location": "manor entryway",
+      "image_location_2": "manor entryway",
+      "image_location_3": "manor entryway",
+      "image_location_4": "manor bedroom",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "iron door bolt unlocking automatically",
+      "image_query_2": "heavy oak door opening dark foyer",
+      "image_query_3": "cloaked burglar holding hand candle",
+      "image_query_4": "paralyzed couple lying bed eyes open",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "manor entryway"
+    },
+    {
+      "narration": "No splash of water could extinguish the burning tallow; folklore claimed only fresh milk could quench the flame.",
+      "image_prompt": "A stream of cold water splashing directly over the candle wick, but the flame burns right through.",
+      "image_prompt_2": "The yellow flame flaring brighter despite being soaked with water droplets.",
+      "image_prompt_3": "A clay bowl filled with white milk being brought toward the burning hand.",
+      "image_prompt_4": "A sudden puff of gray smoke rising as milk smothers the flame completely in the dark.",
+      "sfx": "none",
+      "image_location": "manor bedroom",
+      "image_location_2": "manor bedroom",
+      "image_location_3": "manor bedroom",
+      "image_location_4": "manor bedroom",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "water splash failing extinguish candle flame",
+      "image_query_2": "flame burning bright under water droplets",
+      "image_query_3": "clay bowl fresh white milk",
+      "image_query_4": "candle smoke rising dark room",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "manor bedroom"
+    },
+    {
+      "narration": "Historical homeowners took the perceived occult threat deadly seriously.",
+      "image_prompt": "A shadowy curio shop display with antique oddities and an eerie hand on a dark shelf.",
+      "image_prompt_2": "A dusty glass bell jar containing an antique mummified hand under amber lantern light.",
+      "image_prompt_3": "An eighteenth-century homeowner applying protective ointment to the wooden front door threshold.",
+      "image_prompt_4": "A close-up of a stone doorstep marked with protective herb residue beneath a lantern.",
+      "sfx": "none",
+      "image_location": "curiosity shop",
+      "image_location_2": "curiosity shop",
+      "image_location_3": "manor entryway",
+      "image_location_4": "manor entryway",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "antique curio shop dark cabinet artifacts",
+      "image_query_2": "mummified hand under glass bell jar",
+      "image_query_3": "person rubbing ointment door threshold",
+      "image_query_4": "stone doorstep lantern light night",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "curiosity shop"
+    },
+    {
+      "narration": "Today, an authentic preserved hand rests inside England's Whitby Museum. Does your hometown keep an eerie folklore tale?",
+      "image_prompt": "A genuine desiccated historical Hand of Glory resting inside a museum glass display case.",
+      "image_prompt_2": "The historic brick and stone exterior of Whitby Museum in Yorkshire on a gray overcast day.",
+      "image_prompt_3": "Museum visitors quietly observing antique folklore artifacts behind glass cabinets.",
+      "image_prompt_4": "A lingering dramatic close-up of the mummified withered fingers of the Whitby Hand of Glory.",
+      "sfx": "none",
+      "image_location": "whitby museum",
+      "image_location_2": "whitby museum",
+      "image_location_3": "whitby museum",
+      "image_location_4": "whitby museum",
+      "image_source": "ai",
+      "image_source_2": "real_photo",
+      "image_query": "ancient mummified hand museum glass case",
+      "image_query_2": "Whitby Museum building Yorkshire exterior",
+      "image_query_3": "museum gallery glass cases visitors quiet",
+      "image_query_4": "whitby hand of glory artifact close up",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "whitby museum"
+    }
+  ],
+  "twist_scene": 6,
+  "caption": "The terrifying folklore of the Hand of Glory 🕯️ Did you know one is still preserved in a museum today?",
+  "hashtags": [
+    "handofglory",
+    "folklore",
+    "darkhistory",
+    "whitbymuseum",
+    "creepyhistory"
+  ],
+  "pinned_comment": "Does your town or culture have an eerie legend about charms or thieves? Tell us where you heard it.",
+  "call_to_action": "Does your hometown keep an eerie folklore tale?",
+  "central_question": "What power did European burglars believe a hanged man's preserved hand possessed?",
+  "characters": [
+    {
+      "name": "the burglar",
+      "look": "eighteenth-century intruder wearing a heavy wool coat, leather gloves, and a tricorn hat"
+    },
+    {
+      "name": "hand of glory",
+      "look": "leathery, desiccated human hand with curled rigid fingers holding a tallow candle"
+    }
+  ],
+  "ending_payoff": "A documented, genuine Hand of Glory still survives on display in England's Whitby Museum.",
+  "fact_ledger": [
+    "A Hand of Glory is the dried and pickled hand of a hanged criminal, often the left hand or hand that did the murder.",
+    "Old European lore claimed a candle made from a hanged criminal's fat placed in the hand rendered victims motionless.",
+    "Folklore held the hand could unlock any door.",
+    "The 1722 Petit Albert described preserving the hand with salt, nitre, and long peppers, and drying it in the sun or oven.",
+    "Water could not extinguish the candle flame; folklore said only milk could put it out.",
+    "The name Hand of Glory derives from the French main de gloire, a folk corruption of mandragore (mandrake).",
+    "An authentic Hand of Glory is preserved and displayed at Whitby Museum in North Yorkshire, England.",
+    "Popular culture adaptations include Draco Malfoy using a Hand of Glory in J.K. Rowling's Harry Potter."
+  ],
+  "hook_candidates": [
+    "A severed, pickled dead man's hand gripped a lit candle, unlocking the heavy manor latch by itself.",
+    "A dead murderer's dried hand held a burning candle of human fat, freezing sleeping victims in bed.",
+    "Pickled in salt and vinegar, a hanged thief's dried hand unlocked every barred door it touched."
+  ],
+  "hook_scores": [
+    "8.1 | A severed, pickled dead man's hand gripped a lit candle, unlocking the heavy manor latch by itself.",
+    "9.4 | A dead murderer's dried hand held a burning candle of human fat, freezing sleeping victims in bed.",
+    "0.0 | Pickled in salt and vinegar, a hanged thief's dried hand unlocked every barred door it touched."
+  ],
+  "locations": [
+    {
+      "name": "manor bedroom",
+      "look": "wood-beamed Georgian bedroom with a four-poster canopy bed draped in velvet curtains"
+    },
+    {
+      "name": "highway gibbet",
+      "look": "lonely roadside gallows pole against a desolate, overcast horizon at twilight"
+    },
+    {
+      "name": "scholar study",
+      "look": "dim paneled study with shelves of antique leather-bound tomes and candlelit desks"
+    },
+    {
+      "name": "alchemist workshop",
+      "look": "stone cellar laboratory with earthen pickling jars, dried hanging herbs, and a brick hearth"
+    },
+    {
+      "name": "manor entryway",
+      "look": "stone foyer of an eighteenth-century English estate featuring heavy bolted oak doors"
+    },
+    {
+      "name": "curiosity shop",
+      "look": "cramped apothecary interior packed with glass bell jars, odd taxidermy, and antique curiosities"
+    },
+    {
+      "name": "whitby museum",
+      "look": "historic Yorkshire museum hall with glass artifact display cases under soft gallery spotlights"
+    }
+  ],
+  "recurring_visual_motif": "a rigid mummified hand clasping a steady, pale yellow flame",
+  "setting": "18th-century England and the modern Whitby Museum",
+  "threat": "An occult talisman believed to unlock barred houses and freeze victims motionless in bed",
+  "twist": "The flame was immune to water and could only be doused by milk, and a genuine artifact remains preserved today",
+  "understanding_shift": "The sinister name arose from a linguistic corruption of mandragore, the mandrake root believed to glow like a lamp",
+  "viewer_lesson": "After watching, the viewer can explain that the Hand of Glory's name stems from a French corruption of mandragore (mandrake), which was believed to glow at night, and that an authentic specimen is preserved in Whitby Museum.",
+  "model": "gemini-flash-latest",
+  "writer": "gemini (gemini-flash-latest)",
+  "writing": {
+    "llm_calls": 2,
+    "revisions": 1,
+    "kind": "lore",
+    "primary": "gemini-flash-latest",
+    "checks_primary": [],
+    "challenger": "skipped (first draft has no demonstrable problem)",
+    "critic": {
+      "available": true,
+      "score": 99,
+      "score_kind": "editorial, not audience retention",
+      "bar": 75,
+      "notes": [
+        "weak line 'While fantasy gave Draco Malfoy a fictional version in Harry Potter, historical homeowners took the threat deadly seriously.': Unnecessary pop culture reference that breaks historical immersion and wastes time. -> Historical homeowners took the perceived occult threat deadly seriously.",
+        "Strong, immediate hook setting up the strange artifact and its paralyzing effect without fluff.",
+        "Clear narrative progression moving from the crime to the grimoire origins, folklore rules, and surviving artifact.",
+        "Excellent adherence to the story structure, presenting a cohesive narrative rather than a dry list of facts."
+      ],
+      "viewer_learns": "the Hand of Glory's name stems from a French corruption of mandragore (mandrake), which was believed to glow at night, and that an authentic specimen is preserved in Whitby Museum.",
+      "payoff_line": "Today, an authentic preserved hand rests inside England's Whitby Museum.",
+      "cta_line": "Does your hometown keep an eerie folklore tale?",
+      "weak_lines": [
+        {
+          "quote": "While fantasy gave Draco Malfoy a fictional version in Harry Potter, historical homeowners took the threat deadly seriously.",
+          "problem": "Unnecessary pop culture reference that breaks historical immersion and wastes time.",
+          "fix": "Historical homeowners took the perceived occult threat deadly seriously."
+        }
+      ]
+    },
+    "checks_after_revision": []
+  },
+  "critic_score": 99,
+  "sources": [
+    {
+      "title": "Wikipedia: Hand of Glory",
+      "url": "https://en.wikipedia.org/wiki/Hand_of_Glory",
+      "domain": "en.wikipedia.org"
+    }
+  ],
+  "mode": "lore",
+  "case": "Hand of Glory",
+  "subgenre": "legend / folklore",
+  "hook_style": "description",
+  "hook_line": "A dried murderer’s hand grips a candle of human fat, its flame freezing sleeping victims in their beds.",
+  "true_story": false,
+  "_skipped": [],
+  "story_id": "e9a7bf5ccd15",
+  "banked_at": "2026-12-08T18:40:20+00:00",
+  "banked_length": "full"
+}
