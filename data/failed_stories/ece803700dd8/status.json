@@ -1,0 +1,9 @@
+{
+ "story_id": "ece803700dd8",
+ "title": "The Legend of Monsieur Omn\u00e8s",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-08T04:43:26+00:00",
+ "last_stage": "qa",
+ "last_error": "QA gate: one picture (scene_00b.png) is on screen 28.9s = 44% of the video (max 20%); the finished video shows the same picture for 43% of it (longest unchanged 8.5s): frozen or one-image video"
+}
