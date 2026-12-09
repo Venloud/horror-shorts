@@ -6763,5 +6763,89 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-09_1201",
+    "story_id": "28dca683bed0",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Clergy's Sea Serpent",
+    "premise": "In 1913, a Louisiana newspaper revealed that church clergy recorded far more sea serpent sightings than all the world's sailors combined.",
+    "subgenre": "real unsolved mystery",
+    "mode": "mystery",
+    "true_story": true,
+    "case": "The St. Mary banner (Franklin, Parish of St. Mary, La.), November 1, 1913 (sea serpent)",
+    "source": "https://www.loc.gov/resource/sn88064384/1913-11-01/ed-1/?sp=2",
+    "prompt_file": null,
+    "setting": "Franklin, Louisiana and eighteenth-century European church archives",
+    "threat": "loss of reputation and deliberate historical fabrication",
+    "twist": "A devoted bishop secretly altered drawings made by other witnesses to fit his own belief in sea serpents.",
+    "score": null,
+    "seconds": 54.1,
+    "hook_style": "true_story",
+    "length_variant": "full",
+    "video_seconds": 57.5,
+    "voice_speed": 1.0,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.5-flash-lite)",
+    "media_ids": [
+      "pexels:39134700"
+    ],
+    "visual_mode": "analog",
+    "render_style": "classic",
+    "set_builder": "3 sets",
+    "cast_builder": "2 cast",
+    "story_shape": null,
+    "research_sources": [
+      "https://www.loc.gov/resource/sn88064384/1913-11-01/ed-1/?sp=2"
+    ],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 1,
+      "ai": 11
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 86,
+    "visuals": {
+      "distinct": 13,
+      "longest_s": 7.1,
+      "longest_share": 0.123,
+      "longest_name": "scene_05b.png"
+    },
+    "yt_title": "Clergy Recorded Sea Serpent Sightings | Strange History #shorts",
+    "hashtags": [
+      "clergy",
+      "louisiana",
+      "strangehistory",
+      "history"
+    ],
+    "yt_tags": [
+      "the clergy's sea serpent",
+      "sea serpent sightings",
+      "church bishops sea monsters",
+      "louisiana newspaper 1913",
+      "eighteenth century bishop",
+      "sea captains logbooks",
+      "history of sea serpents",
+      "archbishop serpent accounts",
+      "historic sea monsters",
+      "louisiana strange history",
+      "church archives sea serpent",
+      "unproven sea monster records",
+      "clergy's sea serpent",
+      "clergy's sea serpent story"
+    ],
+    "opening": "This is a true story.",
+    "music_file": "km_lightless_dawn.mp3",
+    "buffered": "2026-12-09_1201",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
