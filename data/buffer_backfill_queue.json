@@ -648,10 +648,10 @@
       "title": "Trading His Sister's Life... The Rosenberg Spy Case #shorts"
     },
     "2026-12-09_1201": {
-      "status": "attempt_started",
-      "title": "Clergy Recorded Sea Serpent Sightings | Strange History #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-09_1201.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b19480e54c08164b673439d",
+      "due_at": "2026-12-10T03:35:00.000Z",
+      "title": "Clergy Recorded Sea Serpent Sightings | Strange History #shorts"
     }
   }
 }
