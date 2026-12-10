@@ -660,10 +660,10 @@
       "title": "Clergy Recorded Sea Serpent Sightings | Strange History #shorts"
     },
     "2026-12-10_0557": {
-      "status": "attempt_started",
-      "title": "The Hand of Glory of England | Folklore #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-10_0557.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b1a443eeaf8fcd7acaaa904",
+      "due_at": "2026-12-11T02:30:00.000Z",
+      "title": "The Hand of Glory of England | Folklore #shorts"
     }
   }
 }
