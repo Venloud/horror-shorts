@@ -672,10 +672,10 @@
       "title": "The Hand of Glory of England | Folklore #shorts"
     },
     "2026-12-10_1453": {
-      "status": "attempt_started",
-      "title": "The Fort Street Electric Devil #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-10_1453.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b1ac4bba40cefe7b8d67884",
+      "due_at": "2026-12-11T03:46:00.000Z",
+      "title": "The Fort Street Electric Devil #shorts"
     }
   }
 }
