@@ -6847,5 +6847,92 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-10_0557",
+    "story_id": "e9a7bf5ccd15",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Hand of Glory",
+    "premise": "An eighteenth-century burglar infiltrates a dark manor holding a dried criminal hand used as a candlestick that paralyzes sleeping victims.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Hand of Glory",
+    "source": null,
+    "prompt_file": null,
+    "setting": "18th-century England and the modern Whitby Museum",
+    "threat": "An occult talisman believed to unlock barred houses and freeze victims motionless in bed",
+    "twist": "The flame was immune to water and could only be doused by milk, and a genuine artifact remains preserved today",
+    "score": null,
+    "seconds": 53.2,
+    "hook_style": "description",
+    "length_variant": "full",
+    "video_seconds": 56.6,
+    "voice_speed": 1.0,
+    "narrator_voice": "am_adam",
+    "writer": "gemini (gemini-flash-latest)",
+    "media_ids": [
+      "pexels:34689139",
+      "pexels:5975615",
+      "pexels:38008002"
+    ],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "9 sets",
+    "cast_builder": "6 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 3,
+      "ai": 12
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 99,
+    "visuals": {
+      "distinct": 16,
+      "longest_s": 5.9,
+      "longest_share": 0.104,
+      "longest_name": "scene_07b.png"
+    },
+    "yt_title": "The Hand of Glory of England | Folklore #shorts",
+    "hashtags": [
+      "handofglory",
+      "england",
+      "folklore",
+      "legends"
+    ],
+    "yt_tags": [
+      "the hand of glory",
+      "hand of glory legend",
+      "england folklore",
+      "whitby museum",
+      "petit albert",
+      "mandrake plant",
+      "hanged highwayman",
+      "human fat candle",
+      "eighteenth century burglar",
+      "occult folklore",
+      "creepy legends",
+      "historical folklore",
+      "hand of glory",
+      "scary legend",
+      "folklore"
+    ],
+    "opening": "A dried murderer’s hand grips a candle of human fat, its flame freezing sleeping victims in their beds.",
+    "music_file": "km_ossuary_6_air.mp3",
+    "buffered": "2026-12-10_0557",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
