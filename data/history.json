@@ -6934,5 +6934,84 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-10_1453",
+    "story_id": "5182641bec15",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Fort Street Electric Devil",
+    "premise": "In nineteen zero-seven, a deaf Fort Street landlord discovered mysterious electrical wiring hidden inside his boarding house after hearing incessant metal rattling through his pillow.",
+    "subgenre": "real unsolved mystery",
+    "mode": "mystery",
+    "true_story": true,
+    "case": "The Hawaiian star (Honolulu [Oahu]), June 24, 1907, (SECOND EDITION) (mysterious noises)",
+    "source": "https://www.loc.gov/resource/sn82015415/1907-06-24/ed-1/?sp=8",
+    "prompt_file": null,
+    "setting": "Fort Street, June nineteen zero-seven",
+    "threat": "Lethal electrocution and psychological torment from unexplainable structural wiring.",
+    "twist": "The disturbance was not a ghost or auditory hallucination, but deliberate physical electrical wiring rigged along the walls.",
+    "score": null,
+    "seconds": 63.2,
+    "hook_style": "date",
+    "length_variant": "full",
+    "video_seconds": 66.6,
+    "voice_speed": 1.1,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "off",
+    "cast_builder": null,
+    "story_shape": null,
+    "research_sources": [
+      "https://www.loc.gov/resource/sn82015415/1907-06-24/ed-1/?sp=8"
+    ],
+    "visual_sources": {
+      "reused": 0,
+      "archive_stock": 0,
+      "ai": 13
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 95,
+    "visuals": {
+      "distinct": 10,
+      "longest_s": 9.4,
+      "longest_share": 0.142,
+      "longest_name": "scene_06a.png"
+    },
+    "yt_title": "The Fort Street Electric Devil #shorts",
+    "hashtags": [
+      "truecrime",
+      "unsolvedmysteries",
+      "mystery"
+    ],
+    "yt_tags": [
+      "true crime story",
+      "unsolved mystery",
+      "true story",
+      "mystery explained",
+      "true crime",
+      "strange history",
+      "dark history",
+      "real story",
+      "illustrated horror",
+      "unexplained",
+      "crime documentary short",
+      "history mystery"
+    ],
+    "opening": "In nineteen zero-seven, a deaf landlord rested his head on a pillow and heard iron rattling through pipes.",
+    "music_file": "km_some_amount_of_evil.mp3",
+    "buffered": "2026-12-10_1453",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
