@@ -1,0 +1,732 @@
+{
+ "title": "The Snow Woman's Child",
+ "premise": "In the snowy peaks of ancient Japan, a lone warrior encounters the Yuki-onna and survives her deadly freezing test with quick wits.",
+ "hook_overlay": "The spirit gave him treasures",
+ "scenes": [
+  {
+   "narration": "The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.",
+   "image_prompt": "yuki-onna stands on a snowy ridge holding out an infant, pale woman with flowing black hair, ethereal white kimono, blizzard background.",
+   "image_prompt_2": "A bundle of snow-covered blankets clutched in frozen armored hands, deep frost creeping outward, cinematic lighting.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "snow blizzard baby",
+   "image_query_2": "frozen cloth snow",
+   "image_focal": "yuki-onna holding out a swaddled infant",
+   "image_focal_2": "blanket bundle clutched in frozen armored hands",
+   "image_cast": [
+    "yuki-onna"
+   ]
+  },
+  {
+   "narration": "Ever since the poet Sōgi first recorded her in Muromachi-era Echigo, mountain travelers dreaded catching sight of the Yuki-onna in the blinding drift.",
+   "image_prompt": "A lonely mountain trail at twilight, dark wooden trail markers half buried in snow drifts, howling wind.",
+   "image_prompt_2": "Ancient ink scroll depiction of a winter phantom hovering above pine trees, muted tones, historic Japanese style.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "ai",
+   "image_query": "winter mountain pass blizzard",
+   "image_query_2": "ancient japanese scroll painting snow",
+   "image_focal": "dark wooden trail markers buried in snow",
+   "image_focal_2": "ancient ink scroll illustration of a winter phantom"
+  },
+  {
+   "narration": "During blinding blizzards, she appears on isolated mountain passes offering a shivering child to anyone desperate enough to stop.",
+   "image_prompt": "yuki-onna gliding silently over deep snowdrifts toward the trail, long white sleeves trailing against white snow, eerie stillness.",
+   "image_prompt_2": "A dark silhouette of a traveler trudging slowly through thick snow during a raging blizzard, cinematic wide shot.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "windblown mountain pass",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "japanese snow ghost woman",
+   "image_query_2": "traveler blizzard snow storm",
+   "image_focal": "yuki-onna gliding silently over deep snowdrifts",
+   "image_focal_2": "dark silhouette of a traveler trudging in blizzard",
+   "image_cast": [
+    "yuki-onna"
+   ],
+   "image_cast_2": [
+    "the warrior"
+   ]
+  },
+  {
+   "narration": "Turning away meant being shoved into a frozen ravine, but taking the infant meant freezing under crushing weight.",
+   "image_prompt": "A sheer icy drop over a jagged rocky precipice, dark swirling mist below the cliff edge in freezing twilight.",
+   "image_prompt_2": "Snow-caked footprints stopping abruptly at the edge of a deep snow ravine, desolate winter atmosphere.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "frozen ravine edge",
+   "image_location_2": "frozen ravine edge",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "ai",
+   "image_query": "steep snow canyon gorge",
+   "image_query_2": "footprints cliff snow abyss",
+   "image_focal": "sheer icy drop over jagged rocky precipice",
+   "image_focal_2": "footprints stopping abruptly at the ravine edge"
+  },
+  {
+   "narration": "In Hirosaki, one quick-thinking warrior took the bundle while clamping an iron blade firmly between his teeth.",
+   "image_prompt": "the warrior standing in heavy snow, clamping a short steel blade in his teeth while taking the wrapped infant.",
+   "image_prompt_2": "A short steel tanto dagger blade reflecting cold moonlight, droplets of frost clinging to the steel surface.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "samurai warrior blizzard armor",
+   "image_query_2": "japanese dagger tanto blade",
+   "image_focal": "warrior clamping a dagger in his teeth",
+   "image_focal_2": "frost-covered tanto dagger blade reflecting cold moonlight",
+   "image_cast": [
+    "the warrior"
+   ]
+  },
+  {
+   "narration": "Holding the cold steel against the child's neck broke the phantom's magic, keeping the crushing frost at bay.",
+   "image_prompt": "yuki-onna watching in shock as the warrior holds the steel blade near the child, glowing frost dispersing in air.",
+   "image_prompt_2": "the warrior pressing a short tanto blade against the neck of the swaddled infant while yuki-onna watches in the mountain pass",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "ghost_presence",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "windblown mountain pass",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "japanese ghost woman magic breaking",
+   "image_query_2": "ice melting steam night",
+   "image_focal": "yuki-onna watching in shock as frost disperses",
+   "image_focal_2": "blade pressed against the swaddled infant's neck",
+   "image_cast": [
+    "yuki-onna",
+    "the warrior"
+   ],
+   "image_cast_2": [
+    "the warrior",
+    "yuki-onna"
+   ]
+  },
+  {
+   "narration": "Instead of striking him down, the spirit gave him treasures in gratitude and vanished into the howling storm.",
+   "image_prompt": "Old antique lacquered wooden treasure chest resting on deep snow, overflowing with gleaming silver coins in pale light.",
+   "image_prompt_2": "Swirling white snow dissolving into mist where a male figure stood seconds before, barren mountain landscape.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "windblown mountain pass",
+   "image_location_2": "windblown mountain pass",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "antique treasure chest snow",
+   "image_query_2": "swirling snow gust empty",
+   "image_focal": "lacquered chest overflowing with silver coins on snow",
+   "image_focal_2": "swirling white mist dissolving into barren mountain landscape"
+  },
+  {
+   "narration": "In Japanese folklore, her nature shifted across regions—from Hirosaki's lethal freezing test to Niigata tales of a snow wife melting in a bath, born from the dread of mountain isolation. Does your hometown have a winter legend?",
+   "image_prompt": "A rustic wooden Japanese mountain cottage at night, paper shoji door rattling under snow drifts with a faint shadow outside.",
+   "image_prompt_2": "A traditional Japanese steaming wooden bath in an old farmhouse, floating icicles melting into misty water, moody winter atmosphere.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "rustic mountain cottage",
+   "image_location_2": "farmhouse bath chamber",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "japanese shoji door snow night",
+   "image_query_2": "japanese wooden bath steam snow",
+   "image_focal": "paper shoji door rattling with faint shadow outside",
+   "image_focal_2": "steaming cedar tub with icicles melting into water"
+  }
+ ],
+ "twist_scene": 5,
+ "caption": "What is the Yuki-onna? ❄️ Tell us your town's creepiest winter tale.",
+ "hashtags": [
+  "yukionna",
+  "japan",
+  "folklore",
+  "legends"
+ ],
+ "pinned_comment": "Does your hometown have a legend about a winter spirit? Tell us where you are from and what it does.",
+ "call_to_action": "Does your hometown have a winter legend?",
+ "central_question": "How did an ancient traveler survive the lethal freezing test of the Yuki-onna?",
+ "characters": [
+  {
+   "name": "yuki-onna",
+   "look": "pale woman with flowing black hair, piercing dark eyes, wearing an ethereal white kimono in falling snow",
+   "aliases": [
+    "the spirit",
+    "winter phantom",
+    "snow woman"
+   ]
+  },
+  {
+   "name": "the warrior",
+   "look": "stoic Japanese bushi warrior in dark lacquered armor, holding a short tanto blade, weathered face",
+   "aliases": [
+    "quick-thinking warrior",
+    "traveler",
+    "male figure"
+   ]
+  }
+ ],
+ "ending_payoff": "Regional folklore balances her lethal trials against tragic tales of melting snow brides, explaining winter dread.",
+ "fact_ledger": [
+  "name: Yuki-onna",
+  "origin era: Muromachi period",
+  "earliest chronicler: renga poet Sogi",
+  "source work: Sogi Shokoku Monogatari",
+  "location of encounter: Hirosaki in Aomori",
+  "creature child: yukinko",
+  "test: hugging the child which turns heavier and freezes victim",
+  "consequence of refusal: pushed into snowy valley",
+  "warrior remedy: holding short sword (tanto) in mouth close to child's head",
+  "creature reaction: gives treasures in gratitude",
+  "cultural link: shoji sasuri, tapping on shoji doors reflecting winter dread and isolation"
+ ],
+ "hook_candidates": [
+  "A freezing baby in his arms grew impossibly heavy as ice crept up his chest.",
+  "The pale child in his hands turned to solid ice, crushing his ribs under unnatural weight.",
+  "Ice spread across his skin as the swaddled baby became too heavy to lift."
+ ],
+ "hook_scores": [
+  "9.2",
+  "8.4",
+  "7.9"
+ ],
+ "locations": [
+  {
+   "name": "windblown mountain pass",
+   "look": "Jagged pale gray mountain ridges blurred by violent swirling white snow flurries, A narrow frozen mountain track covered in deep drifts of powdery snow, Rotting wooden trail markers encrusted in ice pointing along the steep path, Gnarled black pine boughs coated in heavy crusts of crystalline white ice in the dark foreground, The winding tread of fresh footprints cutting through the deep snowdrifts leading the eye, Cold pale blue twilight filtering dimly through the heavy winter storm",
+   "layers": {
+    "name": "windblown mountain pass",
+    "background": "Jagged pale gray mountain ridges blurred by violent swirling white snow flurries",
+    "midground": "A narrow frozen mountain track covered in deep drifts of powdery snow",
+    "foreground": "Gnarled black pine boughs coated in heavy crusts of crystalline white ice",
+    "light": "Cold pale blue twilight filtering dimly through the heavy winter storm",
+    "detail": "Rotting wooden trail markers encrusted in ice pointing along the steep path",
+    "leading_line": "The winding tread of fresh footprints cutting through the deep snowdrifts"
+   }
+  },
+  {
+   "name": "frozen ravine edge",
+   "look": "Deep abyss filled with churning dark mist and sheer vertical stone walls, A slick precipice of cracked ice overlooking an immense jagged drop, A broken wooden railing splintered and buried under a hardened snowbank, Dark fractured boulders protruding through wind-scoured drifts of snow and ice in the dark foreground, A single set of footprints terminating abruptly at the sheer drop leading the eye, Faint silvery moonlight cutting harshly across the icy edge of the cliff",
+   "layers": {
+    "name": "frozen ravine edge",
+    "background": "Deep abyss filled with churning dark mist and sheer vertical stone walls",
+    "midground": "A slick precipice of cracked ice overlooking an immense jagged drop",
+    "foreground": "Dark fractured boulders protruding through wind-scoured drifts of snow and ice",
+    "light": "Faint silvery moonlight cutting harshly across the icy edge of the cliff",
+    "detail": "A broken wooden railing splintered and buried under a hardened snowbank",
+    "leading_line": "A single set of footprints terminating abruptly at the sheer drop"
+   }
+  },
+  {
+   "name": "rustic mountain cottage",
+   "look": "Weathered cedar plank walls and low darkened timber eaves laden with snow, Sliding paper shoji screens rattling under heavy gusts of winter gale, A faint silhouetted shadow cast against the translucent white paper screen, Snow-heaped wooden verandah boards framing the warm interior threshold in the dark foreground, The straight parallel timber lines of the rustic wooden floorboards leading the eye, Warm orange glow of charcoal embers glowing from inside the room",
+   "layers": {
+    "name": "rustic mountain cottage",
+    "background": "Weathered cedar plank walls and low darkened timber eaves laden with snow",
+    "midground": "Sliding paper shoji screens rattling under heavy gusts of winter gale",
+    "foreground": "Snow-heaped wooden verandah boards framing the warm interior threshold",
+    "light": "Warm orange glow of charcoal embers glowing from inside the room",
+    "detail": "A faint silhouetted shadow cast against the translucent white paper screen",
+    "leading_line": "The straight parallel timber lines of the rustic wooden floorboards"
+   }
+  },
+  {
+   "name": "farmhouse bath chamber",
+   "look": "Damp dark wooden walls lined with heavy condensation and floating steam, A deep round cedar soaking tub filled with steaming hot water, Slender jagged icicles melting slowly along the rim of the tub, Rough stone floor slabs wet with puddles reflecting the dim lamplight in the dark foreground, The circular rim of the steaming wooden tub drawing the gaze leading the eye, Muted golden lantern light diffused through clouds of thick rising steam",
+   "layers": {
+    "name": "farmhouse bath chamber",
+    "background": "Damp dark wooden walls lined with heavy condensation and floating steam",
+    "midground": "A deep round cedar soaking tub filled with steaming hot water",
+    "foreground": "Rough stone floor slabs wet with puddles reflecting the dim lamplight",
+    "light": "Muted golden lantern light diffused through clouds of thick rising steam",
+    "detail": "Slender jagged icicles melting slowly along the rim of the tub",
+    "leading_line": "The circular rim of the steaming wooden tub drawing the gaze"
+   }
+  },
+  {
+   "name": "mountain pass",
+   "look": "narrow snow-covered mountain trail flanked by frozen cedar trees in a fierce winter blizzard"
+  },
+  {
+   "name": "frozen ravine",
+   "look": "steep icy rocky cliff edge dropping down into a deep snowy gorge at twilight"
+  }
+ ],
+ "recurring_visual_motif": "clamping a short tanto iron blade",
+ "setting": "A desolate mountain pass in feudal Japan during a winter blizzard",
+ "threat": "The Yuki-onna offering an impossibly heavy freezing child that crushes or pushes victims to death",
+ "twist": "Clamping cold iron blade to the infant's neck neutralizes the lethal freezing weight",
+ "understanding_shift": "The encounter is not an inescapable curse but a mythical trial rewarded with treasure when countered with iron and bravery",
+ "viewer_lesson": "After watching, the viewer can explain how the Yuki-onna legend was first recorded by poet Sōgi in the Muromachi period and varied from Hirosaki's lethal test to Niigata's melting snow wife.",
+ "model": "gemini-3.8-flash",
+ "writer": "gemini (gemini-3.8-flash)",
+ "writing": {
+  "llm_calls": 4,
+  "revisions": 1,
+  "kind": "lore",
+  "primary": "gemini-3.8-flash",
+  "checks_primary": [
+   {
+    "code": "no_discovery",
+    "severity": "revise",
+    "detail": "the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'Does your culture fear a winter phantom?'). Add the sourced origin / earliest record / version difference, labelled as history, folklore, disputed or unknown"
+   }
+  ],
+  "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+  "critic": {
+   "available": true,
+   "score": 86,
+   "score_kind": "editorial, not audience retention",
+   "bar": 75,
+   "notes": [
+    "weak line 'Japanese mountain travelers long feared the Yuki-onna, a snow spirit recorded as early as the Muromachi period.': Explanatory encyclopedia tone interrupts the narrative flow immediately after the hook. -> Weave the historical context directly into the traveler's dread.",
+    "Strong opening hook that immerses the viewer instantly into the freezing scenario.",
+    "Clear narrative progression from the encounter through the danger to the resolution.",
+    "Name of the legend is introduced early in scene 2.",
+    "Ensure background information feels like part of the unfolding tale rather than a lecture."
+   ],
+   "viewer_learns": "After watching, the viewer can explain how northern Hirosaki lore taught that clamping an iron blade neutralized the phantom's freezing test, quoting: 'Holding the cold steel against the child's neck broke the phantom's magic, keeping the crushing frost at bay.'",
+   "payoff_line": "Instead of striking him down, the spirit gave him treasures in gratitude and vanished into the howling storm.",
+   "cta_line": "Does your culture fear a winter phantom?",
+   "weak_lines": [
+    {
+     "quote": "Japanese mountain travelers long feared the Yuki-onna, a snow spirit recorded as early as the Muromachi period.",
+     "problem": "Explanatory encyclopedia tone interrupts the narrative flow immediately after the hook.",
+     "fix": "Weave the historical context directly into the traveler's dread."
+    }
+   ]
+  },
+  "checks_after_revision": [
+   {
+    "code": "late_subject",
+    "severity": "revise",
+    "detail": "the title's subject is first named 30% into the narration"
+   }
+  ]
+ },
+ "critic_score": 86,
+ "sources": [
+  {
+   "title": "Wikipedia: Yuki-onna",
+   "url": "https://en.wikipedia.org/wiki/Yuki-onna",
+   "domain": "en.wikipedia.org"
+  }
+ ],
+ "mode": "lore",
+ "case": "Yuki-onna",
+ "subgenre": "legend / folklore",
+ "hook_style": "ending_first",
+ "hook_line": "The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.",
+ "true_story": false,
+ "_skipped": [],
+ "story_id": "b64196d99f2c",
+ "banked_at": "2026-12-06T12:09:51+00:00",
+ "banked_length": "full",
+ "from_story_bank": true,
+ "_story_bible": {
+  "title": "The Snow Woman's Child",
+  "retention_contract": {
+   "central_question": "How did an ancient traveler survive the lethal freezing test of the Yuki-onna?",
+   "understanding_shift": "The encounter is not an inescapable curse but a mythical trial rewarded with treasure when countered with iron and bravery",
+   "ending_payoff": "Regional folklore balances her lethal trials against tragic tales of melting snow brides, explaining winter dread.",
+   "optional_visual_motif": "clamping a short tanto iron blade",
+   "review_status": "writer-planned; verify against narration and nonfiction sources"
+  },
+  "series_id": null,
+  "series_episode": null,
+  "series_continuity": null,
+  "premise": "In the snowy peaks of ancient Japan, a lone warrior encounters the Yuki-onna and survives her deadly freezing test with quick wits.",
+  "setting": "A desolate mountain pass in feudal Japan during a winter blizzard",
+  "threat": "The Yuki-onna offering an impossibly heavy freezing child that crushes or pushes victims to death",
+  "twist": "Clamping cold iron blade to the infant's neck neutralizes the lethal freezing weight",
+  "twist_scene": 5,
+  "characters": [
+   {
+    "name": "yuki-onna",
+    "look": "pale woman with flowing black hair, piercing dark eyes, wearing an ethereal white kimono in falling snow"
+   },
+   {
+    "name": "the warrior",
+    "look": "stoic Japanese bushi warrior in dark lacquered armor, holding a short tanto blade, weathered face"
+   }
+  ],
+  "locations": [
+   {
+    "name": "windblown mountain pass",
+    "look": "Jagged pale gray mountain ridges blurred by violent swirling white snow flurries, A narrow frozen mountain track covered in deep drifts of powdery snow, Rotting wooden trail markers encrusted in ice pointing along the st"
+   },
+   {
+    "name": "frozen ravine edge",
+    "look": "Deep abyss filled with churning dark mist and sheer vertical stone walls, A slick precipice of cracked ice overlooking an immense jagged drop, A broken wooden railing splintered and buried under a hardened snowbank, Dark"
+   },
+   {
+    "name": "rustic mountain cottage",
+    "look": "Weathered cedar plank walls and low darkened timber eaves laden with snow, Sliding paper shoji screens rattling under heavy gusts of winter gale, A faint silhouetted shadow cast against the translucent white paper screen"
+   },
+   {
+    "name": "farmhouse bath chamber",
+    "look": "Damp dark wooden walls lined with heavy condensation and floating steam, A deep round cedar soaking tub filled with steaming hot water, Slender jagged icicles melting slowly along the rim of the tub, Rough stone floor sl"
+   },
+   {
+    "name": "mountain pass",
+    "look": "narrow snow-covered mountain trail flanked by frozen cedar trees in a fierce winter blizzard"
+   },
+   {
+    "name": "frozen ravine",
+    "look": "steep icy rocky cliff edge dropping down into a deep snowy gorge at twilight"
+   }
+  ],
+  "timeline": [
+   {
+    "scene": 1,
+    "event": "The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 2,
+    "event": "Ever since the poet Sōgi first recorded her in Muromachi-era Echigo, mountain travelers dreaded catching sight of the Yuki-onna in the blinding drift.",
+    "location": "",
+    "characters": [
+     "yuki-onna"
+    ]
+   },
+   {
+    "scene": 3,
+    "event": "During blinding blizzards, she appears on isolated mountain passes offering a shivering child to anyone desperate enough to stop.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 4,
+    "event": "Turning away meant being shoved into a frozen ravine, but taking the infant meant freezing under crushing weight.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 5,
+    "event": "In Hirosaki, one quick-thinking warrior took the bundle while clamping an iron blade firmly between his teeth.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 6,
+    "event": "Holding the cold steel against the child's neck broke the phantom's magic, keeping the crushing frost at bay.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 7,
+    "event": "Instead of striking him down, the spirit gave him treasures in gratitude and vanished into the howling storm.",
+    "location": "",
+    "characters": []
+   },
+   {
+    "scene": 8,
+    "event": "In Japanese folklore, her nature shifted across regions—from Hirosaki's lethal freezing test to Niigata tales of a snow wife melting in a bath, born from the dread of mountain isolation. Does your hometown have a winter legend?",
+    "location": "",
+    "characters": []
+   }
+  ],
+  "continuity_rules": [
+   "Use the exact character names and keep each character's fixed look unchanged.",
+   "Keep each shot in the scene's stated location unless the narration explicitly moves.",
+   "Do not introduce a new person, creature, object, or location that the story does not establish.",
+   "The twist scene must visually support the documented twist, not invent a different reveal."
+  ]
+ },
+ "_ai_only": [
+  "05b",
+  "00a",
+  "00b",
+  "02a",
+  "05a"
+ ],
+ "_shot_rules_done": true,
+ "visual_mode": "analog",
+ "_previous_narrator_voice": "am_michael",
+ "narrator_voice": "am_adam",
+ "final_script_approval": {
+  "sha256": "23626319f781bba0d1b9891beba2353212c86896beac3c4d941e391772b02082",
+  "checked": true,
+  "kind": "lore",
+  "checks": [],
+  "blocked": false,
+  "editor": "available",
+  "approved": true,
+  "ratings": {
+   "title_alignment": 10,
+   "narrative_logic": 10,
+   "payoff": 10,
+   "fact_integrity": 10,
+   "natural_voice": 9
+  },
+  "reasons": [
+   "Opens directly on the central conflict: \"The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.\"",
+   "Integrates documented historical context early: \"Ever since the poet Sōgi first recorded her in Muromachi-era Echigo...\"",
+   "Maintains clear cause-and-effect through the Hirosaki warrior's countermeasure: \"clamping an iron blade firmly between his teeth.\"",
+   "Delivers a grounded folkloric lesson and payoff before a single relevant call to action: \"her nature shifted across regions... born from the dread of mountain isolation. Does your hometown have a winter legend?\""
+  ]
+ },
+ "set_builder": "4 sets",
+ "cast_builder": "2 cast",
+ "render_style": "cutout",
+ "cutout": {
+  "cloudflare_images": 13,
+  "characters": [
+   "the warrior",
+   "yuki-onna"
+  ],
+  "poses": {
+   "the warrior": [
+    "standing_front"
+   ],
+   "yuki-onna": [
+    "sitting",
+    "standing_front",
+    "walking_side"
+   ]
+  },
+  "plates": [
+   "farmhouse bath chamber/medium"
+  ],
+  "shots": [
+   [
+    {
+     "type": "insert",
+     "prompt": "freezing baby bundle in heavy snowfall",
+     "location": "windblown mountain pass"
+    },
+    {
+     "type": "stage",
+     "character": "yuki-onna",
+     "pose": "standing_front",
+     "location": "windblown mountain pass",
+     "plate": "wide",
+     "position": "center",
+     "scale": "full",
+     "action": "stand",
+     "facing": "left"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "yuki-onna",
+     "pose": "walking_side",
+     "location": "mountain pass",
+     "plate": "wide",
+     "position": "right",
+     "scale": "full",
+     "action": "enter_left",
+     "facing": "right"
+    },
+    {
+     "type": "insert",
+     "prompt": "blinding snow drift in mountain pass",
+     "location": "mountain pass"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "yuki-onna",
+     "pose": "standing_front",
+     "location": "mountain pass",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "shivering infant bundle in deep snow",
+     "location": "mountain pass"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "the warrior",
+     "pose": "standing_front",
+     "location": "frozen ravine edge",
+     "plate": "wide",
+     "position": "center",
+     "scale": "full",
+     "action": "turn",
+     "facing": "right"
+    },
+    {
+     "type": "insert",
+     "prompt": "crushing heavy snow drift on edge",
+     "location": "frozen ravine"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "the warrior",
+     "pose": "standing_front",
+     "location": "rustic mountain cottage",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "short iron blade held firmly",
+     "location": "rustic mountain cottage"
+    }
+   ],
+   [
+    {
+     "type": "insert",
+     "prompt": "cold steel blade reflecting frost",
+     "location": "rustic mountain cottage"
+    },
+    {
+     "type": "stage",
+     "character": "the warrior",
+     "pose": "standing_front",
+     "location": "rustic mountain cottage",
+     "plate": "medium",
+     "position": "center",
+     "scale": "full",
+     "action": "stand",
+     "facing": "left"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "yuki-onna",
+     "pose": "walking_side",
+     "location": "windblown mountain pass",
+     "plate": "wide",
+     "position": "left",
+     "scale": "full",
+     "action": "enter_right",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "magical glowing treasures in snow",
+     "location": "windblown mountain pass"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "yuki-onna",
+     "pose": "sitting",
+     "location": "farmhouse bath chamber",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "sit",
+     "facing": "left"
+    }
+   ]
+  ],
+  "fallbacks": [
+   "scene_03a: the warrior pose back_view missing -> standing_front"
+  ],
+  "counts": {
+   "stage": 8,
+   "insert": 7,
+   "screen": 0
+  }
+ },
+ "_visuals": {
+  "distinct": 12,
+  "longest_s": 16.7,
+  "longest_share": 0.275,
+  "longest_name": "scene_07a.png"
+ },
+ "music_file": "km_ghost_story.mp3",
+ "music_source": "approved_configured_file",
+ "music_stage": "separate_post_render",
+ "opening_cover": {
+  "story_id": "b64196d99f2c",
+  "role": "night_files_one_second_opening_cover",
+  "duration_seconds": 0.8,
+  "cover_image": "cover_main.png",
+  "thumbnail_candidate": "cover_thumb.jpg",
+  "source": "cloudflare_workers_ai",
+  "source_file": null,
+  "generated": true,
+  "monochrome": true,
+  "realistic_style_requested": true,
+  "illustration_not_archival_evidence": false,
+  "hook": "The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.",
+  "prompt": "Vertical 9:16 PHOTO-REALISTIC black-and-white cinematic still, high-end 35mm documentary thriller photography. ONE strong central subject or meaningful visual clue. Rich true grayscale, defined highlights, deep detailed shadows, crisp focal subject, realistic surfaces and period-accurate environment. Striking high-contrast composition immediately readable as a small mobile thumbnail. Restrained atmospheric dread rather than exaggerated horror. Represent the following story's opening mystery without inventing evidence or depicting a real historical reconstruction as an authentic archive photo. No text, captions, logos, watermarks, borders, panels, split frames or gore. Story: The Snow Woman's Child. Setting: A desolate mountain pass in feudal Japan during a winter blizzard. Opening: The spirit gave him treasures, but it started when a freezing baby grew impossibly heavy.. Main visual: yuki-onna stands on a snowy ridge holding out an infant, pale woman with flowing black hair, ethereal white kimono, blizzard background..",
+  "sha256": "f55f9749ab7aede4697209c143b6eb85560d9a6efdd5df600b66ce2c20c09953"
+ },
+ "packaging": {
+  "yt_title": "The Snow Woman... Yuki-onna of Japan #shorts",
+  "hook_sentence": "A freezing warrior defeated a deadly winter spirit with an iron blade.",
+  "label": "",
+  "hashtags": [
+   "yukionna",
+   "japan",
+   "folklore",
+   "legends"
+  ],
+  "yt_hashtag_line": "#yukionna #japan #folklore #legends #shorts",
+  "tiktok_hashtag_line": "#yukionna #japan #folklore #legends",
+  "yt_tags": [
+   "yuki-onna",
+   "yuki onna legend",
+   "japan folklore",
+   "snow woman",
+   "japanese mythology",
+   "muromachi era echigo",
+   "snow spirit legend",
+   "hirosaki legends",
+   "japanese winter ghost",
+   "yuki onna story",
+   "yuki-onna freezing test",
+   "mountains of japan",
+   "yuki-onna legend",
+   "scary legend",
+   "folklore"
+  ],
+  "packaging_source": "llm"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "story_id": "b64196d99f2c",
+ "title": "The Snow Woman's Child",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-12T07:58:50+00:00",
+ "last_stage": "qa",
+ "last_error": "QA gate: one picture (scene_07a.png) is on screen 16.7s = 28% of the video (max 20%); the finished video shows the same picture for 23% of it (longest unchanged 14.0s): frozen or one-image video"
+}
