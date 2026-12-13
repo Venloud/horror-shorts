@@ -1,0 +1,258 @@
+{
+  "title": "The Crash of Flight 401",
+  "premise": "In 1972, the crew of Eastern Air Lines Flight 401 became so preoccupied with a burned-out indicator light bulb that nobody noticed the airliner descending into the Florida Everglades.",
+  "hook_overlay": "Flight 401 and the fatal unlit bulb",
+  "scenes": [
+    {
+      "narration": "You join three pilots on Eastern Air Lines Flight four hundred one staring at one unlit bulb before crashing into the Florida Everglades. This is a true story. This is true.",
+      "image_prompt": "Vintage 1970s commercial jet cockpit illuminated by instrument panel lights, three uniformed airline pilots leaning forward toward the center console, dramatic shadows, realistic illustration",
+      "image_prompt_2": "Close-up of a vintage 1970s aircraft instrument panel, an unlit indicator light socket between dials, illuminated by dim amber cockpit glow, dramatic realistic illustration",
+      "image_prompt_3": "Low-angle shot inside the flight deck showing pilot hands gripping the instrument housing under amber backlighting, realistic illustration",
+      "image_prompt_4": "Wide exterior view of an L-1011 TriStar passenger jet cruising in deep night over dark clouds, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "flight_deck",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "cockpit pilots night flight",
+      "image_query_2": "cockpit instrument panel night"
+    },
+    {
+      "narration": "On December twenty-nine, nineteen seventy-two, you approach Miami aboard the Lockheed TriStar carrying one hundred sixty-three passengers and thirteen crew members.",
+      "image_prompt": "A Lockheed L-1011 TriStar widebody passenger jet descending through the night sky toward distant Miami city lights, realistic illustration",
+      "image_prompt_2": "Night aerial view of Miami coastal skyline glowing under low clouds in the 1970s, moody cinematic lighting",
+      "image_prompt_3": "Inside the passenger cabin of a 1970s widebody airliner at night, dim cabin lights, passengers resting in their seats, realistic illustration",
+      "image_prompt_4": "Cockpit windshield view overlooking distant runway landing lights in the misty tropical night, realistic illustration",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "flight_deck",
+      "image_source": "real_photo",
+      "image_source_2": "stock_video",
+      "image_query": "Lockheed L-1011 TriStar",
+      "image_query_2": "city skyline night aerial"
+    },
+    {
+      "narration": "Beside you, First Officer Albert Stockstill notices the green nose gear indicator light failed to illuminate on approach.",
+      "image_prompt": "Albert Stockstill in airline pilot uniform pointing at a dark round indicator light on the flight console, focused and concerned, realistic illustration",
+      "image_prompt_2": "Close-up of the vintage aircraft landing gear panel with one dark indicator lens among green glowing switches, realistic illustration",
+      "image_prompt_3": "Side profile of First Officer Stockstill adjusting radio dials with furrowed brow inside the cockpit, realistic illustration",
+      "image_prompt_4": "Flight deck pedestal controls illuminated in warm red and amber cockpit light, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "flight_deck",
+      "image_location_4": "flight_deck",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "pilot cockpit controls instrument",
+      "image_query_2": "control panel dials switches"
+    },
+    {
+      "narration": "Captain Robert Loft engages the autopilot at two thousand feet above you so the crew can inspect the fixture.",
+      "image_prompt": "Robert Loft in captain uniform adjusting autopilot controls on the flight deck console, moody instrument glow reflecting on his face, realistic illustration",
+      "image_prompt_2": "Altimeter gauge on an airplane panel steady at two thousand feet, surrounded by vintage cockpit dials, realistic illustration",
+      "image_prompt_3": "Two pilots huddling over the center panel trying to extract a tiny cylindrical bulb cover, realistic illustration",
+      "image_prompt_4": "Exterior profile of the widebody jet entering a holding pattern over the dark Florida wetlands, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "flight_deck",
+      "image_location_4": "everglades",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "airline captain cockpit night",
+      "image_query_2": "airplane altimeter instrument panel"
+    },
+    {
+      "narration": "An accidental bump of the control yoke beside you silently kicks the autopilot out of altitude hold mode.",
+      "image_prompt": "Vintage aircraft control yoke inside the cockpit under dim lights, subtle motion blur indicating contact, realistic illustration",
+      "image_prompt_2": "Wide shot of the cockpit cabin at night, pilots leaned in to disassemble the panel bulb while the yoke subtly shifts forward, realistic illustration",
+      "image_prompt_3": "Close-up of the autopilot mode indicator panel with altitude hold light turned off, realistic illustration",
+      "image_prompt_4": "Exterior view of the giant airliner tilting into an imperceptible shallow descent against the black night sky, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "flight_deck",
+      "image_location_4": "everglades",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "airplane control yoke flight deck",
+      "image_query_2": "pilots working cockpit dark"
+    },
+    {
+      "narration": "While the engineer checks beneath the floor below you, the airliner sinks invisibly toward the dark Everglades.",
+      "image_prompt": "Donald Repo climbing down through a narrow flight deck hatchway into the avionics bay beneath the cockpit floor, flashlight in hand, realistic illustration",
+      "image_prompt_2": "Donald Repo peering through a tiny optical sight port inside the cramped underfloor avionics bay, realistic illustration",
+      "image_prompt_3": "Wide exterior view of an L-1011 TriStar airliner banking low over the pitch-black Florida Everglades wetlands, cinematic realistic illustration",
+      "image_prompt_4": "Dark swamp water reflecting the faint navigation wing lights skimming low above the sawgrass, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "everglades",
+      "image_location_4": "everglades",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "technician hatch maintenance flight",
+      "image_query_2": "dark wetlands swamp night"
+    },
+    {
+      "narration": "Stockstill suddenly spots the altimeter before you, but ten seconds later the jet strikes the swamp at full speed.",
+      "image_prompt": "Albert Stockstill looking down at the spinning altimeter dial in sudden horror, cockpit instruments glowing dimly, realistic illustration",
+      "image_prompt_2": "Captain Loft turning abruptly toward the control wheel in alarm as the cockpit alarms begin flashing, realistic illustration",
+      "image_prompt_3": "The widebody airliner wing slicing into dense sawgrass and dark swamp water at high speed, water spray flying, realistic illustration",
+      "image_prompt_4": "Wide landscape of the Florida Everglades sawgrass and shallow dark swamp water at night immediately following impact, realistic illustration",
+      "sfx": "none",
+      "image_location": "flight_deck",
+      "image_location_2": "flight_deck",
+      "image_location_3": "everglades",
+      "image_location_4": "everglades",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "pilot panic altimeter cockpit",
+      "image_query_2": "swamp marsh water night"
+    },
+    {
+      "narration": "You discover seventy-five survived and investigators confirmed the landing gear was safe; only the bulb had burned out. Follow for more aviation cases.",
+      "image_prompt": "Local rescuer navigating an airboat across dark shallow swamp water in the Everglades at night, flashlight beam cutting through fog, realistic illustration",
+      "image_prompt_2": "Rescue crews tending to survivors wrapped in blankets in the sawgrass under emergency floodlights, realistic illustration",
+      "image_prompt_3": "Intact aircraft landing gear assembly resting firmly extended in the mud, examined by federal investigators at sunrise, realistic illustration",
+      "image_prompt_4": "A burned-out miniature indicator light bulb held in an investigator gloved hand at dawn in the Everglades, realistic illustration",
+      "sfx": "none",
+      "image_location": "everglades",
+      "image_location_2": "everglades",
+      "image_location_3": "everglades",
+      "image_location_4": "everglades",
+      "image_source": "ai",
+      "image_source_2": "real_photo",
+      "image_query": "airboat swamp rescue night",
+      "image_query_2": "Florida Everglades sawgrass"
+    }
+  ],
+  "twist_scene": 5,
+  "caption": "A single burned-out light bulb brought down Eastern Air Lines Flight 401. ✈️ The landing gear was down the entire time.",
+  "hashtags": [
+    "flight401",
+    "aviationhistory",
+    "everglades",
+    "mysteries",
+    "truestory"
+  ],
+  "pinned_comment": "Could you imagine an entire flight crew missing an airliner's descent over one burned-out bulb?",
+  "call_to_action": "Follow for more aviation cases.",
+  "central_question": "Why did a fully functioning widebody airliner gradually glide straight into the swamp?",
+  "characters": [
+    {
+      "name": "Robert Loft",
+      "look": "55-year-old airline captain, short grey hair, experienced weathered face, crisp dark 1970s pilot uniform"
+    },
+    {
+      "name": "Albert Stockstill",
+      "look": "39-year-old first officer, neatly combed dark hair, clean-shaven, 1970s commercial pilot uniform"
+    },
+    {
+      "name": "Donald Repo",
+      "look": "51-year-old flight engineer, receding dark hair, serious focused expression, 1970s pilot uniform with rolled sleeves"
+    }
+  ],
+  "ending_payoff": "Investigators found the landing gear was securely locked down all along; the fatal crash occurred entirely because of a burned-out ten-cent bulb.",
+  "fact_ledger": [
+    "flight_number: Eastern Air Lines Flight 401",
+    "aircraft_type: Lockheed L-1011 TriStar",
+    "aircraft_registration: N310EA",
+    "date: December 29, 1972",
+    "origin: John F. Kennedy International Airport, Queens, New York",
+    "destination: Miami International Airport, Florida",
+    "crash_location: Florida Everglades, Miami-Dade County, Florida",
+    "total_people_on_board: 176 (163 passengers, 13 crew members)",
+    "fatalities: 101 (3 cockpit crew, 2 flight attendants, 96 passengers)",
+    "survivors: 75",
+    "captain: Robert Albin Loft, aged 55",
+    "first_officer: Albert John Stockstill, aged 39",
+    "flight_engineer: Donald Louis Repo, aged 51",
+    "assigned_holding_altitude: 2,000 feet",
+    "speed_at_impact: 227 miles per hour",
+    "cause_of_descent: accidental bump of yoke disengaged altitude hold unnoticed",
+    "indicator_problem: burned-out landing gear confirmation light bulb"
+  ],
+  "hook_candidates": [
+    "Eastern Air Lines Flight 401 crashed into the Florida Everglades because three pilots were staring at one unlit bulb.",
+    "A single burned-out light bulb caused a massive widebody airliner to crash in pitch darkness.",
+    "An entire jumbo jet crashed because three pilots were distracted by one burned-out light bulb."
+  ],
+  "hook_scores": [
+    "10 | Eastern Air Lines Flight 401 crashed into the Florida Everglades because three pilots were staring at one unlit bulb.",
+    "7 | A single burned-out light bulb caused a massive widebody airliner to crash in pitch darkness.",
+    "6 | An entire jumbo jet crashed because three pilots were distracted by one burned-out light bulb."
+  ],
+  "locations": [
+    {
+      "name": "flight_deck",
+      "look": "1970s Lockheed L-1011 cockpit with complex instrument panels, glowing dials, and dual control yokes"
+    },
+    {
+      "name": "everglades",
+      "look": "Vast, pitch-black Florida swamp with dense sawgrass, murky standing water, and distant low fog"
+    }
+  ],
+  "recurring_visual_motif": "dim amber cockpit instrument light reflecting off the dark unlit landing gear bulb socket",
+  "setting": "Inside the cockpit of an L-1011 TriStar flying over the pitch-black Florida Everglades on December 29, 1972.",
+  "threat": "Unnoticed gradual loss of altitude while all crew members fixate on an unlit indicator light.",
+  "twist": "A subtle accidental bump of the control yoke silently switched off the autopilot's altitude hold while the pilots were trying to fix the light bulb.",
+  "understanding_shift": "The plane did not suffer an engine or hydraulic malfunction; it descended because an accidental bump disabled altitude hold while the crew fixated on a single burned-out light bulb.",
+  "viewer_lesson": "After watching, the viewer can explain how Eastern Air Lines Flight 401 crashed because the flight crew fixated on a burned-out gear bulb while an accidental bump disengaged the autopilot's altitude hold.",
+  "model": "gemini-3.8-flash",
+  "writer": "gemini (gemini-3.8-flash)",
+  "writing": {
+    "llm_calls": 4,
+    "revisions": 1,
+    "kind": "true",
+    "primary": "gemini-3.8-flash",
+    "checks_primary": [
+      {
+        "code": "late_event",
+        "severity": "revise",
+        "detail": "the title's central event first appears 88% into the narration"
+      },
+      {
+        "code": "unsupported_fact",
+        "severity": "serious",
+        "detail": "not in the source: 176"
+      }
+    ],
+    "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+    "critic": {
+      "available": true,
+      "score": 96,
+      "score_kind": "editorial, not audience retention",
+      "bar": 75,
+      "notes": [
+        "The hook leads directly with the strangest true detail without an introductory date or place opener.",
+        "The viewer can clearly explain the case in one sentence from the narrative and payoff.",
+        "Pacing maintains steady new facts from source data in each scene.",
+        "Flight details and name are introduced effectively in the opening beats."
+      ],
+      "viewer_learns": "After watching, the viewer can explain how Eastern Air Lines Flight 401 crashed because the flight crew fixated on a burned-out gear bulb while an accidental bump disengaged the autopilot's altitude hold.",
+      "payoff_line": "Seventy-five survived, and investigators discovered the gear was locked down safely; only the bulb had burned out.",
+      "cta_line": "Follow for more aviation cases.",
+      "weak_lines": []
+    },
+    "checks_after_revision": []
+  },
+  "critic_score": 96,
+  "_fact_source": "Florida Everglades near Miami International Airport Miami-Dade County , Florida , U.S.\n25°52′N 80°36′W ﻿ / ﻿ 25.867°N 80.600°W ﻿ / 25.867; -80.600\nEastern Air Lines Flight 401 was a scheduled flight from John F. Kennedy International Airport in Queens , New York , to Miami International Airport in Miami , Florida . Shortly before midnight on December 29, 1972, the Lockheed L-1011 TriStar crashed into the Florida Everglades . [ 1 ] [ 2 ] [ 3 ] All three cockpit crew members, [ 4 ] two of the ten flight attendants, and 96 of the 163 passengers were killed. 75 people survived, with 58 of them suffering serious injuries.\nThe crash is believed to have been caused by a subtle bump of the yoke on the aircraft, causing it to switch the autopilot from altitude hold mode to control wheel steering mode, causing the aircraft to begin a descent. Due to the focus on a malfunctioning landing gear indicator light, the pilots did not notice the auto pilot being shut off. The aircraft gradually lost altitude and crashed. This was the first hull loss and fatal crash of a Lockheed L-1011 TriStar. [ 5 ] It was also the first severe widebody aircraft crash.\nEastern Air Lines Flight 401 was a regularly scheduled flight from John F. Kennedy International Airport in Queens , New York , to Miami International Airport in Miami , Florida . On December 29, 1972, Flight 401 was operated using a Lockheed L-1011 TriStar ( registration N310EA), which had been delivered to the airline just a few months earlier on August 18. [ 6 ] : 30 [ 7 ] : 99 The aircraft was fleet number 310, and the tenth TriStar delivered to the carrier. [ 7 ]\nThe flight was commanded by Captain Robert Albin Loft, aged 55, a veteran pilot ranked fiftieth in seniority at Eastern Air Lines. Loft had been with the airline for 32 years and had accumulated a total of 29,700 flight hours during his career making him an exceedingly experienced aviator. He had logged 280 hours in the L-1011. His flight crew included First Officer Albert John Stockstill, aged 39, who had 5,800 hours of flying experience (with 306 of them in the L-1011) and Flight Engineer Donald Louis Repo, aged 51, who had 15,700 hours of flying experience (with 53 of them in the L-1011). [ 6 ] : 27–29 A company employee—technical officer Angelo Donadeo, aged 47, returning to Miami from an assignment in New York City —accompanied the flight crew for the journey, but was officially an off-duty, \" nonrevenue passenger \". [ 6 ] : 6 [ 7 ] : 98\nFlight 401 departed New York on Friday, December 29, 1972, at 21:20 EST , with 163 passengers and 13 crew members aboard. [ 6 ] : 3 The flight was routine until 23:32, when the plane began its approach into Miami. After lowering the gear, Stockstill noticed that the landing gear indicator, a green light identifying that the nose gear is properly locked in the \"down\" position, had not illuminated. [ 6 ] : 3 This was later discovered to be due to a burned-out light bulb. [ 6 ] : 9 The landing gear could have been manually lowered nonetheless. [ 7 ] : 101 The pilots cycled the landing gear, but still failed to get the confirmation light. [ 6 ] : 3\nLoft, who was working the radio during this leg of the flight, told the tower that they would discontinue their approach to their airport and requested to enter a holding pattern . The approach controller cleared the flight to climb to 2,000 ft (610 m) , and then hold west over the Florida Everglades . [ 6 ] : 3 The cockpit crew removed the light assembly, [ 7 ] : 102 and Repo was dispatched to the avionics bay beneath the flight deck to check via a small porthole whether the landing gear was indeed down. [ 6 ] : 4 Fifty seconds after reaching their assigned altitude, Loft instructed Stockstill to put the L-1011 on autopilot . [ 6 ] : 4\nFor the next 80 seconds, the aircraft maintained level flight. Then, it dropped 100 ft (30 m) , and then again flew level for two more minutes, after which it began descending so gradually that it could not be perceived by the crew. [ 6 ] : 4 In the next 70 seconds, the airplane lost only 250 ft (76 m) , but this was enough to trigger the altitude warning C - chord chime located under Repo's workstation. [ 6 ] : 4 Repo had gone below, and there was no indication on the cockpit voice recorder that the pilots had heard the chime. In another 50 seconds, the plane was at half its assigned altitude. [ 6 ] : 5\nAs Stockstill started another turn, onto 180°, he noticed the discrepancy. The following conversation was recovered from the flight voice recorder later:\nStockstill : We did something to the altitude. Loft : What? Stockstill : We're still at 2,000 feet, right? Loft : Hey—what's happening here?\n— Transcript, Eastern Air Lines Flight 401 Cockpit Voice Recorder [ 6 ] : 5\nLess than ten seconds after this exchange, Flight 401 crashed. The location was west-northwest of Miami, 18.7 mi (30.1 km) from the end of Runway 9L. [ 6 ] : 5 The aircraft was traveling at 227 miles per hour (197 kn; 365 km/h) when it hit the ground. With the plane in mid-turn, the left wingtip hit the surface first, then the left engine and the left landing gear, [ 6 ] : 8 making three trails through the sawgrass , each 5 ft (1.5 m) wide and more than 100 ft (30 m) long. When the main part of the fuselage hit the ground, it continued to move through the grass and water, breaking up as it went.\nThe TriStar's port outer wing structure struck the ground first, followed by the number 1 engine and the port main undercarriage. The disintegration of the aircraft that followed scattered wreckage over an area 1,600 ft (500 m) long and 330 ft (100 m) wide in a southwesterly direction. Only small fragments of metal marked the wingtip's first contact, followed 49 ft (15 m) further on by three massive 115 ft (35 m) swaths cut through the mud and sawgrass by the aircraft's extended undercarriage before two of the legs were sheared off. Then came scattered parts from the number 1 (port) engine, and fragments from the port wing itself and the port tailplane . About 490 feet (150 m) from the wingtip's initial contact with the ground, the massive fuselage had begun to break up, scattering components from the underfloor galley , the cargo compartments, and the cabin interior. At 820 ft (250 m) along the wreckage trail, the outer section of the starboard wing tore off, gouging a 59-foot-long (18 m) crater in the soft ground as it did so. From this point on, the breakup of the fuselage became more extensive, scattering metal fragments, cabin fittings, and passenger seats widely.\nThe three major sections of the fuselage ‍ — ‍ ‌the most intact of which was the tail assembly ‍ — ‍ ‌lay in the mud towards the end of the wreckage trail. The fact that the tail assembly ‍ — ‍ ‌rear fuselage, number 2 tail-mounted engine, and remains of the empennage ‍ — ‍ ‌finally came to rest substantially further forward than other major sections, was probably the result of the center-mounted number 2 engine continuing to deliver thrust during the actual breakup of the aircraft. No complete cross-section of the passenger cabin remained, and both the port wing and tailplane were demolished to fragments. Incongruously, not far from the roofless fuselage center section with the inner portion of the starboard wing still attached, lay a large, undamaged and fully inflated rubber dinghy, one of a number carried on the TriStar in the event of an emergency water landing. The breakup of the fuselage had freed it from its stowage and activated its inflation mechanism. [ 7 ] : 107–109\nRobert Marquis (1929–2008), [ 8 ] a local airboat pilot, was out frog gigging with Ray Dickinsin when they witnessed the crash. The two men rushed to rescue survivors. Marquis received burns to his face, arms and legs—a result of spilled jet fuel from the crashed TriStar—but continued shuttling people in and out of the crash site that night and the next day. For his efforts, 35 years after the crash, he received the Humanitarian Award from the National Air Disaster Alliance/Foundation and the \"Alumitech – Airboat Hero Award\" from the American Airboat Search and Rescue Association. [ 9 ]\nIn all, 75 people survived the crash—67 of the 163 passengers and eight of the ten flight attendants. [ 5 ] Despite their own injuries, the surviving flight attendants were credited with helping other survivors and several quick-thinking actions, such as warning survivors of the danger of striking matches due to jet fuel in the swamp water, as flashlights were not part of the standard equipment on commercial airliners at the time, [ 10 ] and singing Christmas carols to keep up morale and draw the attention of rescuers. Of the cockpit crew, only Repo and Donadeo survived the initial crash; both were in the avionics bay at the moment of impact. [ 7 ] : 102, 108 Stockstill was killed on impact, while Loft died in the wreckage of the flight deck before he could be transported to hospital. Repo was evacuated to hospital, but later died from his injurie",
+  "sources": [],
+  "mode": "case",
+  "case": "Eastern Air Lines Flight 401",
+  "subgenre": "true crime case file",
+  "hook_style": "you_pov",
+  "hook_line": "You join three pilots on Eastern Air Lines Flight 401 staring at one unlit bulb before crashing into the Florida Everglades.",
+  "true_story": true,
+  "_skipped": [],
+  "story_id": "92c4f57b69d7",
+  "banked_at": "2026-12-13T21:45:26+00:00",
+  "banked_length": "full"
+}
