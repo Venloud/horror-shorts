@@ -1,0 +1,794 @@
+{
+ "title": "The Legend of Cuca",
+ "premise": "In Lusophone and Hispanophone folklore, families shared warnings of the night monster known as Cuca or Coco.",
+ "hook_overlay": "The creeping night terror on the roof",
+ "scenes": [
+  {
+   "narration": "You wake as claws scrape against the bedroom shutters while the household sleeps in total silence.",
+   "image_prompt": "cuca creeping past wooden window shutters of a rustic rural home at night under pale moonlight",
+   "image_prompt_2": "cuca reaches with jagged claws and dark mottled green skin toward the wooden window shutters of the rural cottage interior.",
+   "image_prompt_3": "close view of dark weathered wooden boards with deep claw gouges",
+   "image_prompt_4": "peasant cottage exterior at midnight under dim stars and drifting fog",
+   "sfx": "none",
+   "image_location": "peasant cottage exterior",
+   "image_location_2": "cottage bedroom interior",
+   "image_location_3": "none",
+   "image_location_4": "peasant cottage exterior",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "creature creeping house night",
+   "image_query_2": "scratched wooden shutters night",
+   "location": "rural cottage exterior",
+   "image_focal": "cuca stalking along the pale cottage wall",
+   "image_focal_2": "mottled green claw reaching past window shutters",
+   "image_focal_3": "deep claw gouges scored across splintered wood",
+   "image_focal_4": "isolated stone cottage quiet beneath night fog",
+   "image_cast": [
+    "cuca"
+   ],
+   "image_cast_2": [
+    "cuca"
+   ]
+  },
+  {
+   "narration": "Across generations in Lusophone and Hispanophone regions, you learn parents warned children of the shadowy night terror Cuca and Coco.",
+   "image_prompt": "a villager standing anxiously in an old village lane gazing at shadowed rooftops at dusk",
+   "image_prompt_2": "mist rolling over terracotta roofs of an old Spanish village at twilight",
+   "image_prompt_3": "cobblestone pathway through an ancient Spanish village illuminated by faint lantern light",
+   "image_prompt_4": "villagers gathering outside stone cottages whispering about nocturnal terrors at dusk",
+   "sfx": "none",
+   "image_location": "village cobblestone lane",
+   "image_location_2": "village cobblestone lane",
+   "image_location_3": "village cobblestone lane",
+   "image_location_4": "village cobblestone lane",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "worried villager old street dusk",
+   "image_query_2": "mist old rooftops twilight",
+   "location": "village lane",
+   "image_focal": "peasant staring anxiously toward shadowed rooftops",
+   "image_focal_2": "mist drifting over curved terracotta roof ridges",
+   "image_focal_3": "wet cobblestone path lit by faint lantern",
+   "image_focal_4": "huddled villagers murmuring in the dim lane",
+   "image_cast": [
+    "a villager"
+   ],
+   "image_cast_4": [
+    "a villager"
+   ]
+  },
+  {
+   "narration": "You know the beast prowled darkened cobblestone streets in deep silence, hunting outside homes where restless children stayed awake.",
+   "image_prompt": "a villager peering through a heavy front door crack into a dark stone corridor",
+   "image_prompt_2": "cuca prowls stealthily along the narrow village lane past ancient stone houses under dim skies.",
+   "image_prompt_3": "dim interior of a rustic cottage bedroom with a small wooden bed and shuttered window",
+   "image_prompt_4": "narrow cobblestone lane at night bathed in eerie pale blue moonlight",
+   "sfx": "none",
+   "image_location": "cottage bedroom interior",
+   "image_location_2": "village cobblestone lane",
+   "image_location_3": "cottage bedroom interior",
+   "image_location_4": "village cobblestone lane",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "person looking through door crack",
+   "image_query_2": "dark stone pathway night",
+   "location": "rural cottage interior",
+   "image_focal": "peasant's tense face visible through door crack",
+   "image_focal_2": "cuca creeping past stone cottage walls",
+   "image_focal_3": "empty child's cot beside barred window",
+   "image_focal_4": "moonlit cobblestone street empty in night shadows",
+   "image_cast": [
+    "a villager"
+   ],
+   "image_cast_2": [
+    "cuca"
+   ]
+  },
+  {
+   "narration": "You bolt heavy timber doors with anxious families as rhythmic scratching echoes across clay roof tiles into the dark.",
+   "image_prompt": "a villager sliding a heavy wooden bolt across a thick barn gate at dusk",
+   "image_prompt_2": "heavy iron bolt locked into place on a rugged wooden door",
+   "image_prompt_3": "a villager holding an oil lamp inside a dim room listening to the ceiling above",
+   "image_prompt_4": "a clay tile roof at night with heavy looming tree branches overhead",
+   "sfx": "none",
+   "image_location": "peasant cottage exterior",
+   "image_location_2": "none",
+   "image_location_3": "cottage bedroom interior",
+   "image_location_4": "cottage roofline and chimney",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "man locking wooden gate dusk",
+   "image_query_2": "iron bolt wooden door close",
+   "location": "rural cottage interior",
+   "image_focal": "hands sliding heavy timber bolt shut",
+   "image_focal_2": "black iron slide bolt driven into timber",
+   "image_focal_3": "peasant holding oil lamp toward ceiling",
+   "image_focal_4": "clay roof tiles shadowed under twisted branches",
+   "image_cast": [
+    "a villager"
+   ],
+   "image_cast_3": [
+    "a villager"
+   ]
+  },
+  {
+   "narration": "Looking upward in sheer dread, you spot the shadowy beast crouched silently along the cold stone chimney overlooking the misty courtyard.",
+   "image_prompt": "cuca perched on a stone chimney in silhouette against a moonlit cloudy night sky",
+   "image_prompt_2": "cuca with sharp yellow eyes and dark mottled green skin crouches directly atop the clay-tiled roof chimney of the rural cottage exterior.",
+   "image_prompt_3": "a villager staring up in shock from a cottage window toward the dark roofline",
+   "image_prompt_4": "ominous reptilian silhouette crouching low on dark roof tiles at midnight",
+   "sfx": "none",
+   "image_location": "cottage roofline and chimney",
+   "image_location_2": "cottage roofline and chimney",
+   "image_location_3": "peasant cottage exterior",
+   "image_location_4": "cottage roofline and chimney",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "chimney rooftop moonlight clouds",
+   "image_query_2": "chimney stone roof night",
+   "location": "rural cottage exterior",
+   "image_focal": "cuca perched in silhouette atop chimney",
+   "image_focal_2": "glowing yellow eyes of crouched reptilian beast",
+   "image_focal_3": "shocked villager looking up from open window",
+   "image_focal_4": "reptilian shape crouched low on roof tiles",
+   "image_cast": [
+    "cuca"
+   ],
+   "image_cast_2": [
+    "cuca"
+   ],
+   "image_cast_3": [
+    "a villager"
+   ],
+   "image_cast_4": [
+    "cuca"
+   ]
+  },
+  {
+   "narration": "You remember traditional warnings cautioning that this lurking threat only retreats into the dark shadows once dawn light creeps over roofs.",
+   "image_prompt": "cuca vanishing into morning mist near the tree line as dawn light touches the village",
+   "image_prompt_2": "a villager wearing a brown woolen vest watches from the doorway of the rural cottage exterior as morning light breaks.",
+   "image_prompt_3": "morning mist lifting from empty village rooftops under early sunlight",
+   "image_prompt_4": "relieved villagers opening heavy wooden shutters as the morning sun rises",
+   "sfx": "none",
+   "image_location": "village edge at tree line",
+   "image_location_2": "peasant cottage exterior",
+   "image_location_3": "cottage roofline and chimney",
+   "image_location_4": "village cobblestone lane",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "shadow disappearing in mist dawn",
+   "image_query_2": "golden dawn mist over village",
+   "location": "village lane",
+   "image_focal": "cuca slipping into misty morning woods",
+   "image_focal_2": "peasant in doorway watching the sunrise break",
+   "image_focal_3": "golden morning sun burning off roof mist",
+   "image_focal_4": "villagers pushing open wooden window shutters",
+   "image_cast": [
+    "cuca"
+   ],
+   "image_cast_2": [
+    "a villager"
+   ],
+   "image_cast_4": [
+    "a villager"
+   ]
+  },
+  {
+   "narration": "Centuries later, you see the folkloric beast become a famous character in Sítio do Picapau Amarelo, turning bedtime dread into storytelling. Does your region share a version of Coco?",
+   "image_prompt": "an old storybook open on a rustic wooden table showing artistic depictions of Cuca",
+   "image_prompt_2": "faint silhouette of a mystical storybook creature dissolving into soft morning fog",
+   "image_prompt_3": "antique leather-bound folklore book resting in sunlight beside a rustic cottage window",
+   "image_prompt_4": "peaceful rural village bathed in warm morning light as mist drifts away",
+   "sfx": "none",
+   "image_location": "sunlit cottage parlor",
+   "image_location_2": "village edge at tree line",
+   "image_location_3": "sunlit cottage parlor",
+   "image_location_4": "village cobblestone lane",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "antique storybook wooden table",
+   "image_query_2": "peaceful village morning light",
+   "location": "rural cottage interior",
+   "image_focal": "illustrated storybook open to painted Cuca creature",
+   "image_focal_2": "fading creature silhouette dissolving in warm fog",
+   "image_focal_3": "leather-bound folklore book resting in golden sunlight",
+   "image_focal_4": "peaceful sun-drenched lane as morning mist clears"
+  }
+ ],
+ "twist_scene": 5,
+ "caption": "From ancient bedtime terrors to classic storybooks: the truth behind Cuca. 🌙",
+ "hashtags": [
+  "cuca",
+  "folklore",
+  "legends",
+  "coco"
+ ],
+ "pinned_comment": "Does your culture have a version of Cuca or Coco? Tell us where you heard it.",
+ "call_to_action": "Does your region share a version of Coco?",
+ "central_question": "What is the origin of the creature known as Cuca or Coco that haunted nighttime village folklore?",
+ "characters": [
+  {
+   "name": "cuca",
+   "look": "haggard reptilian humanoid monster with jagged claws, dark mottled green skin, sharp yellow eyes, and jagged teeth",
+   "aliases": [
+    "the beast",
+    "shadowy beast",
+    "reptilian silhouette"
+   ]
+  },
+  {
+   "name": "a villager",
+   "look": "weathered middle-aged peasant in simple coarse linen shirt, brown woolen vest, and dark trousers",
+   "aliases": [
+    "peasant",
+    "villagers"
+   ]
+  },
+  {
+   "name": "villager",
+   "look": "middle-aged rural peasant, sturdy hardworking build, unkempt dark hair, wearing a brown woolen vest over a homespun shirt, traditional 18th-century Iberian settlement era"
+  }
+ ],
+ "ending_payoff": "The terrifying folklore monster Coco was later adapted into a famous fictional character in Sítio do Picapau Amarelo.",
+ "fact_ledger": [
+  "monster: Coco or cuca",
+  "traditions: Lusophone and Hispanophone folklore",
+  "fictional adaptation: Cuca in Sítio do Picapau Amarelo"
+ ],
+ "hook_candidates": [
+  "Claws scraped against the bedroom shutters while the household slept in total silence.",
+  "Shadows shifted along the roof ridge before anyone realized a creature had climbed up.",
+  "Heavy breathing echoed right outside the locked window while the family lay frozen in bed."
+ ],
+ "hook_scores": [
+  "9/10 | Claws scraped against the bedroom shutters while the household slept in total silence.",
+  "7/10 | Shadows shifted along the roof ridge before anyone realized a creature had climbed up.",
+  "6/10 | Heavy breathing echoed right outside the locked window while the family lay frozen in bed."
+ ],
+ "locations": [
+  {
+   "name": "peasant cottage exterior",
+   "look": "overcast moonlit sky with drifting mist over distant wooded hills, whitewashed stone cottage wall, clay-tiled eaves, and heavy timber shutters, deep fresh claw gouges splintering the cedar window frame, gnarled overhanging tree boughs framing the low roofline in the dark foreground, curving stone foundation wall leading directly to the shuttered window leading the eye, cold pale blue moonlight casting sharp raking shadows",
+   "layers": {
+    "name": "peasant cottage exterior",
+    "background": "overcast moonlit sky with drifting mist over distant wooded hills",
+    "midground": "whitewashed stone cottage wall, clay-tiled eaves, and heavy timber shutters",
+    "foreground": "gnarled overhanging tree boughs framing the low roofline",
+    "light": "cold pale blue moonlight casting sharp raking shadows",
+    "detail": "deep fresh claw gouges splintering the cedar window frame",
+    "leading_line": "curving stone foundation wall leading directly to the shuttered window"
+   }
+  },
+  {
+   "name": "cottage bedroom interior",
+   "look": "rough lime-plastered stone wall with faint ceiling joist shadows, narrow wooden bedstead and bolted timber window with closed shutters, iron latch pin trembling against the vibrating wooden frame, thick rustic doorframe and edge of a heavy timber post in the dark foreground, plank floorboards angling straight toward the shuddering window shutters leading the eye, warm amber flicker from a small tabletop oil lamp",
+   "layers": {
+    "name": "cottage bedroom interior",
+    "background": "rough lime-plastered stone wall with faint ceiling joist shadows",
+    "midground": "narrow wooden bedstead and bolted timber window with closed shutters",
+    "foreground": "thick rustic doorframe and edge of a heavy timber post",
+    "light": "warm amber flicker from a small tabletop oil lamp",
+    "detail": "iron latch pin trembling against the vibrating wooden frame",
+    "leading_line": "plank floorboards angling straight toward the shuddering window shutters"
+   }
+  },
+  {
+   "name": "village cobblestone lane",
+   "look": "silhouetted terracotta rooflines fading into dark rolling twilight mist, narrow curving lane bordered by rugged masonry cottage walls and doorways, scattered damp straw caught between glistening rounded cobblestones, shadowed stone corner buttress and worn iron drainage grate in the dark foreground, central stone drainage gulley curving between tightly packed cottages leading the eye, faint tallow lantern glow mixing with cold twilight indigo",
+   "layers": {
+    "name": "village cobblestone lane",
+    "background": "silhouetted terracotta rooflines fading into dark rolling twilight mist",
+    "midground": "narrow curving lane bordered by rugged masonry cottage walls and doorways",
+    "foreground": "shadowed stone corner buttress and worn iron drainage grate",
+    "light": "faint tallow lantern glow mixing with cold twilight indigo",
+    "detail": "scattered damp straw caught between glistening rounded cobblestones",
+    "leading_line": "central stone drainage gulley curving between tightly packed cottages"
+   }
+  },
+  {
+   "name": "cottage roofline and chimney",
+   "look": "pale full moon veiled by thin scudding night clouds, moss-flecked clay tile roof meeting a squat granite chimney stack, dislodged curved terracotta tile cracked open against the masonry, dark silhouette of overhanging oak branches dripping night dew in the dark foreground, horizontal roof ridge beam pointing directly to the chimney perch leading the eye, harsh silver rim light from the exposed high moon",
+   "layers": {
+    "name": "cottage roofline and chimney",
+    "background": "pale full moon veiled by thin scudding night clouds",
+    "midground": "moss-flecked clay tile roof meeting a squat granite chimney stack",
+    "foreground": "dark silhouette of overhanging oak branches dripping night dew",
+    "light": "harsh silver rim light from the exposed high moon",
+    "detail": "dislodged curved terracotta tile cracked open against the masonry",
+    "leading_line": "horizontal roof ridge beam pointing directly to the chimney perch"
+   }
+  },
+  {
+   "name": "village edge at tree line",
+   "look": "soft golden sunrise filtering through dense forest canopy and fog, rough stone boundary wall giving way to wild briars and tall weeds, dragged trail through flattened wet grass vanishing into woods, mossy granite boulder and dew-soaked morning ferns in the dark foreground, crumbling fieldstone boundary wall pointing toward the deep woodland leading the eye, warm low-angled amber sunlight breaking through damp haze",
+   "layers": {
+    "name": "village edge at tree line",
+    "background": "soft golden sunrise filtering through dense forest canopy and fog",
+    "midground": "rough stone boundary wall giving way to wild briars and tall weeds",
+    "foreground": "mossy granite boulder and dew-soaked morning ferns",
+    "light": "warm low-angled amber sunlight breaking through damp haze",
+    "detail": "dragged trail through flattened wet grass vanishing into woods",
+    "leading_line": "crumbling fieldstone boundary wall pointing toward the deep woodland"
+   }
+  },
+  {
+   "name": "sunlit cottage parlor",
+   "look": "lime-washed interior wall lit by soft morning window glow, sturdy rustic oak table set beside an open recessed window, dried mountain lavender sprig resting on open paper pages, textured drape of coarse homespun linen curtain framing scene in the dark foreground, diagonal sunbeam angling across the tabletop toward the book leading the eye, bright warm morning sunlight casting golden diagonal window beams",
+   "layers": {
+    "name": "sunlit cottage parlor",
+    "background": "lime-washed interior wall lit by soft morning window glow",
+    "midground": "sturdy rustic oak table set beside an open recessed window",
+    "foreground": "textured drape of coarse homespun linen curtain framing scene",
+    "light": "bright warm morning sunlight casting golden diagonal window beams",
+    "detail": "dried mountain lavender sprig resting on open paper pages",
+    "leading_line": "diagonal sunbeam angling across the tabletop toward the book"
+   }
+  },
+  {
+   "name": "rural cottage exterior",
+   "look": "rough cobblestone yard beside an old timber-framed cottage with clay-tiled roof and wooden shutters"
+  },
+  {
+   "name": "rural cottage interior",
+   "look": "dim rustic room with exposed timber beams, plaster walls, and a small wooden window"
+  },
+  {
+   "name": "village lane",
+   "look": "narrow cobblestone path bordered by ancient stone houses and rustic wooden doorways under dim skies"
+  }
+ ],
+ "recurring_visual_motif": "deep claw scratch marks on rustic wooden window shutters",
+ "setting": "an old rural settlement in Lusophone and Hispanophone tradition",
+ "threat": "cuca stalking rooftops and windows outside locked village homes",
+ "twist": "the creature is perched directly above on the rooftop chimney watching the house",
+ "understanding_shift": "the bedtime boogeyman Coco of folklore eventually evolved into the fictional character Cuca from Sítio do Picapau Amarelo",
+ "viewer_lesson": "After watching, the viewer can explain that Cuca originated as Coco, a nocturnal bedtime monster in Lusophone and Hispanophone folklore, before being adapted into fiction in Sítio do Picapau Amarelo.",
+ "model": "gemini-3.8-flash",
+ "writer": "gemini (gemini-3.8-flash)",
+ "writing": {
+  "llm_calls": 4,
+  "revisions": 1,
+  "kind": "lore",
+  "primary": "gemini-3.8-flash",
+  "checks_primary": [
+   {
+    "code": "no_discovery",
+    "severity": "revise",
+    "detail": "the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'What name does your region give this legend?'). Add the sourced origin / earliest record / version difference, labelled as history, folklore, disputed or unknown"
+   }
+  ],
+  "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+  "critic": {
+   "available": true,
+   "score": 77,
+   "score_kind": "editorial, not audience retention",
+   "bar": 75,
+   "notes": [
+    "story 11/20: this reads like a list of facts. Rewrite it as ONE scenario with people, a place and rising tension (death, illness, suspicion, the grave opened, the reveal, the remedy), weaving every fact into that scene",
+    "weak line 'In Lusophone and Hispanophone folklore, this feared night monster is known as Cuca, also called Coco across ancient traditions.': Uses meta-commentary about folklore origins rather than driving the scene forward directly. -> Across generations in Lusophone and Hispanophone regions, parents warned children of the creeping night terror known as Cuca and Coco.",
+    "weak line 'According to local legends, the prowling creature stalked darkened village streets, hunting outside homes where restless children refused to': Violates rule against using source-referencing filler phrases like 'According to local legends'. -> The beast prowled darkened village streets, hunting outside homes where restless children stayed awake.",
+    "Scene 1 opens effectively with physical action and sound, fulfilling the hook well.",
+    "Scene 2 includes unnecessary meta-commentary ('In Lusophone and Hispanophone folklore...') instead of keeping the narrative immersed in the story.",
+    "The story successfully traces the transition from folklore boogeyman to literary adaptation, delivering a clear payoff."
+   ],
+   "viewer_learns": "Cuca originated as Coco, a nocturnal bedtime monster in Lusophone and Hispanophone folklore, before being adapted into fiction in Sítio do Picapau Amarelo.",
+   "payoff_line": "Centuries later, the folkloric beast became a famous fictional character in Sítio do Picapau Amarelo, transforming a chilling bedtime myth into popular storytelling.",
+   "cta_line": "Does your region share a version of Coco?",
+   "weak_lines": [
+    {
+     "quote": "In Lusophone and Hispanophone folklore, this feared night monster is known as Cuca, also called Coco across ancient traditions.",
+     "problem": "Uses meta-commentary about folklore origins rather than driving the scene forward directly.",
+     "fix": "Across generations in Lusophone and Hispanophone regions, parents warned children of the creeping night terror known as Cuca and Coco."
+    },
+    {
+     "quote": "According to local legends, the prowling creature stalked darkened village streets, hunting outside homes where restless children refused to fall asleep.",
+     "problem": "Violates rule against using source-referencing filler phrases like 'According to local legends'.",
+     "fix": "The beast prowled darkened village streets, hunting outside homes where restless children stayed awake."
+    }
+   ]
+  },
+  "checks_after_revision": []
+ },
+ "critic_score": 77,
+ "sources": [
+  {
+   "title": "Wikipedia: Cuca",
+   "url": "https://en.wikipedia.org/wiki/Cuca",
+   "domain": "en.wikipedia.org"
+  }
+ ],
+ "mode": "lore",
+ "case": "Cuca",
+ "subgenre": "legend / folklore",
+ "hook_style": "you_pov",
+ "hook_line": "You wake as claws scrape against the bedroom shutters while the household sleeps in total silence.",
+ "true_story": false,
+ "_skipped": [],
+ "story_id": "b3f697285ab8",
+ "banked_at": "2026-12-11T23:40:08+00:00",
+ "banked_length": "full",
+ "from_story_bank": true,
+ "_story_bible": {
+  "title": "The Legend of Cuca",
+  "retention_contract": {
+   "central_question": "What is the origin of the creature known as Cuca or Coco that haunted nighttime village folklore?",
+   "understanding_shift": "the bedtime boogeyman Coco of folklore eventually evolved into the fictional character Cuca from Sítio do Picapau Amarelo",
+   "ending_payoff": "The terrifying folklore monster Coco was later adapted into a famous fictional character in Sítio do Picapau Amarelo.",
+   "optional_visual_motif": "deep claw scratch marks on rustic wooden window shutters",
+   "review_status": "writer-planned; verify against narration and nonfiction sources"
+  },
+  "series_id": null,
+  "series_episode": null,
+  "series_continuity": null,
+  "premise": "In Lusophone and Hispanophone folklore, families shared warnings of the night monster known as Cuca or Coco.",
+  "setting": "an old rural settlement in Lusophone and Hispanophone tradition",
+  "threat": "cuca stalking rooftops and windows outside locked village homes",
+  "twist": "the creature is perched directly above on the rooftop chimney watching the house",
+  "twist_scene": 5,
+  "characters": [
+   {
+    "name": "cuca",
+    "look": "haggard reptilian humanoid monster with jagged claws, dark mottled green skin, sharp yellow eyes, and jagged teeth"
+   },
+   {
+    "name": "a villager",
+    "look": "weathered middle-aged peasant in simple coarse linen shirt, brown woolen vest, and dark trousers"
+   }
+  ],
+  "locations": [
+   {
+    "name": "peasant cottage exterior",
+    "look": "overcast moonlit sky with drifting mist over distant wooded hills, whitewashed stone cottage wall, clay-tiled eaves, and heavy timber shutters, deep fresh claw gouges splintering the cedar window frame, gnarled overhangi"
+   },
+   {
+    "name": "cottage bedroom interior",
+    "look": "rough lime-plastered stone wall with faint ceiling joist shadows, narrow wooden bedstead and bolted timber window with closed shutters, iron latch pin trembling against the vibrating wooden frame, thick rustic doorframe "
+   },
+   {
+    "name": "village cobblestone lane",
+    "look": "silhouetted terracotta rooflines fading into dark rolling twilight mist, narrow curving lane bordered by rugged masonry cottage walls and doorways, scattered damp straw caught between glistening rounded cobblestones, sha"
+   },
+   {
+    "name": "cottage roofline and chimney",
+    "look": "pale full moon veiled by thin scudding night clouds, moss-flecked clay tile roof meeting a squat granite chimney stack, dislodged curved terracotta tile cracked open against the masonry, dark silhouette of overhanging oa"
+   },
+   {
+    "name": "village edge at tree line",
+    "look": "soft golden sunrise filtering through dense forest canopy and fog, rough stone boundary wall giving way to wild briars and tall weeds, dragged trail through flattened wet grass vanishing into woods, mossy granite boulder"
+   },
+   {
+    "name": "sunlit cottage parlor",
+    "look": "lime-washed interior wall lit by soft morning window glow, sturdy rustic oak table set beside an open recessed window, dried mountain lavender sprig resting on open paper pages, textured drape of coarse homespun linen cu"
+   },
+   {
+    "name": "rural cottage exterior",
+    "look": "rough cobblestone yard beside an old timber-framed cottage with clay-tiled roof and wooden shutters"
+   },
+   {
+    "name": "rural cottage interior",
+    "look": "dim rustic room with exposed timber beams, plaster walls, and a small wooden window"
+   },
+   {
+    "name": "village lane",
+    "look": "narrow cobblestone path bordered by ancient stone houses and rustic wooden doorways under dim skies"
+   }
+  ],
+  "timeline": [
+   {
+    "scene": 1,
+    "event": "You wake as claws scrape against the bedroom shutters while the household sleeps in total silence.",
+    "location": "rural cottage exterior",
+    "characters": []
+   },
+   {
+    "scene": 2,
+    "event": "Across generations in Lusophone and Hispanophone regions, you learn parents warned children of the shadowy night terror Cuca and Coco.",
+    "location": "village lane",
+    "characters": [
+     "cuca"
+    ]
+   },
+   {
+    "scene": 3,
+    "event": "You know the beast prowled darkened cobblestone streets in deep silence, hunting outside homes where restless children stayed awake.",
+    "location": "rural cottage interior",
+    "characters": []
+   },
+   {
+    "scene": 4,
+    "event": "You bolt heavy timber doors with anxious families as rhythmic scratching echoes across clay roof tiles into the dark.",
+    "location": "rural cottage interior",
+    "characters": []
+   },
+   {
+    "scene": 5,
+    "event": "Looking upward in sheer dread, you spot the shadowy beast crouched silently along the cold stone chimney overlooking the misty courtyard.",
+    "location": "rural cottage exterior",
+    "characters": []
+   },
+   {
+    "scene": 6,
+    "event": "You remember traditional warnings cautioning that this lurking threat only retreats into the dark shadows once dawn light creeps over roofs.",
+    "location": "village lane",
+    "characters": []
+   },
+   {
+    "scene": 7,
+    "event": "Centuries later, you see the folkloric beast become a famous character in Sítio do Picapau Amarelo, turning bedtime dread into storytelling. Does your region share a version of Coco?",
+    "location": "rural cottage interior",
+    "characters": []
+   }
+  ],
+  "continuity_rules": [
+   "Use the exact character names and keep each character's fixed look unchanged.",
+   "Keep each shot in the scene's stated location unless the narration explicitly moves.",
+   "Do not introduce a new person, creature, object, or location that the story does not establish.",
+   "The twist scene must visually support the documented twist, not invent a different reveal."
+  ]
+ },
+ "_ai_only": [
+  "00b",
+  "02b",
+  "04b",
+  "05b",
+  "00a",
+  "04a",
+  "05a",
+  "06a"
+ ],
+ "_shot_rules_done": true,
+ "visual_mode": "analog",
+ "_previous_narrator_voice": "am_michael",
+ "narrator_voice": "am_adam",
+ "final_script_approval": {
+  "sha256": "cc4280168228b5c13f9a7638b78babd5f5b3bddb5349d4938954d424c639b3e8",
+  "checked": true,
+  "kind": "lore",
+  "checks": [
+   {
+    "code": "repetitive",
+    "severity": "advisory",
+    "detail": "4 sentences open with 'you'"
+   }
+  ],
+  "blocked": false,
+  "editor": "available",
+  "approved": true,
+  "ratings": {
+   "title_alignment": 9,
+   "narrative_logic": 7,
+   "payoff": 8,
+   "fact_integrity": 9,
+   "natural_voice": 6
+  },
+  "reasons": [
+   "Grounds legend accurately in cultural folklore without fabricating historical facts: \"Across generations in Lusophone and Hispanophone regions, you learn parents warned children of the shadowy night terror Cuca and Coco.\"",
+   "Delivers a clear folkloric evolution payoff: \"Centuries later, you see the folkloric beast become a famous character in Sítio do Picapau Amarelo, turning bedtime dread into storytelling.\"",
+   "Includes exactly one relevant call to action connected to regional lore: \"Does your region share a version of Coco?\"",
+   "Natural voice is hindered by repetitive second-person sentence openings: \"You wake\", \"You know\", \"You bolt\", and \"You remember\"."
+  ]
+ },
+ "set_builder": "6 sets",
+ "cast_builder": "2 cast",
+ "render_style": "cutout",
+ "cutout": {
+  "cloudflare_images": 13,
+  "characters": [
+   "villager"
+  ],
+  "poses": {
+   "villager": [
+    "lying_in_bed",
+    "scared_closeup",
+    "standing_front",
+    "walking_side"
+   ]
+  },
+  "plates": [
+   "village cobblestone lane/wide",
+   "cottage bedroom interior/medium",
+   "village edge at tree line/medium",
+   "cottage roofline and chimney/detail"
+  ],
+  "shots": [
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "lying_in_bed",
+     "location": "cottage bedroom interior",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "lie",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "weathered wooden shutters scraped by sharp claws in the dark",
+     "location": "cottage bedroom interior"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "sunlit cottage parlor",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "rural cottage interior",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "right"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "walking_side",
+     "location": "village cobblestone lane",
+     "plate": "wide",
+     "position": "left",
+     "scale": "full",
+     "action": "walk_across",
+     "facing": "right"
+    },
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "village lane",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "rural cottage exterior",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "heavy timber door bolted with thick iron bars",
+     "location": "rural cottage exterior"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "scared_closeup",
+     "location": "cottage roofline and chimney",
+     "plate": "detail",
+     "position": "center",
+     "scale": "close",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "cold stone chimney overlooking a misty courtyard",
+     "location": "cottage roofline and chimney"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "village edge at tree line",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "left"
+    },
+    {
+     "type": "insert",
+     "prompt": "early dawn light creeping over dark rural rooftops",
+     "location": "peasant cottage exterior"
+    }
+   ],
+   [
+    {
+     "type": "stage",
+     "character": "villager",
+     "pose": "standing_front",
+     "location": "sunlit cottage parlor",
+     "plate": "medium",
+     "position": "center",
+     "scale": "medium",
+     "action": "stand",
+     "facing": "right"
+    }
+   ]
+  ],
+  "fallbacks": [
+   "scene_02b: villager pose back_view missing -> standing_front"
+  ],
+  "counts": {
+   "stage": 9,
+   "insert": 4,
+   "screen": 0
+  }
+ },
+ "_visuals": {
+  "distinct": 8,
+  "longest_s": 29.1,
+  "longest_share": 0.502,
+  "longest_name": "scene_01a.png"
+ },
+ "music_file": "km_ghost_story.mp3",
+ "music_source": "approved_configured_file",
+ "music_stage": "separate_post_render",
+ "opening_cover": {
+  "story_id": "b3f697285ab8",
+  "role": "night_files_one_second_opening_cover",
+  "duration_seconds": 0.8,
+  "cover_image": "cover_main.png",
+  "thumbnail_candidate": "cover_thumb.jpg",
+  "source": "cloudflare_workers_ai",
+  "source_file": null,
+  "generated": true,
+  "monochrome": true,
+  "realistic_style_requested": true,
+  "illustration_not_archival_evidence": false,
+  "hook": "You wake as claws scrape against the bedroom shutters while the household sleeps in total silence.",
+  "prompt": "Vertical 9:16 PHOTO-REALISTIC black-and-white cinematic still, high-end 35mm documentary thriller photography. ONE strong central subject or meaningful visual clue. Rich true grayscale, defined highlights, deep detailed shadows, crisp focal subject, realistic surfaces and period-accurate environment. Striking high-contrast composition immediately readable as a small mobile thumbnail. Restrained atmospheric dread rather than exaggerated horror. Represent the following story's opening mystery without inventing evidence or depicting a real historical reconstruction as an authentic archive photo. No text, captions, logos, watermarks, borders, panels, split frames or gore. Story: The Legend of Cuca. Setting: an old rural settlement in Lusophone and Hispanophone tradition. Opening: You wake as claws scrape against the bedroom shutters while the household sleeps in total silence.. Main visual: cuca creeping past wooden window shutters of a rustic rural home at night under pale moonlight.",
+  "sha256": "b8c44c34d53f697a60d15712a18d4cbe6044c7db557ed95ba9fa8cfc079aa125"
+ },
+ "packaging": {
+  "yt_title": "Claws Scrape Against The Shutters... Cuca #shorts",
+  "hook_sentence": "Claws scrape against bedroom shutters while the household sleeps in absolute silence.",
+  "label": "",
+  "hashtags": [
+   "cuca",
+   "folklore",
+   "legends",
+   "coco"
+  ],
+  "yt_hashtag_line": "#cuca #folklore #legends #coco #shorts",
+  "tiktok_hashtag_line": "#cuca #folklore #legends #coco",
+  "yt_tags": [
+   "cuca",
+   "coco",
+   "the legend of cuca",
+   "cuca folklore",
+   "coco legend",
+   "night monster cuca",
+   "lusophone folklore",
+   "hispanophone folklore",
+   "sitio do picapau amarelo",
+   "cuca monster",
+   "traditional night terror",
+   "cuca and coco",
+   "cuca legend",
+   "scary legend",
+   "folklore"
+  ],
+  "packaging_source": "llm"
+ }
+}

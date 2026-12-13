@@ -1,0 +1,17 @@
+[
+ {
+  "at": "2026-12-12T15:21:48+00:00",
+  "stage": "qa",
+  "error": "QA gate: one picture (scene_01a.png) is on screen 17.8s = 31% of the video (max 20%); the finished video shows the same picture for 28% of it (longest unchanged 11.5s): frozen or one-image video"
+ },
+ {
+  "at": "2026-12-13T06:13:24+00:00",
+  "stage": "qa",
+  "error": "QA gate: one picture (scene_01a.png) is on screen 21.8s = 38% of the video (max 20%)"
+ },
+ {
+  "at": "2026-12-13T14:02:55+00:00",
+  "stage": "qa",
+  "error": "QA gate: one picture (scene_01a.png) is on screen 29.1s = 50% of the video (max 20%); the finished video shows the same picture for 22% of it (longest unchanged 11.5s): frozen or one-image video"
+ }
+]
