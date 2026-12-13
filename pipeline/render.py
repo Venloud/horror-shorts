@@ -355,11 +355,9 @@ def _pick_move(img, choices: list, last):
     return m
 
 
-def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Path, workdir: Path) -> Path:
-    total = narration["duration"] + tail_for(narration["duration"])
+def shot_timeline(images: list[list[Path]], narration: dict, total: float) -> tuple:
+    """(pictures, starts, scene_cut, scene index, seconds) of every shot, before fast mode's extra framings."""
     starts = [0.0] + [st for st, _ in narration["scene_times"][1:]]
-    mode = story.get("visual_mode") if story.get("visual_mode") in VISUAL_MODES else "classic"
-
     # Build the shot list: each scene is 1 to 4 shots
     shot_imgs, shot_starts, scene_cut, shot_scene = [], [], [], []
     for i, shots in enumerate(images):
@@ -373,6 +371,34 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
         for j, cut in enumerate(cuts, start=1):
             shot_imgs.append(shots[j]); shot_starts.append(cut); scene_cut.append(False); shot_scene.append(i)
     seg = [shot_starts[k + 1] - shot_starts[k] for k in range(len(shot_starts) - 1)] + [total - shot_starts[-1]]
+    return shot_imgs, shot_starts, scene_cut, shot_scene, seg
+
+
+def picture_problems(v: dict, dur: float) -> list[str]:
+    """The shot-list half of the QA gate: one picture on screen too long, or too few distinct pictures."""
+    share = float(CONFIG.get("qa_max_visual_share", 0.2))
+    need = max(4, round(float(CONFIG.get("qa_min_visuals", 8)) * dur / 60))
+    problems = []
+    if v["longest_share"] > share:
+        problems.append(f"one picture ({v['longest_name']}) is on screen {v['longest_s']:.1f}s = "
+                        f"{v['longest_share']:.0%} of the video (max {share:.0%})")
+    if v["distinct"] < need:
+        problems.append(f"only {v['distinct']} distinct pictures (need {need})")
+    return problems
+
+
+def planned_picture_problems(images: list[list[Path]], narration: dict) -> list[str]:
+    """picture_problems() for pictures that are not rendered yet (main.py: cutout -> classic fallback)."""
+    total = narration["duration"] + tail_for(narration["duration"])
+    shot_imgs, *_, seg = shot_timeline(images, narration, total)
+    return picture_problems(visual_summary(shot_imgs, seg, total), total)
+
+
+def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Path, workdir: Path) -> Path:
+    total = narration["duration"] + tail_for(narration["duration"])
+    mode = story.get("visual_mode") if story.get("visual_mode") in VISUAL_MODES else "classic"
+
+    shot_imgs, shot_starts, scene_cut, shot_scene, seg = shot_timeline(images, narration, total)
     framings = ["full"] * len(shot_imgs)
     if mode == "fast":
         shot_imgs, shot_starts, scene_cut, shot_scene, framings = _fast_shots(
@@ -734,11 +760,7 @@ def visual_problems(path: Path, story: dict | None, dur: float) -> list[str]:
     problems = []
     v = (story or {}).get("_visuals")
     if v:
-        if v["longest_share"] > share:
-            problems.append(f"one picture ({v['longest_name']}) is on screen {v['longest_s']:.1f}s = "
-                            f"{v['longest_share']:.0%} of the video (max {share:.0%})")
-        if v["distinct"] < need:
-            problems.append(f"only {v['distinct']} distinct pictures (need {need})")
+        problems += picture_problems(v, dur)
     try:
         f = frame_visuals(path)
         log(f"Final frames: {f['distinct']} distinct looks, biggest {f['top_share']:.0%} of the video, "

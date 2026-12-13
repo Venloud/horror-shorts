@@ -329,6 +329,12 @@ def main() -> int:
                     if story.get("visual_mode") == "fast":
                         story["visual_mode"] = "classic"  # fast mode's crops would cut the characters apart
                     imgs = cutout.build(story, img_dir, workdir)
+                    # Rejected plates/inserts leave one picture on screen too long, and the QA gate then blocks
+                    # the finished video (daily runs 2026-12-06..13): check the planned shots before rendering.
+                    from render import planned_picture_problems
+                    repeats = planned_picture_problems(imgs, narration)
+                    if repeats:
+                        raise RuntimeError("; ".join(repeats))
                 except Exception as e:  # noqa: BLE001
                     traceback.print_exc()
                     story["_cutout_error"] = f"{type(e).__name__}: {str(e)[:300]}"
@@ -336,6 +342,7 @@ def main() -> int:
                         # a FORCED cutout run (test build input) never ships a classic video in its place
                         raise RuntimeError(f"Cutout render was forced but failed in cutout.build: {story['_cutout_error']}")
                     log(f"Cutout mode failed ({story['_cutout_error']}); rendering this video classic")
+                    story.pop("cutout", None)
                     imgs = None
             if imgs is None and reused:  # test build: the cached images belong to this very story
                 story["render_style"] = "classic"
