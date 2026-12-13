@@ -736,6 +736,7 @@ def build(story: dict, img_dir: Path, workdir: Path) -> list[list[Path]]:
             spec_path.write_text(json.dumps(spec, indent=1))
             row.append(png)
         per_scene.append(row)
+    check_variety(per_scene)
     story["render_style"] = "cutout"
     story["cutout"] = {"cloudflare_images": budget.used, "characters": list(poses),
                        "poses": {k: sorted(v) for k, v in poses.items()},
@@ -745,6 +746,16 @@ def build(story: dict, img_dir: Path, workdir: Path) -> list[list[Path]]:
     log(f"Cutout: {budget.used} Cloudflare images; {sum(len(v) for v in poses.values())} poses, "
         f"{len(plates)} plates; {sum(len(r) for r in per_scene)} shots")
     return per_scene
+
+
+def check_variety(per_scene: list) -> None:
+    """Too few distinct pictures (inserts rejected, budget spent) makes a one-image video that the QA gate
+    blocks after the full render (4 of 5 daily runs, 2026-12-06..08). Raise early so main.py renders classic."""
+    import images
+    need = int(CONFIG.get("qa_min_visuals", 8))
+    distinct = len({images.source_key(Path(p)) for row in per_scene for p in row})
+    if distinct < need:
+        raise RuntimeError(f"cutout made only {distinct} distinct pictures (need {need})")
 
 
 # ---------------------------------------------------------------- compositor
