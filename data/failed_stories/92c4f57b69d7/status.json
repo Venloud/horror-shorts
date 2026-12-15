@@ -1,0 +1,9 @@
+{
+ "story_id": "92c4f57b69d7",
+ "title": "The Crash of Flight 401",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-15T12:24:46+00:00",
+ "last_stage": "narration",
+ "last_error": "NameError: name 'starts' is not defined"
+}
