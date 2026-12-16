@@ -1,0 +1,17 @@
+[
+ {
+  "at": "2026-12-15T20:14:59+00:00",
+  "stage": "narration",
+  "error": "NameError: name 'starts' is not defined"
+ },
+ {
+  "at": "2026-12-16T07:43:20+00:00",
+  "stage": "narration",
+  "error": "NameError: name 'starts' is not defined"
+ },
+ {
+  "at": "2026-12-16T12:09:29+00:00",
+  "stage": "narration",
+  "error": "NameError: name 'starts' is not defined"
+ }
+]

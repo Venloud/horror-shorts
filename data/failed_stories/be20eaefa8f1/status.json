@@ -1,0 +1,9 @@
+{
+ "story_id": "be20eaefa8f1",
+ "title": "The Wendigo Legend",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-16T12:09:29+00:00",
+ "last_stage": "narration",
+ "last_error": "NameError: name 'starts' is not defined"
+}

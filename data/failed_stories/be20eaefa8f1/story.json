@@ -1,0 +1,660 @@
+{
+ "title": "The Wendigo Legend",
+ "premise": "In the frozen north, starvation transforms a starving person into an insatiable giant whose icy heart can never be satisfied.",
+ "hook_overlay": "A giant body left hungrier than before.",
+ "scenes": [
+  {
+   "narration": "It ended with a giant body hungrier than before. But the curse began when starvation drove a person to devour a victim.",
+   "image_prompt": "wide establishing shot from a distance, the whole place visible, figures small in the frame, wendigo stands motionless amid howling wind, frost-rimmed broken pine branches, historical subarctic wilderness, deep packed snowdrifts, raging blizzard gale, frozen bark, deep midnight, cold pale blue moonlight filtering from above, dark snowdrift curve in the foreground, wendigo looming in the middle ground, faint twisted pines receding into the whiteout background, dread",
+   "image_prompt_2": "extreme close-up, filling the frame, the hunter tracks the wendigo through the frozen northern forest beneath snow-covered spruce trees under a dark twilight sky.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Forest",
+   "image_location_2": "Forest",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "wendigo winter forest night",
+   "image_query_2": "frost pine needles winter",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "wendigo silhouette",
+   "image_focal_2": "hunter's tracking stride",
+   "image_cast": [
+    "wendigo"
+   ],
+   "image_cast_2": [
+    "the hunter"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "wendigo standing tall among frosted pine trees in a blizzard, gaunt skeleton silhouette, glowing sunken eye sockets, twilight winter atmosphere."
+   },
+   "shot_angles": {
+    "image_prompt": "establishing",
+    "image_prompt_2": "closeup"
+   }
+  },
+  {
+   "narration": "This is the wendigo, a malevolent winter spirit deeply rooted in Algonquian tradition.",
+   "image_prompt": "low angle shot looking up, looming over the viewer, the hunter trudges through knee-deep snow toward shadowed timber, carved ash snowshoes sinking into crust, vast boreal taiga, frosted pine needles, swirling powder snow, deep dusk, pale silver twilight from the right horizon with navy shadows on the left, jagged icy boulder in the foreground, the hunter in the middle ground, endless dark ridge in the background, ominous",
+   "image_prompt_2": "medium shot at eye level, wooden snowshoes resting on deep untouched snow beside an old wooden sled.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Forest",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "indigenous hunter winter snow",
+   "image_query_2": "snowshoes deep snow winter",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "hunter's cautious gaze",
+   "image_focal_2": "snowshoes beside sled",
+   "image_cast": [
+    "the hunter"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "the hunter trudging through knee deep snow among snow covered spruce trees at dusk, looking cautiously toward dark woods."
+   },
+   "shot_angles": {
+    "image_prompt": "low",
+    "image_prompt_2": "medium"
+   }
+  },
+  {
+   "narration": "During harsh winter famine, hunters swore an overpowering greed could slowly corrupt the desperate human mind.",
+   "image_prompt": "extreme close-up, filling the frame, the hunter crouches near a hearth with hollow fearful eyes, empty carved wooden bowl resting in mittens, rough log shelter interior, chinked pine timbers, drafty roof slats, freezing winter night, faint glowing amber embers from below, cold pale moonlight seeping through wall cracks, dark log beam in the foreground, the hunter in the middle ground, frost-covered doorway in the background, despair",
+   "image_prompt_2": "high angle shot looking down, the figure small and vulnerable, smoldering wood embers crumble slowly inside a rustic stone hearth, a glowing charcoal chunk smoking beneath gray ash, crude timber shelter interior, rough fieldstones, packed dirt floor, subarctic winter midnight, warm dull red glow radiating from the coals, cold blue moonlight spilling from cracks, dark kettle rim in the foreground, stone hearth in the middle ground, shadowy log wall in the background, grim",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Lodge Interior",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "hunter cold shelter winter",
+   "image_query_2": "hearth embers glowing dark",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "winter lodge",
+   "image_focal": "hunter's face lit by embers",
+   "image_focal_2": "glowing embers",
+   "image_cast": [
+    "the hunter"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "the hunter crouching inside a cold timber shelter, staring into dying hearth embers with a hollow, fearful expression.",
+    "image_prompt_2": "dying orange wood embers smoking inside a rough stone hearth in a dark shelter."
+   },
+   "shot_angles": {
+    "image_prompt": "closeup",
+    "image_prompt_2": "high"
+   }
+  },
+  {
+   "narration": "A sudden, unnatural chill and the foul stench of decay signaled its approach through the dark timber.",
+   "image_prompt": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, heavy winter fog and ice crystals sweeping between black pine trunks in a harsh winter gale.",
+   "image_prompt_2": "extreme close-up, filling the frame, the hunter peers through a cracked timber doorway with cautious eyes, heavy iron latch encrusted in frost, weathered cedar log entrance, rough hewn planks, howling blizzard gale, winter midnight, cold icy blue blizzard light shining from the front, faint warm orange firelight from behind, dark doorframe in the foreground, the hunter in the middle ground, blinding white snow in the background, terrifying",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Forest",
+   "image_location_2": "Lodge Interior",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "ai",
+   "image_query": "blizzard fog pine forest",
+   "image_query_2": "hunter doorway cold cabin",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "fog swirling between trunks",
+   "image_focal_2": "hunter's eyes through doorway",
+   "image_cast_2": [
+    "the hunter"
+   ],
+   "prompts_before_director": {
+    "image_prompt_2": "the hunter peering out through the weathered wooden doorway into the freezing blizzard with wide cautious eyes."
+   },
+   "shot_angles": {
+    "image_prompt": "ots",
+    "image_prompt_2": "closeup"
+   }
+  },
+  {
+   "narration": "The creature strangely retained human speech, calling out through the howling gale to lure victims outside.",
+   "image_prompt": "low angle shot looking up, looming over the viewer, wendigo leans forward between shadowed spruce trees against freezing wind, thick breath vapor drifting into darkness, subarctic old-growth woods, snow-laden evergreen boughs, swirling ice fog, pitch-black winter night, faint yellow glow from sunken eye sockets, pale silver moonlight filtering through the canopy, twisted pine branches in the foreground, wendigo in the middle ground, dark forest depths in the background, chilling",
+   "image_prompt_2": "wide shot, figure in the middle distance, snow blowing across dark tree branches under a cloudy night sky.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Forest",
+   "image_location_2": "Forest",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "stock_video",
+   "image_query": "wendigo creature forest shadows",
+   "image_query_2": "snow blowing branches night",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "wendigo leaning forward",
+   "image_focal_2": "snow swirling on branches",
+   "image_cast": [
+    "wendigo"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "wendigo standing motionless between shadowed spruce trees, leaning forward against cold wind, faint breath vapor drifting into darkness."
+   },
+   "shot_angles": {
+    "image_prompt": "low",
+    "image_prompt_2": "wide"
+   }
+  },
+  {
+   "narration": "Old accounts described a towering humanoid with ash gray skin stretched tight over bare bone and a heart of solid ice.",
+   "image_prompt": "low angle shot looking up, looming over the viewer, wendigo towers above deep snowdrifts in an open winter clearing, bare ribcage visible under translucent taut skin, subarctic wilderness, wind-scoured snowdrifts, exposed granite boulders, deep winter night, stark white moonlight striking from high above, faint yellow glow from sunken eye sockets, jagged ice shelf in the foreground, wendigo in the middle ground, frozen bare pines in the background, terrifying",
+   "image_prompt_2": "side profile shot, silhouette against the light, wendigo stands hunched beneath low rafters of a timber lodge, elongated bony claws scraping a wooden beam, traditional winter shelter, peeled spruce poles, birchbark lining, freezing winter night, harsh blue-white moonlight streaming through a torn roof opening from above, silhouette of hanging dried herbs in the foreground, wendigo in the middle ground, shadowed lodge wall in the background, dreadful",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Forest",
+   "image_location_2": "Lodge Interior",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "wendigo full body winter",
+   "image_query_2": "frozen ice heart close up",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "wendigo towering over drifts",
+   "image_focal_2": "wendigo inside lodge",
+   "image_cast": [
+    "wendigo"
+   ],
+   "image_cast_2": [
+    "wendigo"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "wendigo towering over snow drifts in full view, emaciated frame, ash gray taut skin, sunken eye sockets glowing in the dark.",
+    "image_prompt_2": "the wendigo stands as a towering emaciated humanoid with ash-gray desiccated skin stretched tight over bones inside the winter lodge."
+   },
+   "shot_angles": {
+    "image_prompt": "low",
+    "image_prompt_2": "profile"
+   }
+  },
+  {
+   "narration": "Healers attempted desperate remedies like feeding warm animal fat, making the afflicted person vomit jagged shards of ice.",
+   "image_prompt": "shot past a dark foreground silhouette at the frame edge, looking toward what they see, the hunter offers a steaming iron ladle to companion near the hearth, a heavy ladle brimming with melted fat, rustic log shelter, rough granite stones, cedar plank flooring, bitter winter night, warm flickering amber firelight from the right, cold blue shadows on the left, dark timber post in the foreground, the hunter and companion in the middle ground, stone fireplace in the background, desperate",
+   "image_prompt_2": "point-of-view shot through the character's eyes, melted animal tallow bubbles gently inside a heavy cast-iron kettle, golden simmering fat foaming over the rim, rustic stone fireplace, forged iron tripod, ash-strewn hearth stones, freezing winter night, intense orange firelight glowing from coals beneath, soft amber highlights above, dark firewood logs in the foreground, bubbling iron kettle in the middle ground, soot-stained stone wall in the background, solemn",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Lodge Interior",
+   "image_location_2": "none",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "ai",
+   "image_source_2": "ai",
+   "image_query": "hunter tending hearth companion",
+   "image_query_2": "kettle over fire hearth",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "winter lodge",
+   "image_focal": "hunter handing ladle to companion",
+   "image_focal_2": "bubbling tallow in kettle",
+   "image_cast": [
+    "the hunter",
+    "companion"
+   ],
+   "prompts_before_director": {
+    "image_prompt": "the hunter by the stone hearth offering an iron ladle of hot animal tallow to an ill companion wrapped in heavy wool blankets.",
+    "image_prompt_2": "melted animal tallow bubbling gently in an iron kettle suspended over hearth embers."
+   },
+   "shot_angles": {
+    "image_prompt": "ots",
+    "image_prompt_2": "pov"
+   }
+  },
+  {
+   "narration": "The monster was a cultural warning against isolation and greed during winter famine. Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?",
+   "image_prompt": "medium shot at eye level, a lone winter lodge nestled against deep snowdrifts under a vast northern twilight sky surrounded by pine trees.",
+   "image_prompt_2": "wide shot, figure in the middle distance, dark winter pine forest canopy dusted with thick frost under evening twilight.",
+   "image_prompt_3": "",
+   "image_prompt_4": "",
+   "sfx": "none",
+   "image_location": "Lodge Exterior",
+   "image_location_2": "Forest",
+   "image_location_3": "none",
+   "image_location_4": "none",
+   "image_source": "stock_video",
+   "image_source_2": "stock_video",
+   "image_query": "lone winter lodge",
+   "image_query_2": "frosty pine forest twilight",
+   "image_source_3": "stock_video",
+   "image_source_4": "stock_video",
+   "location": "frozen northern forest",
+   "image_focal": "isolated lodge silhouette",
+   "image_focal_2": "frosted canopy",
+   "shot_angles": {
+    "image_prompt": "medium",
+    "image_prompt_2": "wide"
+   }
+  }
+ ],
+ "twist_scene": 5,
+ "caption": "What is the Wendigo? Did your hometown have a winter legend?",
+ "hashtags": [
+  "wendigo",
+  "folklore",
+  "algonquian",
+  "petsematary",
+  "urbanlegend"
+ ],
+ "pinned_comment": "Does your culture or region have a winter legend about isolation or hunger? Tell us how it goes.",
+ "call_to_action": "What winter legend does your region tell?",
+ "central_question": "What is the wendigo and why did Algonquian cultures tell its story during winter famine?",
+ "characters": [
+  {
+   "name": "wendigo",
+   "look": "towering emaciated humanoid, ash-gray desiccated skin stretched tight over bones, deep sunken glowing eyes, tattered lips",
+   "aliases": [
+    "the creature",
+    "the spirit",
+    "the wendigo"
+   ]
+  },
+  {
+   "name": "the hunter",
+   "look": "weathered Indigenous man in his thirties, wearing thick winter caribou furs, leather mittens, and snowshoes",
+   "aliases": [
+    "the hunter",
+    "the tracker",
+    "the Indigenous hunter"
+   ]
+  },
+  {
+   "name": "companion",
+   "look": "adult male, thin, pale skin, dark hair, wrapped in heavy wool blankets, clutching a wooden staff, scar across left cheek",
+   "aliases": [
+    "the ill companion",
+    "the sick man"
+   ]
+  }
+ ],
+ "ending_payoff": "The monster was a cultural warning against isolation and greed during winter famine.",
+ "fact_ledger": [
+  "creature: wendigo (borrowed from Cree wīhtikōw and Ojibwe wiindigoo)",
+  "tradition: Algonquian-speaking peoples including Ojibwe, Cree, Naskapi, Innu",
+  "associations: north, winter, cold, famine, starvation",
+  "appearance: gaunt skeleton, desiccated skin over bones, ash-gray complexion, sunken eyes, tattered bloody lips, odor of decay",
+  "growth_rule: grew in proportion to each meal, never full, constantly starving",
+  "cognition: retained speech and taunted victims",
+  "purpose: reinforced cooperation, moderation, and taboos against greed and cannibalism",
+  "ceremony: wiindigookaanzhimowin satirical dance performed during famine",
+  "psychosis_remedy: ingesting fatty animal meats or animal grease, vomiting ice",
+  "pop_culture: Stephen King adapted it for Pet Sematary"
+ ],
+ "hook_candidates": [
+  "Every time it devoured a victim, its giant body grew larger, leaving it hungrier than before.",
+  "The frozen corpse had a heart made of solid ice that refused to thaw.",
+  "Its approach through the winter trees brought an unseasonable chill and the stench of decay."
+ ],
+ "hook_scores": [
+  "strongest paradox and visual impact",
+  "unsettling visual detail",
+  "atmospheric sensory warning"
+ ],
+ "locations": [
+  {
+   "name": "Forest",
+   "look": "Pale twilight sky, misty horizon, distant snow‑capped pines, Snow‑covered spruce trees, swirling blizzard, open path, Faint breath vapor spiraling from unseen creature, Gnarled branches framing, low snow drifts, dark pine trunks in the dark foreground, Wind‑blown snow trail leading toward the looming figure leading the eye, Cold blue moonlight filtering through clouds",
+   "layers": {
+    "name": "Forest",
+    "background": "Pale twilight sky, misty horizon, distant snow‑capped pines",
+    "midground": "Snow‑covered spruce trees, swirling blizzard, open path",
+    "foreground": "Gnarled branches framing, low snow drifts, dark pine trunks",
+    "light": "Cold blue moonlight filtering through clouds",
+    "detail": "Faint breath vapor spiraling from unseen creature",
+    "leading_line": "Wind‑blown snow trail leading toward the looming figure"
+   }
+  },
+  {
+   "name": "Lodge Interior",
+   "look": "Rough stone walls, dim wooden beams, darkness beyond doorway, Stone hearth with dying orange embers, wooden table, Iron ladle with a drop of red tallow, Heavy wool blankets draped, iron kettle, cracked floorboards in the dark foreground, Embers' smoke curling toward the hunter's face leading the eye, Flickering amber glow from hearth",
+   "layers": {
+    "name": "Lodge Interior",
+    "background": "Rough stone walls, dim wooden beams, darkness beyond doorway",
+    "midground": "Stone hearth with dying orange embers, wooden table",
+    "foreground": "Heavy wool blankets draped, iron kettle, cracked floorboards",
+    "light": "Flickering amber glow from hearth",
+    "detail": "Iron ladle with a drop of red tallow",
+    "leading_line": "Embers' smoke curling toward the hunter's face"
+   }
+  },
+  {
+   "name": "Lodge Exterior",
+   "look": "Vast northern twilight sky, low horizon, snow‑filled valley, Lodge silhouette against snow drifts, pine trees surrounding, Carved wooden totem of a wolf above doorway, Snow‑packed porch steps, wooden door ajar, icicle fringe in the dark foreground, Snow‑covered path winding to the lodge entrance leading the eye, Soft pale glow from interior windows",
+   "layers": {
+    "name": "Lodge Exterior",
+    "background": "Vast northern twilight sky, low horizon, snow‑filled valley",
+    "midground": "Lodge silhouette against snow drifts, pine trees surrounding",
+    "foreground": "Snow‑packed porch steps, wooden door ajar, icicle fringe",
+    "light": "Soft pale glow from interior windows",
+    "detail": "Carved wooden totem of a wolf above doorway",
+    "leading_line": "Snow‑covered path winding to the lodge entrance"
+   }
+  },
+  {
+   "name": "frozen northern forest",
+   "look": "vast subarctic wilderness with snow-covered spruce and pine trees under a dark, freezing twilight sky"
+  },
+  {
+   "name": "winter lodge",
+   "look": "dim wooden winter shelter with a rough stone hearth, furs, and frost-glazed timber walls"
+  }
+ ],
+ "recurring_visual_motif": "frost and cracked ice creeping across surfaces",
+ "setting": "Northern boreal forest in winter",
+ "threat": "The wendigo spirit that consumes human reason with insatiable hunger",
+ "twist": "The wendigo was not merely an untamable forest beast, but a cautionary taboo against human selfishness and cannibalism during brutal famines.",
+ "understanding_shift": "The creature is understood not just as a woodland monster, but as an embodiment of gluttony and community breakdown.",
+ "viewer_lesson": "After watching, the viewer can explain that the wendigo legend functioned among Algonquian peoples as a cultural taboo reinforcing community cooperation and warning against greed during starving winter famines.",
+ "model": "gemini-3.8-flash",
+ "writer": "gemini (gemini-3.8-flash)",
+ "writing": {
+  "llm_calls": 2,
+  "revisions": 1,
+  "kind": "lore",
+  "primary": "gemini-3.8-flash",
+  "checks_primary": [],
+  "challenger": "skipped (first draft has no demonstrable problem)",
+  "critic": {
+   "available": true,
+   "score": 76,
+   "score_kind": "editorial, not audience retention",
+   "bar": 75,
+   "notes": [
+    "story 11/20: this reads like a list of facts. Rewrite it as ONE scenario with people, a place and rising tension (death, illness, suspicion, the grave opened, the reveal, the remedy), weaving every fact into that scene",
+    "weak line 'This is the wendigo, a malevolent spirit rooted in Algonquian tradition.': Breaks the cinematic storytelling flow with dry expository textbook phrasing. -> Drop the formal introduction and weave the name directly into the hunter's observation of the threat.",
+    "weak line 'Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?': Packs an unrelated trivia fact and a call to action into the final beat, weakening the narrative payoff. -> End firmly on the cultural function of the legend.",
+    "Scene 1 effectively hooks the viewer with a stark physiological image of endless hunger, though it misses immediate naming in the first scene.",
+    "The legend's name is introduced promptly in scene 2, meeting early identification expectations.",
+    "Pacing maintains steady progression through the forest setting, hunter's shelter, and traditional remedies."
+   ],
+   "viewer_learns": "After watching, the viewer can explain that the wendigo legend functioned among Algonquian peoples as a cultural taboo reinforcing community cooperation and warning against greed during starving winter famines.",
+   "payoff_line": "The monster was a cultural warning against isolation and greed during winter famine.",
+   "cta_line": "What winter legend does your region tell?",
+   "weak_lines": [
+    {
+     "quote": "This is the wendigo, a malevolent spirit rooted in Algonquian tradition.",
+     "problem": "Breaks the cinematic storytelling flow with dry expository textbook phrasing.",
+     "fix": "Drop the formal introduction and weave the name directly into the hunter's observation of the threat."
+    },
+    {
+     "quote": "Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?",
+     "problem": "Packs an unrelated trivia fact and a call to action into the final beat, weakening the narrative payoff.",
+     "fix": "End firmly on the cultural function of the legend."
+    }
+   ]
+  },
+  "revision_rejected": "revise no_discovery: the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'In Algonquian belief, the monster was a vital cultural taboo, warning against isolation and greed during brutal winter f'). Add the"
+ },
+ "critic_score": 76,
+ "sources": [
+  {
+   "title": "Wikipedia: Wendigo",
+   "url": "https://en.wikipedia.org/wiki/Wendigo",
+   "domain": "en.wikipedia.org"
+  }
+ ],
+ "mode": "lore",
+ "case": "Wendigo",
+ "subgenre": "legend / folklore",
+ "hook_style": "ending_first",
+ "hook_line": "It ended with a giant body hungrier than before.",
+ "true_story": false,
+ "_skipped": [],
+ "story_id": "be20eaefa8f1",
+ "banked_at": "2026-12-12T14:54:39+00:00",
+ "banked_length": "full",
+ "from_story_bank": true,
+ "_story_bible": {
+  "title": "The Wendigo Legend",
+  "retention_contract": {
+   "central_question": "What is the wendigo and why did Algonquian cultures tell its story during winter famine?",
+   "understanding_shift": "The creature is understood not just as a woodland monster, but as an embodiment of gluttony and community breakdown.",
+   "ending_payoff": "The monster was a cultural warning against isolation and greed during winter famine.",
+   "optional_visual_motif": "frost and cracked ice creeping across surfaces",
+   "review_status": "writer-planned; verify against narration and nonfiction sources"
+  },
+  "series_id": null,
+  "series_episode": null,
+  "series_continuity": null,
+  "premise": "In the frozen north, starvation transforms a starving person into an insatiable giant whose icy heart can never be satisfied.",
+  "setting": "Northern boreal forest in winter",
+  "threat": "The wendigo spirit that consumes human reason with insatiable hunger",
+  "twist": "The wendigo was not merely an untamable forest beast, but a cautionary taboo against human selfishness and cannibalism during brutal famines.",
+  "twist_scene": 5,
+  "characters": [
+   {
+    "name": "wendigo",
+    "look": "towering emaciated humanoid, ash-gray desiccated skin stretched tight over bones, deep sunken glowing eyes, tattered lips"
+   },
+   {
+    "name": "the hunter",
+    "look": "weathered Indigenous man in his thirties, wearing thick winter caribou furs, leather mittens, and snowshoes"
+   },
+   {
+    "name": "companion",
+    "look": "adult male, thin, pale skin, dark hair, wrapped in heavy wool blankets, clutching a wooden staff, scar across left cheek"
+   }
+  ],
+  "locations": [
+   {
+    "name": "Forest",
+    "look": "Pale twilight sky, misty horizon, distant snow‑capped pines, Snow‑covered spruce trees, swirling blizzard, open path, Faint breath vapor spiraling from unseen creature, Gnarled branches framing, low snow drifts, dark pin"
+   },
+   {
+    "name": "Lodge Interior",
+    "look": "Rough stone walls, dim wooden beams, darkness beyond doorway, Stone hearth with dying orange embers, wooden table, Iron ladle with a drop of red tallow, Heavy wool blankets draped, iron kettle, cracked floorboards in the"
+   },
+   {
+    "name": "Lodge Exterior",
+    "look": "Vast northern twilight sky, low horizon, snow‑filled valley, Lodge silhouette against snow drifts, pine trees surrounding, Carved wooden totem of a wolf above doorway, Snow‑packed porch steps, wooden door ajar, icicle fr"
+   },
+   {
+    "name": "frozen northern forest",
+    "look": "vast subarctic wilderness with snow-covered spruce and pine trees under a dark, freezing twilight sky"
+   },
+   {
+    "name": "winter lodge",
+    "look": "dim wooden winter shelter with a rough stone hearth, furs, and frost-glazed timber walls"
+   }
+  ],
+  "timeline": [
+   {
+    "scene": 1,
+    "event": "It ended with a giant body hungrier than before. But the curse began when starvation drove a person to devour a victim.",
+    "location": "frozen northern forest",
+    "characters": []
+   },
+   {
+    "scene": 2,
+    "event": "This is the wendigo, a malevolent winter spirit deeply rooted in Algonquian tradition.",
+    "location": "frozen northern forest",
+    "characters": [
+     "wendigo"
+    ]
+   },
+   {
+    "scene": 3,
+    "event": "During harsh winter famine, hunters swore an overpowering greed could slowly corrupt the desperate human mind.",
+    "location": "winter lodge",
+    "characters": []
+   },
+   {
+    "scene": 4,
+    "event": "A sudden, unnatural chill and the foul stench of decay signaled its approach through the dark timber.",
+    "location": "frozen northern forest",
+    "characters": []
+   },
+   {
+    "scene": 5,
+    "event": "The creature strangely retained human speech, calling out through the howling gale to lure victims outside.",
+    "location": "frozen northern forest",
+    "characters": []
+   },
+   {
+    "scene": 6,
+    "event": "Old accounts described a towering humanoid with ash gray skin stretched tight over bare bone and a heart of solid ice.",
+    "location": "frozen northern forest",
+    "characters": []
+   },
+   {
+    "scene": 7,
+    "event": "Healers attempted desperate remedies like feeding warm animal fat, making the afflicted person vomit jagged shards of ice.",
+    "location": "winter lodge",
+    "characters": []
+   },
+   {
+    "scene": 8,
+    "event": "The monster was a cultural warning against isolation and greed during winter famine. Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?",
+    "location": "frozen northern forest",
+    "characters": []
+   }
+  ],
+  "continuity_rules": [
+   "Use the exact character names and keep each character's fixed look unchanged.",
+   "Keep each shot in the scene's stated location unless the narration explicitly moves.",
+   "Do not introduce a new person, creature, object, or location that the story does not establish.",
+   "The twist scene must visually support the documented twist, not invent a different reveal."
+  ]
+ },
+ "_ai_only": [
+  "00b",
+  "05b",
+  "00a",
+  "04a",
+  "05a"
+ ],
+ "_shot_rules_done": true,
+ "visual_mode": "analog",
+ "_previous_narrator_voice": "am_michael",
+ "narrator_voice": "am_adam",
+ "final_script_approval": {
+  "sha256": "ed93d422666b60fa3756d849e5dba067de1923a78c65c8f07d45b72288abb7c4",
+  "checked": true,
+  "kind": "lore",
+  "checks": [],
+  "blocked": false,
+  "editor": "available",
+  "approved": true,
+  "ratings": {
+   "title_alignment": 10,
+   "narrative_logic": 9,
+   "payoff": 9,
+   "fact_integrity": 10,
+   "natural_voice": 9
+  },
+  "reasons": [
+   "Hook immediately captures the core paradox of the curse: 'It ended with a giant body hungrier than before.'",
+   "Properly contextualizes folklore as belief and cultural tradition rather than literal historical fact: 'deeply rooted in Algonquian tradition', 'hunters swore', 'Old accounts described'.",
+   "Delivers a clear viewer-value discovery regarding cultural purpose: 'The monster was a cultural warning against isolation and greed during winter famine.'",
+   "Concludes with a single relevant call to action tailored to the theme: 'What winter legend does your region tell?'"
+  ]
+ },
+ "set_builder": "3 sets",
+ "cast_builder": "3 cast",
+ "render_style": "classic",
+ "_cutout_error": "RuntimeError: one picture (scene_00a.png) is on screen 40.8s = 69% of the video (max 20%); only 5 distinct pictures (need 8)",
+ "media_assets": [
+  {
+   "scene": 3,
+   "shot": "a",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:10811637",
+   "url": "https://www.pexels.com/video/snow-on-pine-branches-10811637/",
+   "author": "J-J",
+   "license": "Pexels License",
+   "license_url": "",
+   "date": "",
+   "title": "",
+   "query": "library",
+   "qa": "PASS",
+   "library_asset": "3df479d975a5751d"
+  },
+  {
+   "scene": 4,
+   "shot": "b",
+   "type": "archive_print",
+   "kind": "photo",
+   "source": "loc",
+   "id": "loc:2011649663",
+   "url": "https://www.loc.gov/item/2011649663/",
+   "author": "Hammell, Will, 1888-1963, artist",
+   "license": "No known restrictions on publication",
+   "license_url": "",
+   "attribution": "",
+   "rights": "No known restrictions on publication.",
+   "provider": "",
+   "archive_kind": "print",
+   "date": "1914-01-24",
+   "title": "Snow-buntings",
+   "query": "snow illustration",
+   "qa": "PASS",
+   "clip_score": 0.1925
+  },
+  {
+   "scene": 7,
+   "shot": "b",
+   "type": "stock_video",
+   "kind": "video",
+   "source": "pexels",
+   "id": "pexels:39383406",
+   "url": "https://www.pexels.com/video/mysterious-winter-forest-in-blue-tone-39383406/",
+   "author": "Tolga deniz Aran",
+   "license": "Pexels License",
+   "license_url": "",
+   "attribution": "",
+   "rights": "",
+   "provider": "",
+   "archive_kind": "",
+   "date": "",
+   "title": "",
+   "query": "frosty pine forest twilight",
+   "qa": "PASS",
+   "clip_score": 0.2896
+  }
+ ],
+ "prompt_directed": true,
+ "_visual_sources": {
+  "reused": 1,
+  "archive_stock": 2,
+  "ai": 13
+ },
+ "_visuals": {
+  "distinct": 16,
+  "longest_s": 8.1,
+  "longest_share": 0.137,
+  "longest_name": "scene_07a.png"
+ },
+ "music_file": null,
+ "music_source": "pending_separate_post_mix"
+}
