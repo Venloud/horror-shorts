@@ -1,0 +1,9 @@
+{
+ "story_id": "5efbde12dad1",
+ "title": "The Mystery of the Isdal Woman",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-17T19:57:00+00:00",
+ "last_stage": "narration",
+ "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+}

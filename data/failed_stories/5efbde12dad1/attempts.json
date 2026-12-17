@@ -1,0 +1,17 @@
+[
+ {
+  "at": "2026-12-16T23:23:04+00:00",
+  "stage": "narration",
+  "error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+ },
+ {
+  "at": "2026-12-17T06:40:13+00:00",
+  "stage": "narration",
+  "error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+ },
+ {
+  "at": "2026-12-17T19:57:00+00:00",
+  "stage": "narration",
+  "error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+ }
+]
