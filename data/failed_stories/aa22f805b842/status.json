@@ -1,0 +1,9 @@
+{
+ "story_id": "aa22f805b842",
+ "title": "Sabotage of Flight 629",
+ "status": "parked",
+ "reason": "3 failed attempts",
+ "at": "2026-12-23T20:54:29+00:00",
+ "last_stage": "narration",
+ "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+}
