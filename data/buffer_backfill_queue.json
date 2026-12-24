@@ -684,10 +684,10 @@
       "title": "The Fort Street Electric Devil #shorts"
     },
     "2026-12-24_0337": {
-      "status": "attempt_started",
-      "title": "Alaska Airlines Flight 1282 | True Story #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-24_0337.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b2c9c41b187c1e57c98f9bd",
+      "due_at": "2026-12-25T02:30:00.000Z",
+      "title": "Alaska Airlines Flight 1282 | True Story #shorts"
     }
   }
 }
