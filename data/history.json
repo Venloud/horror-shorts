@@ -7013,5 +7013,85 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-24_0337",
+    "story_id": "b2c009713b6f",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Missing Boeing Bolts",
+    "premise": "Minutes after takeoff, an Alaska Airlines passenger jet loses a cabin door plug at 16,000 feet because four factory retaining bolts were never reinstalled.",
+    "subgenre": "true crime case file",
+    "mode": "case",
+    "true_story": true,
+    "case": "Alaska Airlines Flight 1282",
+    "source": null,
+    "prompt_file": null,
+    "setting": "Inside Alaska Airlines Flight 1282 at 16,000 feet near Portland, Oregon",
+    "threat": "Catastrophic mid-air cabin blowout and uncontrolled decompression",
+    "twist": "The failure was not structural fatigue or airframe rupture, but four simple bolts removed for factory maintenance that were never replaced.",
+    "score": null,
+    "seconds": 58.7,
+    "hook_style": "ending_first",
+    "length_variant": "full",
+    "video_seconds": 62.1,
+    "voice_speed": 1.1,
+    "narrator_voice": "am_adam",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [
+      "pexels:36370601"
+    ],
+    "visual_mode": "analog",
+    "render_style": "classic",
+    "set_builder": "off",
+    "cast_builder": null,
+    "story_shape": null,
+    "research_sources": [],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 0,
+      "ai": 15
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 89,
+    "visuals": {
+      "distinct": 16,
+      "longest_s": 5.6,
+      "longest_share": 0.091,
+      "longest_name": "scene_07b.png"
+    },
+    "yt_title": "Alaska Airlines Flight 1282 | True Story #shorts",
+    "hashtags": [
+      "truecrime",
+      "unsolvedmysteries",
+      "mystery"
+    ],
+    "yt_tags": [
+      "alaska airlines flight 1282",
+      "true crime story",
+      "unsolved mystery",
+      "true story",
+      "mystery explained",
+      "true crime",
+      "strange history",
+      "dark history",
+      "real story",
+      "illustrated horror",
+      "unexplained",
+      "crime documentary short",
+      "history mystery"
+    ],
+    "opening": "An entire fleet was grounded after a cabin wall blew open at sixteen thousand feet.",
+    "music_file": "km_ghost_story.mp3",
+    "buffered": "2026-12-24_0337",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
