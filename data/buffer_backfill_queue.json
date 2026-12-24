@@ -696,10 +696,10 @@
       "title": "Alaska Airlines Flight 1282 | True Story #shorts"
     },
     "2026-12-24_0645": {
-      "status": "attempt_started",
-      "title": "Dark Silhouette Flickers... Shadow People #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-24_0645.mp4",
-      "channel_id": "6aefbb44e29c69a1719c4ae8"
+      "status": "queued",
+      "buffer_post_id": "6b2cc7332880381f193ec387",
+      "due_at": "2026-12-25T03:46:00.000Z",
+      "title": "Dark Silhouette Flickers... Shadow People #shorts"
     }
   }
 }
