@@ -51,7 +51,8 @@ def _why_unusable(story: dict, history: list[dict], buffered: set | None = None)
         return "already made"
     if sid in (buffered or set()):
         return "already buffered"
-    if (checkpoint.FAILED / sid).exists():
+    # status "requeued" = put back by hand after a bot bug; a new park() sets it to "parked" again
+    if (checkpoint.FAILED / sid).exists() and checkpoint._status(sid) != "requeued":
         return "parked in data/failed_stories"
     if _lite(story):
         return "written by a lite model"

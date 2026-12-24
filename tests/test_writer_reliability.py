@@ -194,6 +194,16 @@ class StoryBank(unittest.TestCase):
         with mock.patch("story._final_problem", return_value=""):
             self.assertEqual(self.sb.take(history, {best["story_id"]})["title"], "Good But Lower")  # buffered: skip
 
+    def test_requeued_story_is_usable_until_it_is_parked_again(self):
+        s = self.bank("Requeued One", 90)
+        d = self.ck.FAILED / s["story_id"]
+        d.mkdir(parents=True)
+        for status, usable in (("parked", False), ("requeued", True), ("parked", False)):
+            (d / "status.json").write_text(json.dumps({"status": status}), encoding="utf-8")
+            self.assertEqual(self.sb._why_unusable(s, []) is None, usable, status)
+        (d / "status.json").write_text(json.dumps({"status": "requeued"}), encoding="utf-8")
+        self.assertEqual(self.sb._why_unusable(s, [{"story_id": s["story_id"]}]), "already made")
+
     def test_fill_banks_one_strong_story_and_prunes_used_ones(self):
         used = self.bank("Used One", 80)
         written = {"title": "New Legend", "mode": "lore", "model": "nvidia:z-ai/glm-5.3-flash", "scenes": []}

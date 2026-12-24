@@ -1,9 +1,10 @@
 {
  "story_id": "f88418e68c74",
  "title": "The Bank Robbers With A Shoelace",
- "status": "parked",
+ "status": "requeued",
  "reason": "3 failed attempts",
  "at": "2026-12-20T19:34:45+00:00",
  "last_stage": "narration",
- "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'"
+ "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'",
+ "requeued_at": "2026-12-24T19:30:00+00:00"
 }
