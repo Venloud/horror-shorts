@@ -7093,5 +7093,88 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-24_0645",
+    "story_id": "423a4f86a2af",
+    "series_id": null,
+    "series_episode": null,
+    "title": "What are shadow people?",
+    "premise": "A dark silhouette flickers in peripheral vision, leaving witnesses terrified in their own beds.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Shadow person",
+    "source": null,
+    "prompt_file": null,
+    "setting": "Modern bedroom and late-night radio broadcast studios",
+    "threat": "A shadowy human-shaped entity that induces sleep paralysis and fear",
+    "twist": "The entity known as the Hat Man is commonly linked to sleep paralysis and substance abuse.",
+    "score": null,
+    "seconds": 58.1,
+    "hook_style": "you_pov",
+    "length_variant": "full",
+    "video_seconds": 61.5,
+    "voice_speed": 1.0,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.5-flash-lite)",
+    "media_ids": [],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "3 sets",
+    "cast_builder": "1 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 0,
+      "ai": 13
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 79,
+    "visuals": {
+      "distinct": 13,
+      "longest_s": 7.2,
+      "longest_share": 0.117,
+      "longest_name": "scene_00b.png"
+    },
+    "yt_title": "Dark Silhouette Flickers... Shadow People #shorts",
+    "hashtags": [
+      "shadowpeople",
+      "urbanlegend",
+      "supernatural",
+      "hatman"
+    ],
+    "yt_tags": [
+      "shadow people",
+      "the hat man",
+      "shadow people legend",
+      "coast to coast am",
+      "sleep paralysis",
+      "scary legend",
+      "urban legend",
+      "shadow figures",
+      "shadow people folklore",
+      "midnight entities",
+      "paranormal legend",
+      "creepy folklore",
+      "folklore",
+      "creepy legend",
+      "folklore creatures"
+    ],
+    "opening": "You stare as a dark silhouette flickers at the edge of your peripheral vision, attempting to jump on your chest and choke you.",
+    "music_file": "unsolved_mystery.mp3",
+    "buffered": "2026-12-24_0645",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
