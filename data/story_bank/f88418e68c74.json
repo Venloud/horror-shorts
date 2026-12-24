@@ -1,0 +1,258 @@
+{
+  "title": "The Bank Robbers With A Shoelace",
+  "premise": "Two former prison inmates pull off eight daring bank heists using homemade bombs and concealed shotguns before their partnership turns deadly.",
+  "hook_overlay": "Concealed with a shoelace.",
+  "scenes": [
+    {
+      "narration": "A bank robber carried a sawed-off shotgun tied to his shoulder with a shoelace. This is a true story.",
+      "image_prompt": "Albert Nussbaum drilling a small hole into the metal barrel of a sawed-off shotgun on a wooden workbench, dim 1960s workshop lighting.",
+      "image_prompt_2": "Bobby Wilcoxson threading a frayed brown shoelace through the drilled hole of the shortened shotgun barrel.",
+      "image_prompt_3": "Bobby Wilcoxson wearing a heavy wool winter coat with the shotgun hidden beneath his shoulder lapel, cinematic front view.",
+      "image_prompt_4": "Close-up of the coat lapel parting slightly to reveal the hidden weapon rig held securely in place.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "1960s workshop gun workbench",
+      "image_query_2": "1960s criminal winter coat"
+    },
+    {
+      "narration": "In December nineteen sixty, former Ohio cellmates Albert Nussbaum and Bobby Wilcoxson struck their first bank in Buffalo.",
+      "image_prompt": "Exterior of Buffalo Bank on a cold snowy morning in December 1960 with pedestrians hurrying along the sidewalk.",
+      "image_prompt_2": "A vintage 1960 black sedan idling by the frosted curb outside Buffalo Bank with exhaust puffing in freezing air.",
+      "image_prompt_3": "Nussbaum and Wilcoxson walking up the granite steps of Buffalo Bank wrapped in heavy winter overcoats.",
+      "image_prompt_4": "The heavy brass entrance doors of Buffalo Bank swinging open into the quiet lobby.",
+      "sfx": "none",
+      "image_location": "Buffalo Bank",
+      "image_location_2": "Buffalo Bank",
+      "image_location_3": "Buffalo Bank",
+      "image_location_4": "Buffalo Bank",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "1960s buffalo street winter",
+      "image_query_2": "vintage car snowy street"
+    },
+    {
+      "narration": "Nussbaum studied explosives and crime manuals, while Wilcoxson stormed lobbies barking orders with heavy firepower.",
+      "image_prompt": "Albert Nussbaum sitting at a cluttered desk reading books on explosives and electronics beside a glowing brass desk lamp.",
+      "image_prompt_2": "Technical diagrams and hand-drawn circuit schematics for timing detonators spread across Nussbaum's table.",
+      "image_prompt_3": "Bobby Wilcoxson standing aggressively inside Buffalo Bank shouting commands and leveling his shotgun at tellers.",
+      "image_prompt_4": "Terrified bank tellers raising their hands behind the polished marble transaction counters.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "Buffalo Bank",
+      "image_location_4": "Buffalo Bank",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "man reading explosive manuals desk",
+      "image_query_2": "1960s bank robbery scene"
+    },
+    {
+      "narration": "In Washington, Nussbaum planted homemade bombs as street distractions, but one dud left his fingerprints behind.",
+      "image_prompt": "A steel pipe bomb with visible wires resting beside a brick wall in a misty Washington D.C. alley.",
+      "image_prompt_2": "Police cruisers racing down Washington Street with flashing dome lights reacting to distant decoy explosions.",
+      "image_prompt_3": "Close-up of the unexploded third pipe bomb lying silently against a curb with intact timing wires.",
+      "image_prompt_4": "An FBI technician in a 1960s crime lab dusting latent fingerprint ridges off the metal casing of the dud bomb.",
+      "sfx": "none",
+      "image_location": "Washington Street",
+      "image_location_2": "Washington Street",
+      "image_location_3": "Washington Street",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "real_photo",
+      "image_query": "homemade pipe bomb alley",
+      "image_query_2": "FBI fingerprint archive document"
+    },
+    {
+      "narration": "During their fifth heist in Brooklyn, Wilcoxson shot a guard, putting both men on the FBI Most Wanted list.",
+      "image_prompt": "Bobby Wilcoxson aiming a Thompson submachine gun inside a bustling Brooklyn bank branch amidst flashes of gunfire.",
+      "image_prompt_2": "A wounded bank security guard collapsing behind the marble barrier as smoke fills the ornate ceiling.",
+      "image_prompt_3": "Panicked bank customers scrambling through the exit doors onto the sidewalk shouting for help.",
+      "image_prompt_4": "Official FBI Top Ten Most Wanted circular posters bearing photographs of Nussbaum and Wilcoxson on a post office wall.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "real_photo",
+      "image_query": "1960s submachine gun bank robbery",
+      "image_query_2": "FBI ten most wanted poster 1960s"
+    },
+    {
+      "narration": "A captured accomplice confessed, leading federal agents straight to a massive weapons cache hidden in the Buffalo woods.",
+      "image_prompt": "Arrested recruit Peter Curry sitting under harsh interrogation room lights speaking with FBI investigators.",
+      "image_prompt_2": "Federal agents in trench coats marching through the dense overgrowth of Buffalo Countryside on an overcast afternoon.",
+      "image_prompt_3": "FBI agents digging with shovels to unearth a large wooden crate buried beneath fallen forest leaves.",
+      "image_prompt_4": "The opened wooden crate revealing an arsenal of automatic rifles, shotguns, and ammunition boxes.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "Buffalo Countryside",
+      "image_location_3": "Buffalo Countryside",
+      "image_location_4": "Buffalo Countryside",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "agents uncovering weapons cache woods",
+      "image_query_2": "overgrown autumn woods clearing"
+    },
+    {
+      "narration": "After robbing eight banks, the paranoid partners turned on each other and split up.",
+      "image_prompt": "Albert Nussbaum and Bobby Wilcoxson in an intense face-to-face shouting match inside a dimly lit motel room.",
+      "image_prompt_2": "Wilcoxson slamming money bundles into a duffel bag and glaring suspiciously at his partner.",
+      "image_prompt_3": "Nussbaum packing his briefcase alone, looking nervous and defeated in the motel doorway.",
+      "image_prompt_4": "Two separate cars driving away in opposite directions down a rain-drenched two-lane highway at night.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "men arguing motel room 1960s",
+      "image_query_2": "night highway headlights fog"
+    },
+    {
+      "narration": "Agents trapped Nussbaum after a wild chase, then arrested Wilcoxson six days later.",
+      "image_prompt": "Black FBI pursuit sedans screeching around a tight urban corner pursuing Nussbaum's speeding vehicle.",
+      "image_prompt_2": "Nussbaum pinned against the hood of his car by armed federal agents on November 4, 1962.",
+      "image_prompt_3": "FBI agents surrounding a quiet suburban safehouse in the predawn mist six days later.",
+      "image_prompt_4": "Bobby Wilcoxson led out in heavy iron handcuffs surrounded by federal officers on a cold morning.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "1962 car chase arrest city",
+      "image_query_2": "criminal arrested handcuffs 1960s"
+    },
+    {
+      "narration": "Both men received life sentences, ending their deadly partnership as bitter enemies in federal prison.",
+      "image_prompt": "A heavy steel cell door sliding shut with iron bars casting long shadows down a grim prison tier.",
+      "image_prompt_2": "Albert Nussbaum sitting alone on a steel cot staring down at the concrete floor in prison garb.",
+      "image_prompt_3": "Bobby Wilcoxson standing behind barred windows in a separate prison block, glaring with cold resentment.",
+      "image_prompt_4": "A wide cinematic shot of the towering exterior walls and watchtowers of a federal penitentiary at dusk.",
+      "sfx": "none",
+      "image_location": "none",
+      "image_location_2": "none",
+      "image_location_3": "none",
+      "image_location_4": "none",
+      "image_source": "ai",
+      "image_source_2": "stock_video",
+      "image_query": "prison cell corridor 1960s bars",
+      "image_query_2": "dark prison hallway shadows"
+    }
+  ],
+  "twist_scene": 6,
+  "caption": "How Albert Nussbaum and Bobby Wilcoxson got caught ⚖️ What gave them away?",
+  "hashtags": [
+    "albertnussbaum",
+    "bobbywilcoxson",
+    "truecrime",
+    "fbiwanted",
+    "bankrobbery"
+  ],
+  "pinned_comment": "Did Nussbaum's unexploded distraction bomb doom the entire crew from the start?",
+  "call_to_action": "Follow Night Files for more cases.",
+  "central_question": "How did two prison inmates execute eight major bank heists, and what tactical mistake finally exposed them?",
+  "characters": [
+    {
+      "name": "Albert Nussbaum",
+      "look": "slender man in his 30s with short neat brown hair, wire-frame glasses, wearing a dark wool overcoat, 1960s"
+    },
+    {
+      "name": "Bobby Wilcoxson",
+      "look": "broad-shouldered burly man in his 30s with a square jaw, slicked dark hair, wearing a heavy winter coat, 1960s"
+    }
+  ],
+  "ending_payoff": "Both men received life sentences, ending their criminal alliance as bitter enemies in prison.",
+  "fact_ledger": [
+    "crooks: Albert Nussbaum and Bobby Wilcoxson",
+    "banks robbed: eight banks",
+    "fatalities: murdered one bank guard",
+    "explosives: set off several bombs in Washington D.C.",
+    "roles: Nussbaum was the brains and explosives planner; Wilcoxson was the brawn",
+    "first robbery: Buffalo in December 1960",
+    "shotgun concealment: sawed-off shotgun tied to shoulder under coat with shoelace through drilled barrel hole",
+    "June 1961: Washington D.C. bank robbery with three homemade bombs, third failed to detonate and yielded Nussbaum's fingerprints",
+    "December 1961 robbery: fifth robbery, Brooklyn bank, recruit Peter Curry, bank guard killed with four Thompson submachine gun blasts, wounded officer",
+    "fugitive status: FBI Top Ten fugitives list, aliases and disguises used with Jackie Rose",
+    "weapons cache: countryside in Buffalo uncovered after Curry arrested within two months",
+    "capture: car chase captured Nussbaum on November 4 1962; Wilcoxson captured six days later",
+    "sentence: February 1964 sentenced to life in prison after pleading guilty"
+  ],
+  "hook_candidates": [
+    "A bank robber carried a sawed-off shotgun tied to his shoulder with a shoelace.",
+    "Two prison friends robbed eight banks after hiding a sawed-off shotgun with a shoelace.",
+    "A bank robber drilled a shotgun barrel to hang it from a shoelace."
+  ],
+  "hook_scores": [
+    "9.5 | A bank robber carried a sawed-off shotgun tied to his shoulder with a shoelace.",
+    "8.4 | Two prison friends robbed eight banks after hiding a sawed-off shotgun with a shoelace.",
+    "7.9 | A bank robber drilled a shotgun barrel to hang it from a shoelace."
+  ],
+  "locations": [
+    {
+      "name": "Buffalo Bank",
+      "look": "1960s commercial bank branch with marble counters and large frosted front windows"
+    },
+    {
+      "name": "Washington Street",
+      "look": "rain-slicked Washington D.C. street corner with vintage 1960s sedans parked along the curb"
+    },
+    {
+      "name": "Buffalo Countryside",
+      "look": "overgrown rural field and wooded hollow outside Buffalo with a hidden weapons bunker"
+    }
+  ],
+  "recurring_visual_motif": "a frayed brown shoelace loop",
+  "setting": "United States, early 1960s",
+  "threat": "heavily armed bank robbers equipped with automatic submachine guns and homemade explosives",
+  "twist": "After escaping federal manhunts across eight robberies, the partners turned on each other, leading to separate arrests within days.",
+  "understanding_shift": "The viewer initially views Nussbaum's meticulous planning as foolproof, but discovers his unexploded distraction bomb provided the crucial fingerprint that broke their ring.",
+  "viewer_lesson": "After watching, the viewer can explain how Albert Nussbaum and Bobby Wilcoxson robbed eight banks until an unexploded bomb and a captured accomplice exposed their weapons cache.",
+  "model": "gemini-flash-latest",
+  "writer": "gemini (gemini-flash-latest)",
+  "writing": {
+    "llm_calls": 1,
+    "revisions": 0,
+    "kind": "true",
+    "primary": "gemini-flash-latest",
+    "checks_primary": [],
+    "challenger": "skipped (first draft has no demonstrable problem)",
+    "critic": {
+      "available": true,
+      "score": 96,
+      "score_kind": "editorial, not audience retention",
+      "bar": 75,
+      "notes": [
+        "Strong, striking hook detail utilizing the shoelace-secured shotgun without date or place padding.",
+        "Exceptional clarity; the narrative follows a linear, highly understandable sequence from the first heist to the final arrests.",
+        "Pacing introduces new verifiable facts, locations, and narrative developments rapidly across every scene.",
+        "Names Albert Nussbaum and Bobby Wilcoxson clearly in the second scene.",
+        "Payoff delivers the definitive historical outcome supported by the source ledger."
+      ],
+      "viewer_learns": "After watching, the viewer can explain how Albert Nussbaum and Bobby Wilcoxson robbed eight banks until an unexploded bomb and a captured accomplice exposed their weapons cache.",
+      "payoff_line": "Both men received life sentences, ending their deadly partnership as bitter enemies in federal prison.",
+      "cta_line": "Follow Night Files for more cases.",
+      "weak_lines": []
+    }
+  },
+  "critic_score": 96,
+  "_fact_source": "A .gov website belongs to an official government organization in the United States.\nA lock ( ) or https:// means you've safely connected to the .gov website. Share sensitive information only on official, secure websites.\nThe days of the big-name bank robbers—John Dillinger, “Baby Face” Nelson, “Pretty Boy” Floyd, and the like—were long gone when a pair of enterprising, dangerous, and slightly offbeat crooks arrived on the scene in the early 1960s.\nBut within a few years, they’d be as wanted as any of the gun-slinging bank robbers of the gangster era.\nTheir names were Albert Nussbaum and Bobby Wilcoxson, and before they were locked away for good, they’d robbed eight banks, accumulated a massive arsenal of weapons, murdered a bank guard, and set off several bombs in the nation’s capital.\nNussbaum was quiet and clever, a thinker and a planner. He was a student of crime, devouring books on explosives, electronics, criminal investigations, and firearms. An entrepreneur of sorts, he used his ill-gotten gains to set up several companies. He was the “brains” of the pair.\nWilcoxson, on the other hand, supplied the “brawn.” During their robberies, he was the one barking orders and brandishing the heavy weapons.\nThe two had become friends in an Ohio prison and hooked up after they were released. They robbed their first bank in Buffalo in December 1960, with Wilcoxson wielding a sawed-off shotgun that Nussbaum had cleverly hidden under his partner’s winter coat by drilling a hole in the barrel and tying it around Wilcoxson’s shoulder with a shoelace.\nUndetonated homemade bomb made by Albert Nussbaum.\nIn June 1961, they made their first big mistake.\nNussbaum built his own homemade bombs, which he planned to use to distract law enforcement while the two robbed a bank in Washington, D.C.\nThey set off two test bombs successfully, sending the police scrambling. But the third bomb failed to detonate, and the FBI lifted Nussbaum’s fingerprints from it.\nStill, the pair went ahead and robbed the bank anyway.\nIt was their fifth robbery in December 1961 that put them on our “Top Ten” fugitives list.\nDesperate for money, Nussbaum and Wilcoxson cased a bank in Brooklyn, but realized that they’d have to knock off the bank guard to make it work.\nTheir plan—which included a new recruit named Peter Curry—went horribly awry.\nAfter Wilcoxson killed the guard with four blasts from his Thompson submachine gun, a fleeing customer alerted police. Wilcoxson got into a gun battle with one officer, who was wounded but survived.\nAll three criminals got away, barely, but Curry was arrested within two months. He told us what he knew about Nussbaum and Wilcoxson and led us to the countryside in Buffalo, where the pair had hidden a massive cache of weapons.\nAt that point, our search heated up. The two men, along with Wilcoxson’s girlfriend Jackie Rose, became national fugitives and were forced into hiding. They began using aliases and wearing disguises. Still, they committed three more robberies.\nIn the end, the two men had a falling out and went their separate ways.\nNussbaum contacted his estranged wife in desperation. Her mother called us, and the wife reluctantly agreed to help us catch him. Following a wild car chase, we arrested Nussbaum on November 4, 1962.\nWe caught up with Wilcoxson and Rose, living together with their young child, six days later.\nBoth Nussbaum and Wilcoxson ultimately pled guilty. In February 1964, they were sentenced to life in prison.\nOur search, which involved every one of our field offices and many countries around the world, was over. And a crime partnership that began in prison ended there, with the two men bitter enemies.",
+  "sources": [],
+  "mode": "case",
+  "case": "Nussbaum and Wilcoxson",
+  "subgenre": "true crime case file",
+  "hook_style": "control",
+  "true_story": true,
+  "_skipped": [],
+  "story_id": "f88418e68c74",
+  "banked_at": "2026-12-17T20:05:58+00:00",
+  "banked_length": "full"
+}
