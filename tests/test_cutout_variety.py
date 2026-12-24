@@ -1,3 +1,5 @@
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -37,6 +39,34 @@ class PlannedPictures(unittest.TestCase):
 
     def test_too_few_pictures(self):
         self.assertTrue(any("distinct pictures" in p for p in self.problems("abcdeabcde")))
+
+
+class ClassicRender(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg is not installed")
+    def test_render_reaches_the_final_mix(self):
+        """Daily runs 184-189: NameError 'starts' at the twist sting, after every clip was already rendered."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            rows = []
+            for i, colour in enumerate(("red", "green", "blue")):
+                p = d / f"scene_{i:02d}a.png"
+                subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={colour}:s=270x480",
+                                "-frames:v", "1", str(p)], check=True)
+                rows.append([p])
+            wav = d / "narration.wav"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=f=220:d=3", str(wav)], check=True)
+            ass = d / "captions.ass"
+            ass.write_text("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
+                           "[V4+ Styles]\nFormat: Name, Fontname, Fontsize\nStyle: Default,Arial,60\n\n"
+                           "[Events]\nFormat: Start, End, Style, Text\n"
+                           "Dialogue: 0:00:00.00,0:00:01.00,Default,test\n")
+            narration = {"path": wav, "duration": 3.0, "words": [], "scene_times": [(0, 1), (1, 2), (2, 3)]}
+            story = {"scenes": [{"narration": "a", "sfx": "none"} for _ in rows], "visual_mode": "classic"}
+            with mock.patch.object(render, "tail_for", return_value=0.5), \
+                 mock.patch.object(render.effects, "depth_map", return_value=None), \
+                 mock.patch.object(render, "_pick_file", return_value=wav):
+                out = render.render(story, rows, narration, ass, d)
+            self.assertGreater(out.stat().st_size, 0)
 
 
 if __name__ == "__main__":

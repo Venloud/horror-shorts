@@ -498,6 +498,7 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     mix = ["[narr]"]
     idx = 2
     if sting:
+        starts = [0.0] + [st for st, _ in narration["scene_times"][1:]]
         twist = int(story.get("twist_scene", len(starts) - 2))
         at_ms = int(max(0.0, starts[min(twist, len(starts) - 1)] - 0.15) * 1000)
         ins += ["-i", str(sting)]
