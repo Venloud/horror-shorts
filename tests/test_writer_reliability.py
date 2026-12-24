@@ -204,6 +204,40 @@ class StoryBank(unittest.TestCase):
         (d / "status.json").write_text(json.dumps({"status": "requeued"}), encoding="utf-8")
         self.assertEqual(self.sb._why_unusable(s, [{"story_id": s["story_id"]}]), "already made")
 
+    def test_owner_inbox_script_goes_before_the_bank_and_falls_back_to_it(self):
+        """2026-12-24: the bank was read first, so finished owner scripts in inbox/ were never reached."""
+        import sources
+        key = "inbox/btk.txt"
+        item = {"key": key, "kind": "script", "true": True}
+        made = {"title": "BTK", "mode": "inbox-script", "source": key, "scenes": []}
+        with mock.patch.object(sources, "next_inbox", return_value=item), \
+             mock.patch("story._final_problem", return_value=""):
+            with mock.patch("story.write_story", return_value=made):
+                self.assertIs(self.sb.inbox_script([], set()), made)
+            with mock.patch("story.write_story", side_effect=RuntimeError("Gemini busy")):
+                self.assertIsNone(self.sb.inbox_script([], set()))
+            with mock.patch("story.write_story", return_value={"title": "Other", "source": None}):
+                self.assertIsNone(self.sb.inbox_script([], set()))
+            b = self.bank("BTK", 1)
+            b.update(mode="inbox-script", source=key)
+            (self.sb.BANK / f"{b['story_id']}.json").write_text(json.dumps(b), encoding="utf-8")
+            with mock.patch("story.write_story") as ws:  # already planned by fill(): never made twice
+                self.assertEqual(self.sb.inbox_script([], set())["title"], "BTK")
+                ws.assert_not_called()
+            self.assertEqual(self.sb._why_unusable(b, [{"source": key}]), "already made")
+        with mock.patch.object(sources, "next_inbox", return_value=None):
+            self.assertIsNone(self.sb.inbox_script([], set()))
+
+    def test_parked_inbox_script_is_not_picked_again(self):
+        import sources
+        d = self.ck.FAILED / "abc"
+        d.mkdir(parents=True)
+        (d / "story.json").write_text(json.dumps({"source": "inbox/btk.txt"}), encoding="utf-8")
+        (d / "status.json").write_text(json.dumps({"status": "parked"}), encoding="utf-8")
+        with mock.patch.object(sources, "next_inbox", return_value=None) as ni:
+            self.sb.inbox_script([], set())
+        self.assertIn({"source": "inbox/btk.txt"}, ni.call_args.args[0])
+
     def test_fill_banks_one_strong_story_and_prunes_used_ones(self):
         used = self.bank("Used One", 80)
         written = {"title": "New Legend", "mode": "lore", "model": "nvidia:z-ai/glm-5.3-flash", "scenes": []}
@@ -283,6 +317,7 @@ class StoryBank(unittest.TestCase):
         banked = {"title": "The Night Woman of the Village", "story_id": "42884941a51e"}
         bank = types.ModuleType("story_bank")
         bank.take = lambda history, ids: banked
+        bank.inbox_script = lambda history, ids: None
         logs = []
         env = {"select_approved_story": lambda h, c: None, "history": [], "CONFIG": {}, "testing": False,
                "buffer": types.SimpleNamespace(story_ids=lambda: []), "log": logs.append,
