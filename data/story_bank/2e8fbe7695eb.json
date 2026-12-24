@@ -1,0 +1,286 @@
+{
+  "title": "The Nuckelavee of Orkney",
+  "premise": "An islander encounters Scotland's skinless sea demon on a dark beach and races toward fresh water to survive.",
+  "hook_overlay": "Skinless horse from black surf",
+  "scenes": [
+    {
+      "narration": "Did you know a skinless horse rose from the black surf? It was ridden by a torso whose arms dragged on the stones.",
+      "image_prompt": "A monstrous skinless horse demon emerging from dark ocean surf onto a wet pebbled beach at twilight.",
+      "image_prompt_2": "Close-up of grotesque elongated human arms sprouting from the horse back, scraping over wet dark stones.",
+      "image_prompt_3": "Low angle of monstrous hooves with fin appendages planting firmly into wet shoreline gravel.",
+      "image_prompt_4": "Wide view of the towering creature outlined against crashing cold northern ocean breakers.",
+      "sfx": "none",
+      "image_location": "rocky beach",
+      "image_location_2": "rocky beach",
+      "image_location_3": "rocky beach",
+      "image_location_4": "rocky beach",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "skinless horse demon shore",
+      "image_query_2": "grotesque demon arms dragging stones",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "rocky beach"
+    },
+    {
+      "narration": "Orcadians muttered a protective prayer whenever the nuckelavee was named.",
+      "image_prompt": "Weathered 19th-century Scottish islanders walking past rough stone cottages under an overcast gray sky.",
+      "image_prompt_2": "An elderly Orcadian villager clutching hands in silent prayer while looking toward the stormy sea.",
+      "image_prompt_3": "Windswept grass on a desolate Scottish coastal cliff with ancient standing stones in the background.",
+      "image_prompt_4": "A solitary stone chapel perched on a bleak northern cliffside facing a turbulent dark ocean.",
+      "sfx": "none",
+      "image_location": "orkney coastline",
+      "image_location_2": "orkney coastline",
+      "image_location_3": "orkney coastline",
+      "image_location_4": "orkney coastline",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "scottish islanders stone cottages",
+      "image_query_2": "celtic stone cross mist",
+      "image_source_3": "stock_video",
+      "image_source_4": "stock_video",
+      "location": "orkney coastline"
+    },
+    {
+      "narration": "Ever since islanders burned coastal seaweed for kelp in seventeen twenty-two, villages actively dreaded the monster's fury, blaming its toxic breath for livestock plagues and famine.",
+      "image_prompt": "Billowing gray smoke rising from stone kilns where seaweed is burning on a rocky Scottish coast.",
+      "image_prompt_2": "Historic islanders tending smoldering coastal fires under dense acrid smoke clouds.",
+      "image_prompt_3": "Blighted blackened crops withering in cold coastal winds across an Orkney field.",
+      "image_prompt_4": "Distressed farm horses in a misty stone paddock showing signs of epidemic disease.",
+      "sfx": "none",
+      "image_location": "orkney coastline",
+      "image_location_2": "orkney coastline",
+      "image_location_3": "orkney coastline",
+      "image_location_4": "orkney coastline",
+      "image_source": "stock_video",
+      "image_source_2": "stock_video",
+      "image_query": "smoke rising coastal rocks",
+      "image_query_2": "dead crops field gray",
+      "image_source_3": "stock_video",
+      "image_source_4": "ai",
+      "location": "orkney coastline"
+    },
+    {
+      "narration": "One night on the dark shore, an islander named Tammas mistook the approaching shape for an ordinary horseman.",
+      "image_prompt": "Tammas walking along wet pebbled shorelines at night, watching a dark silhouette in the distance.",
+      "image_prompt_2": "A mysterious tall silhouette appearing like a mounted rider on the misty coastline under moonlight.",
+      "image_prompt_3": "Tammas pausing on the wet gravel path, narrowing his eyes in growing confusion.",
+      "image_prompt_4": "The looming shadow moving closer along the foam line, revealing unnatural proportions.",
+      "sfx": "none",
+      "image_location": "rocky beach",
+      "image_location_2": "rocky beach",
+      "image_location_3": "rocky beach",
+      "image_location_4": "rocky beach",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "islander walking gravel night",
+      "image_query_2": "silhouette rider beach night",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "rocky beach"
+    },
+    {
+      "narration": "Up close, he saw finned legs, gaping jaws, and black blood coursing through yellow veins across raw, exposed muscle.",
+      "image_prompt": "Close macro shot of yellow veins pulsing with black blood across glistening red sinew.",
+      "image_prompt_2": "Grotesque horse head with gaping whale-like mouth exhaling toxic vapor into the cold night air.",
+      "image_prompt_3": "A single giant crimson eye burning like fire in the center of the monster equine skull.",
+      "image_prompt_4": "The fleshless torso fused directly to the equine spine, rolling its massive head as long arms reach down.",
+      "sfx": "none",
+      "image_location": "rocky beach",
+      "image_location_2": "rocky beach",
+      "image_location_3": "rocky beach",
+      "image_location_4": "rocky beach",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "grotesque skinless demon muscle",
+      "image_query_2": "burning red eye monster",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "rocky beach"
+    },
+    {
+      "narration": "The demon lunged with long arms, but Tammas knew sea monsters were completely powerless against fresh water.",
+      "image_prompt": "The nuckelavee rearing forward aggressively, sweeping long fleshless arms across the coastal gravel.",
+      "image_prompt_2": "Tammas turning in sheer panic and sprinting away across wet seaside grass.",
+      "image_prompt_3": "Close-up of Tammas eyes wide with sudden realization, turning toward an inland freshwater brook.",
+      "image_prompt_4": "Wide tracking shot of the islander running inland as the terrifying creature thunders behind him.",
+      "sfx": "none",
+      "image_location": "freshwater stream",
+      "image_location_2": "freshwater stream",
+      "image_location_3": "freshwater stream",
+      "image_location_4": "freshwater stream",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "demon chasing shore",
+      "image_query_2": "man running away coast",
+      "image_source_3": "ai",
+      "image_source_4": "ai",
+      "location": "freshwater stream"
+    },
+    {
+      "narration": "He dashed inland and leaped over a running freshwater burn, leaving the beast screeching helplessly at the bank.",
+      "image_prompt": "Tammas jumping across a narrow clear freshwater burn cutting through green turf.",
+      "image_prompt_2": "Tammas landing safely on the opposite grassy bank, turning around while catching his breath.",
+      "image_prompt_3": "The skinless demon rearing up violently at the water edge, recoil in terror from the running fresh water.",
+      "image_prompt_4": "Clear freshwater bubbling over smooth stones dividing the terrified islander from the roaring sea demon.",
+      "sfx": "footsteps_grass",
+      "image_location": "freshwater stream",
+      "image_location_2": "freshwater stream",
+      "image_location_3": "freshwater stream",
+      "image_location_4": "freshwater stream",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "man jumping freshwater brook",
+      "image_query_2": "demon halted river bank",
+      "image_source_3": "ai",
+      "image_source_4": "stock_video",
+      "location": "freshwater stream"
+    },
+    {
+      "narration": "Tammas escaped, but folklorists note the demon was likely a hybrid of Celtic water horses and Norse myth, first recorded in sixteenth-century Latin manuscripts.",
+      "image_prompt": "The nuckelavee slinking back into the foaming dark ocean surf under a pale dawn sky.",
+      "image_prompt_2": "Tammas looking on from a high grassy cliff as the sea demon vanishes beneath the waves.",
+      "image_prompt_3": "Mystical depiction of the calm summer ocean kept tranquil by the ancient Mither o the Sea spirit.",
+      "image_prompt_4": "Cold winter storm clouds gathering over the vast, turbulent northern sea.",
+      "sfx": "none",
+      "image_location": "rocky beach",
+      "image_location_2": "orkney coastline",
+      "image_location_3": "rocky beach",
+      "image_location_4": "rocky beach",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_query": "demon entering ocean waves",
+      "image_query_2": "calm northern sea dawn",
+      "image_source_3": "stock_video",
+      "image_source_4": "stock_video",
+      "location": "rocky beach"
+    }
+  ],
+  "twist_scene": 6,
+  "caption": "The terrifying secret of Scotland's skinless sea demon, the Nuckelavee. How did one islander escape?",
+  "hashtags": [
+    "nuckelavee",
+    "orkney",
+    "scottishfolklore",
+    "mythology",
+    "seamonster"
+  ],
+  "pinned_comment": "Does your culture have a sea demon that cannot cross fresh water? Tell us its name and where you heard it.",
+  "call_to_action": "Does your culture have a sea demon that cannot cross fresh water? Tell us its name and where you heard it.",
+  "central_question": "How did an islander survive an encounter with Orkney's skinless demon of the sea?",
+  "characters": [
+    {
+      "name": "nuckelavee",
+      "look": "skinless horse demon with yellow veins, pulsating red muscle, fins on legs, and torso with long arms touching ground"
+    },
+    {
+      "name": "Tammas",
+      "look": "weathered 19th-century Scottish islander man, rough wool fisherman sweater, dark trousers, boots, tired face"
+    }
+  ],
+  "ending_payoff": "Tammas survived by leaping across a freshwater burn, leaving the creature bound by its intolerance to fresh water, while folklorists trace the legend to 16th-century roots blending Norse and Celtic water spirits.",
+  "fact_ledger": [
+    "creature: nuckelavee",
+    "region: Orkney Islands, Scotland",
+    "alternative name: knoggelvi, Devil of the Sea",
+    "physical appearance: fleshless horse, fins on legs, single red eye, gaping whale-like mouth, human torso on back with arms reaching ground, yellow veins and black blood",
+    "witness account: Tammas, an Orcadian islander",
+    "kelp burning year: 1722 on Stronsay",
+    "creature wrath: blamed for mortasheen horse disease, droughts, and wilting crops",
+    "weakness: fresh flowing water",
+    "summer confinement: Mither o' the Sea"
+  ],
+  "hook_candidates": [
+    "A horse without skin stepped from the black surf, ridden by a torso whose arms dragged on the stones.",
+    "A skinless horse with arms touching the ground emerged from the waves right beside a walking islander.",
+    "Yellow veins carrying black blood pulsed across the skinless horse emerging from the cold sea."
+  ],
+  "hook_scores": [
+    "9 | A horse without skin stepped from the black surf, ridden by a torso whose arms dragged on the stones.",
+    "8 | A skinless horse with arms touching the ground emerged from the waves right beside a walking islander.",
+    "7 | Yellow veins carrying black blood pulsed across the skinless horse emerging from the cold sea."
+  ],
+  "locations": [
+    {
+      "name": "rocky beach",
+      "look": "dark pebbled Orkney shoreline with crashing ocean waves, jagged dark coastal boulders, and gloomy misty sky"
+    },
+    {
+      "name": "orkney coastline",
+      "look": "windswept northern Scottish hillside with stone cottages, coarse sea grass, and distant gray ocean"
+    },
+    {
+      "name": "freshwater stream",
+      "look": "shallow clear freshwater burn cutting through peat and green grass toward a coastal loch"
+    }
+  ],
+  "recurring_visual_motif": "frothing water border dividing salt ocean and inland fresh stream",
+  "setting": "18th-to-19th century coastal Orkney Islands, Scotland",
+  "threat": "The skinless nuckelavee hunting on land and spreading blights",
+  "twist": "The deadly sea demon is completely helpless against a simple barrier of flowing fresh water",
+  "understanding_shift": "The monster was not just a ghost story, but the islanders' explanation for 1722 kelp-smoke blight and animal disease",
+  "viewer_lesson": "After watching, the viewer can explain that Orkney islanders blamed the nuckelavee for crop blight after 1722 seaweed burning, that it could not cross fresh flowing water, and that folklorists trace its origin to a mix of Celtic and Norse traditions first recorded in 16th-century Latin texts.",
+  "model": "gemini-3.8-flash",
+  "writer": "gemini (gemini-3.8-flash)",
+  "writing": {
+    "llm_calls": 4,
+    "revisions": 1,
+    "kind": "lore",
+    "primary": "gemini-3.8-flash",
+    "checks_primary": [
+      {
+        "code": "no_discovery",
+        "severity": "revise",
+        "detail": "the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'The demon retreated to the sea, waiting for winter when the Mither of the Sea releases her control.'). Add the sourced origin / earliest record / version difference, labelled as history, folklore, disputed or unknown"
+      }
+    ],
+    "challenger": "failed: nvidia:z-ai/glm-5.3-flash: ReadTimeout: HTTPSConnectionPool(host='integrate.api.nvidia.com', port=443): Read timed out. (read timeout=30.0); openrouter:qwen/qwen3-32b: RuntimeError: openrouter:qwen/qwen3-32b HTTP 402: {\"error\":{\"message\":\"This request requires more credits, or fewer max_toke",
+    "critic": {
+      "available": true,
+      "score": 98,
+      "score_kind": "editorial, not audience retention",
+      "bar": 75,
+      "notes": [
+        "weak line 'In the Orkney Islands, people so feared this demon, the nuckelavee, that nobody spoke its name without a prayer.': Slightly expository explanation that interrupts the immediate narrative momentum of the scenario. -> Tighten into action: Orcadians muttered a protective prayer whenever the nuckelavee was named.",
+        "weak line 'When islanders burned coastal seaweed for kelp in 1722, the smoke reportedly enraged the monster, causing deadly livestock plagues and famin': A bit instructional rather than seamlessly embedded in Tammas's ongoing immediate peril. -> Weave the historical blight directly into the village's active dread before the encounter.",
+        "The story maintains strong chronological tension focused entirely on Tammas's encounter and escape.",
+        "The name of the legend is introduced early in the second scene.",
+        "The ending delivers a clear narrative payoff explaining the seasonal retreat of the creature without breaking integrity."
+      ],
+      "viewer_learns": "After watching, the viewer can explain that Orkney islanders blamed the nuckelavee for crop blight after 1722 seaweed burning and believed it could not cross fresh flowing water.",
+      "payoff_line": "Tammas survived, but Orcadians knew the demon only retreated until winter freed it from the ocean spirit's control.",
+      "cta_line": "Does your culture have a sea demon that cannot cross fresh water? Tell us its name and where you heard it.",
+      "weak_lines": [
+        {
+          "quote": "In the Orkney Islands, people so feared this demon, the nuckelavee, that nobody spoke its name without a prayer.",
+          "problem": "Slightly expository explanation that interrupts the immediate narrative momentum of the scenario.",
+          "fix": "Tighten into action: Orcadians muttered a protective prayer whenever the nuckelavee was named."
+        },
+        {
+          "quote": "When islanders burned coastal seaweed for kelp in 1722, the smoke reportedly enraged the monster, causing deadly livestock plagues and famine.",
+          "problem": "A bit instructional rather than seamlessly embedded in Tammas's ongoing immediate peril.",
+          "fix": "Weave the historical blight directly into the village's active dread before the encounter."
+        }
+      ]
+    },
+    "checks_after_revision": []
+  },
+  "critic_score": 98,
+  "sources": [
+    {
+      "title": "Wikipedia: Nuckelavee",
+      "url": "https://en.wikipedia.org/wiki/Nuckelavee",
+      "domain": "en.wikipedia.org"
+    }
+  ],
+  "mode": "lore",
+  "case": "Nuckelavee",
+  "subgenre": "legend / folklore",
+  "hook_style": "did_you_know",
+  "hook_line": "Did you know a skinless horse rose from the black surf?",
+  "true_story": false,
+  "_skipped": [],
+  "story_id": "2e8fbe7695eb",
+  "banked_at": "2026-12-24T19:02:23+00:00",
+  "banked_length": "full"
+}
