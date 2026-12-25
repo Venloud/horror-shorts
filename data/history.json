@@ -7176,5 +7176,94 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-25_0700",
+    "story_id": "2e8fbe7695eb",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Nuckelavee of Orkney",
+    "premise": "An islander encounters Scotland's skinless sea demon on a dark beach and races toward fresh water to survive.",
+    "subgenre": "legend / folklore",
+    "mode": "lore",
+    "true_story": false,
+    "case": "Nuckelavee",
+    "source": null,
+    "prompt_file": null,
+    "setting": "18th-to-19th century coastal Orkney Islands, Scotland",
+    "threat": "The skinless nuckelavee hunting on land and spreading blights",
+    "twist": "The deadly sea demon is completely helpless against a simple barrier of flowing fresh water",
+    "score": null,
+    "seconds": 54.1,
+    "hook_style": "did_you_know",
+    "length_variant": "full",
+    "video_seconds": 57.5,
+    "voice_speed": 1.1,
+    "narrator_voice": "am_adam",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [
+      "pexels:41333752",
+      "pexels:34364042",
+      "pexels:34722111",
+      "pexels:40346100",
+      "pexels:37832700"
+    ],
+    "visual_mode": "classic",
+    "render_style": "classic",
+    "set_builder": "4 sets",
+    "cast_builder": "4 cast",
+    "story_shape": null,
+    "research_sources": [
+      "en.wikipedia.org"
+    ],
+    "visual_sources": {
+      "reused": 0,
+      "archive_stock": 5,
+      "ai": 11
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": 98,
+    "visuals": {
+      "distinct": 13,
+      "longest_s": 10.1,
+      "longest_share": 0.176,
+      "longest_name": "scene_02b.png"
+    },
+    "yt_title": "The Skinless Horse Of Orkney... The Nuckelavee of Scotland #shorts",
+    "hashtags": [
+      "nuckelavee",
+      "scotland",
+      "folklore",
+      "legends"
+    ],
+    "yt_tags": [
+      "the nuckelavee",
+      "nuckelavee legend",
+      "orkney folklore",
+      "scottish mythology",
+      "skinless horse demon",
+      "orkney islands monster",
+      "celtic water horse",
+      "scottish legends",
+      "nuckelavee myth",
+      "scotland folklore",
+      "sea demon legend",
+      "orkney history",
+      "nuckelavee",
+      "scary legend",
+      "folklore"
+    ],
+    "opening": "Did you know a skinless horse rose from the black surf?",
+    "music_file": "km_oppressive_gloom.mp3",
+    "buffered": "2026-12-25_0700",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
