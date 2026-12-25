@@ -502,10 +502,10 @@
       "title": "Dark Silhouette Flickers... Shadow People #shorts"
     },
     "2026-12-25_0700": {
-      "status": "attempt_started",
-      "title": "The Skinless Horse Of Orkney... The Nuckelavee of Scotland #shorts",
-      "source_url": "https://github.com/Venloud/horror-shorts/releases/download/youtube-pending/2026-12-25_0700.mp4",
-      "channel_id": "6ad2d7d2778b240e2f331d8e"
+      "status": "queued",
+      "buffer_post_id": "6b2e18811444d0e1aa3181ec",
+      "due_at": "2026-12-25T22:01:00.000Z",
+      "title": "The Skinless Horse Of Orkney... The Nuckelavee of Scotland #shorts"
     }
   },
   "tiktok_queued": {
