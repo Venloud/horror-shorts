@@ -208,7 +208,8 @@ def main() -> int:
                 log(f"Owner-approved trilogy {story.get('series_id')} episode {story.get('series_episode')} selected")
             elif not testing:  # written ahead by strong writers only (story_bank.yml); a banked story has no
                 import story_bank  # series_id (KeyError crashed both daily runs on 2026-11-25)
-                story = story_bank.take(history, buffer.story_ids())
+                ids = buffer.story_ids()
+                story = story_bank.inbox_script(history, ids) or story_bank.take(history, ids)
             if story is None:
                 story = write_story(history)
             manifest.stage("story", "complete", writer=story.get("writer") or story.get("model"))

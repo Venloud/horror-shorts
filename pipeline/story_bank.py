@@ -49,6 +49,8 @@ def _why_unusable(story: dict, history: list[dict], buffered: set | None = None)
     used = {h.get("story_id") for h in history} | {(h.get("title"), h.get("mode")) for h in history}
     if sid in used or (story.get("title"), story.get("mode")) in used:
         return "already made"
+    if story.get("mode") == "inbox-script" and story.get("source") in {h.get("source") for h in history}:
+        return "already made"
     if sid in (buffered or set()):
         return "already buffered"
     # status "requeued" = put back by hand after a bot bug; a new park() sets it to "parked" again
@@ -73,6 +75,45 @@ def _rank(item: tuple) -> tuple:
     except (TypeError, ValueError):
         score = 0.0
     return (-score, story.get("banked_at") or "")  # best critic score first, then the oldest
+
+
+def _parked_sources() -> list[dict]:
+    """Sources of stories parked after 3 failed runs, as history-like entries: the inbox must not hand them out again."""
+    import checkpoint
+    out = []
+    for f in checkpoint.FAILED.glob("*/story.json") if checkpoint.FAILED.exists() else []:
+        try:
+            src = json.loads(f.read_text(encoding="utf-8")).get("source")
+        except (OSError, ValueError):
+            continue
+        if src and checkpoint._status(f.parent.name) == "parked":
+            out.append({"source": src})
+    return out
+
+
+def inbox_script(history: list[dict], buffered: set | None = None) -> dict | None:
+    """The owner's finished inbox script (SCRIPT files), made before any banked story (owner 2026-12-24), or None.
+    Any problem returns None, so the daily run still gets a banked story."""
+    import sources
+    from story import _final_problem, write_story
+    try:
+        used = history + _parked_sources()
+        item = sources.next_inbox(used)
+        if not item or item.get("kind") != "script":
+            return None
+        for _, banked in _load_all():  # fill() may have planned this script already: use that copy, never make both
+            if banked.get("source") == item["key"] and not (_why_unusable(banked, history, buffered)
+                                                              or _final_problem(banked, history)):
+                return {**copy.deepcopy(banked), "from_story_bank": True}
+        story = write_story(used)
+    except Exception as e:  # noqa: BLE001
+        log(f"Inbox script not made this time ({type(e).__name__}: {str(e)[:200]}): trying the story bank")
+        return None
+    if story.get("source") != item["key"]:  # planning failed and another story was written: the bank's are better
+        log(f"Inbox script {item['key']} not made this time: trying the story bank")
+        return None
+    log(f"Inbox script {item['key']} goes before the story bank")
+    return story
 
 
 def take(history: list[dict], buffered: set | None = None) -> dict | None:
