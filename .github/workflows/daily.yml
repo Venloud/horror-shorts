@@ -1,7 +1,6 @@
 name: Daily horror video
 
-# Twice a day: publish the next buffered video. Generate when the buffer is empty, or resume an unfinished checkpoint.
-# YouTube delivery is via Buffer.com; Google upload credentials are not used.
+# Only the read-only release audit runs on schedule.
 on:
   schedule:
     - cron: "40 15 * * *"
@@ -18,7 +17,18 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python tools/check_native_schedule.py
   daily:
+    # Native Studio releases only. Restore legacy generation/delivery by reviewed code change.
+    if: ${{ false }}
 
     runs-on: ubuntu-latest
     timeout-minutes: 90

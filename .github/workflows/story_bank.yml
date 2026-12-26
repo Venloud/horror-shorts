@@ -4,8 +4,7 @@ name: Story bank (write stories ahead)
 # (strong Gemini, NVIDIA, OpenRouter, ModelScope, Groq; never the lite model). daily.yml takes the best banked story
 # before writing one on the spot. This job only writes data/story_bank/; it never renders, posts or touches Buffer.
 on:
-  schedule:
-    - cron: "20 */3 * * *"
+  # Legacy schedule removed during native-only operation.
   workflow_dispatch:
 
 permissions:
@@ -18,6 +17,8 @@ concurrency:
 
 jobs:
   bank:
+    # Native Studio releases only. Restore legacy generation/delivery by reviewed code change.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

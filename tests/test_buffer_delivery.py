@@ -180,7 +180,8 @@ class BufferDeliveryTests(unittest.TestCase):
         self.assertIn("--stamp-file .posted --production-only", daily)
         self.assertIn("tools/auto_buffer_backfill.py", daily)
         worker = (ROOT / ".github/workflows" / "buffer_backfill_auto.yml").read_text()
-        self.assertIn("*/15 * * * *", worker)
+        self.assertNotIn("schedule:", worker)
+        self.assertIn("if: ${{ false }}", worker)
         self.assertIn("group: night-files", worker)
 
 

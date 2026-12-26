@@ -1,8 +1,7 @@
 name: Automated Buffer TikTok and YouTube queue recovery
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # Legacy schedule removed during native-only operation.
   workflow_dispatch:
 
 permissions:
@@ -14,6 +13,8 @@ concurrency:
 
 jobs:
   queue_one:
+    # Native Studio releases only. Restore legacy generation/delivery by reviewed code change.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:

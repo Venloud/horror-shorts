@@ -8,5 +8,38 @@
  "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'",
  "requeued_at": "2026-12-24T19:30:00+00:00",
  "previous_status": "requeued",
- "release_policy": "Held for internal review. No automatic generation, retries or delivery on either platform."
+ "release_policy": "Native Night Files Studio only. TikTok held. No automated retries, rendering or posting.",
+ "reviewed_video_sha256": "662255f49ee73e096536df1f0b65425563adc946117958486acccb3489cce83d",
+ "native_youtube": {
+  "status": "scheduled",
+  "channel_id": "UCPHMotYsILGH2WtaTWV1AdA",
+  "video_id": "57qu6hwpwkA",
+  "url": "https://youtube.com/shorts/57qu6hwpwkA",
+  "title": "The Empty Chair That Charged | Bell Witch Folklore #shorts",
+  "scheduled_at": "2026-12-29T18:30:00-05:00",
+  "scheduled_utc": "2026-12-29T23:30:00Z",
+  "confirmation": "Nina via YouTube Studio",
+  "ai_illustrations_disclosed": true,
+  "made_for_kids": false,
+  "paid_promotion": false,
+  "copyright_check": "no issues"
+ },
+ "approved_images_sha256": {
+  "scene_00a.png": "68669e7feb476331c63041fb2507153117aa84725aeb76534f4b5a699d1b2b6f",
+  "scene_00b.png": "e7348f3bb64ef7bee3da08646cc1efd48be23d8ce2fffd79173c70f189696f99",
+  "scene_01a.png": "87b085a0f4f06ffd161b9af4f0deae4cdc56489e7e0ce73d167bba6a822f8aea",
+  "scene_01b.png": "ccc30b0f39bde1999639734b768c4144dd42bb4ff481368fbd4f1a8d915e25ba",
+  "scene_02a.png": "0ce7f6dbf638b09a40ba74307ebd69ddffee5a787e492e6202cdec917d5883b5",
+  "scene_02b.png": "ff1c86b346d7b84face3665f7787dab79e516d1118288c11de47fd1bee0ad568",
+  "scene_03a.png": "02ad27c87a3f8ee60dd03880fc4b5f6acd7e1229fadd14866f5b7508fbe9140b",
+  "scene_03b.png": "853e1ec5499ec5dc40b3b872b2806b60771b186da30cb69ff5b90d969bb13c44",
+  "scene_04a.png": "068a0da975a2233065a0c1d4d21511c5c3d51d44e4b89df8cea64e3a8c993c5c",
+  "scene_04b.png": "9cf436c180c670c78cb7c089d14a57ae883494a9cdf71f337539e119540a8497",
+  "scene_05a.png": "f26591f1bf013c290b5256b554933ae1bb1343cc49f5b88c82ddb1a3c6c808a6",
+  "scene_05b.png": "3d82cd783a56b71342a24a02eed16caf99d92786570accf1af62b032f6d7f44f",
+  "scene_06a.png": "6d5a0227ee4bd206c10eb2beae3c440e07c7218ca9daf243c72ed9b6c3dfe58d",
+  "scene_06b.png": "608fd70e6fc0908341511ce622fafb87cdccb69a08021e7f9fc10bb782858266",
+  "scene_07a.png": "140f665f44fbc8a8b1e97e82cb6570542297ecbcaf61dffe0757b4b613314c44",
+  "scene_07b.png": "da7b384682a5ac8e6c6cc9fadcdb043ac6661ea53dbe96243f4bac547e7b25ad"
+ }
 }
