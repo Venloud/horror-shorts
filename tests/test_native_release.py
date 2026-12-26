@@ -12,7 +12,7 @@ import auto_buffer_backfill as backfill
 import buffer_recovery
 import checkpoint
 import native_release
-import repeat_guard
+import common
 import story_bank
 
 
@@ -46,7 +46,7 @@ class NativeOnly(unittest.TestCase):
             self.assertTrue(saved.exists())
 
     def test_topic_aliases_and_unrelated_story(self):
-        self.assertTrue(repeat_guard.repeat_of("The Wendigo Legend", history=[]))
+        self.assertEqual(common.blocked_topic("The Wendigo Legend"), "native-only release")
         self.assertTrue(native_release.reserved({"yt_title": "Wiindigoo"}))
         self.assertFalse(native_release.reserved({"case": "Bobby Dunbar"}))
 

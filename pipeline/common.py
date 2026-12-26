@@ -89,6 +89,9 @@ def blocked_topic(*texts) -> str:
     """The config "blocked_topics" entry (case-insensitive) found in any of the texts, else "". Temporary hard stop
     for a topic that keeps repeating (Oct 5: Lizzie Borden posted 4 times while history.json was frozen)."""
     hay = " ".join(str(t or "") for t in texts).lower()
+    from native_release import reserved
+    if reserved({"title": hay}):
+        return "native-only release"
     for t in CONFIG.get("blocked_topics", []):
         if t and t.lower() in hay:
             return t
