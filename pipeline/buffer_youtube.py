@@ -99,6 +99,8 @@ def main():
                      timeout=40)
     r.raise_for_status()
     meta = r.json()
+    from native_release import require_automatic
+    require_automatic(meta)
     video_url = asset["browser_download_url"]
     u = urllib.parse.urlparse(video_url)
     if u.scheme != "https" or u.hostname not in ("github.com", "release-assets.githubusercontent.com"):

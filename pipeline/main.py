@@ -169,6 +169,7 @@ def main() -> int:
             if retry_id:
                 checkpoint.retry(retry_id)
             resumed = checkpoint.resume(history, buffer.story_ids())
+        from native_release import require_automatic
         import explainer
         log(f"fresh_images: {'ON' if explainer.fresh_images() else 'OFF'} (buffer_fill.yml checkbox -> FRESH_IMAGES)")
         import owner_images
@@ -215,10 +216,12 @@ def main() -> int:
                 story = story_bank.inbox_script(history, ids) or story_bank.take(history, ids)
             if story is None:
                 story = write_story(history)
+            require_automatic(story)
             manifest.stage("story", "complete", writer=story.get("writer") or story.get("model"))
             if not testing:
                 checkpoint.start(story)
         img_dir = workdir / "images" if testing else checkpoint.IMAGES
+        require_automatic(story)
         owned = owner_images.place(story, img_dir)
         supplied = owner_images.complete_rows(story, img_dir) if owned else None
         if supplied:
@@ -531,6 +534,7 @@ def main() -> int:
         if os.environ.get("RENDER_STYLE", "").lower() == "explainer" and story.get("render_style") != "explainer":
             raise RuntimeError("Refusing to buffer a video that did not use the required explainer style")
         stage = "buffer"
+        require_automatic(story)
         buffer.add(stamp, video, meta)
         manifest.artifact(meta, "caption")
         manifest.artifact(workdir / "story.json", "story")

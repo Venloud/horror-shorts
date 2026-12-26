@@ -44,6 +44,9 @@ def _lite(story: dict) -> bool:
 
 def _why_unusable(story: dict, history: list[dict], buffered: set | None = None) -> str | None:
     """Why a banked story can't be made (already used, parked, too old, lite-written), or None."""
+    from native_release import reserved
+    if reserved(story):
+        return "native-only release"
     import checkpoint
     sid = story.get("story_id") or checkpoint.story_id(story)
     used = {h.get("story_id") for h in history} | {(h.get("title"), h.get("mode")) for h in history}
@@ -140,6 +143,8 @@ def prune(history: list[dict]) -> int:
     removed = 0
     for f, story in _load_all():
         why = _why_unusable(story, history)
+        if why == "native-only release":
+            continue  # preserve the reviewed script without consuming it
         if why:
             log(f"Story bank: removing '{story.get('title')}' ({why})")
             f.unlink()
@@ -169,6 +174,9 @@ def fill() -> int:
     except Exception as e:  # noqa: BLE001
         log(f"Story bank: nothing banked this time ({type(e).__name__}: {str(e)[:300]})")
         return 0
+    from native_release import reserved
+    if reserved(story):
+        return 0
     if _lite(story):
         log(f"Story bank: '{story.get('title')}' came from {story.get('model')}: not banked")
         return 0
@@ -190,6 +198,8 @@ def fill() -> int:
     if explainer.style_for(story) == "explainer" and not story.get("explainer_adapted"):
         story = explainer.adapt(story)  # the second LLM pass also happens now, while a strong writer answers
     story["story_id"] = story.get("story_id") or checkpoint.story_id(story)
+    if reserved(story):
+        return 0
     story["banked_at"] = _now().isoformat(timespec="seconds")
     story["banked_length"] = length
     BANK.mkdir(parents=True, exist_ok=True)

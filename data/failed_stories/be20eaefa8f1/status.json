@@ -1,10 +1,13 @@
 {
  "story_id": "be20eaefa8f1",
  "title": "The Wendigo Legend",
- "status": "requeued",
+ "status": "native_reserved",
  "reason": "3 failed attempts",
  "at": "2026-12-16T12:09:29+00:00",
  "last_stage": "narration",
  "last_error": "NameError: name 'starts' is not defined",
- "requeued_at": "2026-12-24T19:30:00+00:00"
+ "requeued_at": "2026-12-24T19:30:00+00:00",
+ "previous_status": "requeued",
+ "release_policy": "Manual Night Files Studio only. TikTok held. No automated retries, rendering or posting.",
+ "reviewed_video_sha256": "dad114b4d20921f4467d38546f1a7e4d1de4cd09401709f8f10bc6e246dff004"
 }

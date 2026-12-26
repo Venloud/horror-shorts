@@ -97,6 +97,9 @@ def repeat_of(*texts, history: list[dict], allow=()) -> str:
     or a shared `topic_families` keyword. allow = cluster families (inbox CLUSTER: header) whose own recent videos
     are skipped: an owner-scheduled cluster (NOT_BEFORE spacing) never blocks itself, everything else still is."""
     raw = [str(t or "") for t in texts if t]
+    from native_release import reserved
+    if reserved({"title": " ".join(raw)}):
+        return "native-only release"
     hay = _norm(" ".join(raw))
     if not hay:
         return ""

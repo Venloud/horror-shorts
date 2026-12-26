@@ -1,11 +1,11 @@
 {
   "title": "The Wendigo Legend",
-  "premise": "In the frozen north, starvation transforms a starving person into an insatiable giant whose icy heart can never be satisfied.",
-  "hook_overlay": "A giant body left hungrier than before.",
+  "premise": "An imagined shared meal contrasts with endless hunger in one published Ojibwe account.",
+  "hook_overlay": "LORE | Why is it still starving?",
   "scenes": [
     {
-      "narration": "It ended with a giant body hungrier than before. But it started with devouring a victim.",
-      "image_prompt": "wendigo standing tall among frosted pine trees in a blizzard, gaunt skeleton silhouette, glowing sunken eye sockets, twilight winter atmosphere.",
+      "narration": "Every time this giant eats, it grows. So why is it still starving?",
+      "image_prompt": "Towering narrow humanlike silhouette in a long ash-grey mantle between frosted pines in a blizzard, dusk. Head in shadow.",
       "image_prompt_2": "frost creeping across pine needles in a deep winter forest at twilight.",
       "image_prompt_3": "",
       "image_prompt_4": "",
@@ -15,15 +15,13 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "wendigo winter forest night",
-      "image_query_2": "frost pine needles winter",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     },
     {
-      "narration": "This is the wendigo, a malevolent spirit rooted in Algonquian tradition.",
+      "narration": "There are different tellings of the Wendigo. The Ojibwe People’s Dictionary describes it as a winter monster that eats people.",
       "image_prompt": "the hunter trudging through knee deep snow among snow covered spruce trees at dusk, looking cautiously toward dark woods.",
       "image_prompt_2": "wooden snowshoes resting on deep untouched snow beside an old wooden sled.",
       "image_prompt_3": "",
@@ -34,15 +32,13 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "indigenous hunter winter snow",
-      "image_query_2": "snowshoes deep snow winter",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     },
     {
-      "narration": "During harsh famine, hunters swore an overpowering greed could corrupt the human mind.",
+      "narration": "Imagine a hunter snowed in for the night. There’s one pot of stew left, and two people to feed.",
       "image_prompt": "the hunter crouching inside a cold timber shelter, staring into dying hearth embers with a hollow, fearful expression.",
       "image_prompt_2": "dying orange wood embers smoking inside a rough stone hearth in a dark shelter.",
       "image_prompt_3": "",
@@ -53,15 +49,13 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "hunter cold shelter winter",
-      "image_query_2": "hearth embers glowing dark",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "winter lodge"
     },
     {
-      "narration": "An unnatural chill and the foul stench of decay signaled its approach through the timber.",
+      "narration": "Outside, the wind picks up. Through the trees, something moves against it.",
       "image_prompt": "heavy winter fog and ice crystals sweeping between black pine trunks in a harsh winter gale.",
       "image_prompt_2": "the hunter peering out through the weathered wooden doorway into the freezing blizzard with wide cautious eyes.",
       "image_prompt_3": "",
@@ -71,16 +65,14 @@
       "image_location_2": "winter lodge",
       "image_location_3": "none",
       "image_location_4": "none",
-      "image_source": "stock_video",
+      "image_source": "ai",
       "image_source_2": "ai",
-      "image_query": "blizzard fog pine forest",
-      "image_query_2": "hunter doorway cold cabin",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     },
     {
-      "narration": "The creature retained human speech, calling through the gale to lure victims outside.",
+      "narration": "In Ojibwe storyteller Basil Johnston’s account, the giant feeds on people. Now here’s the cruel part.",
       "image_prompt": "wendigo standing motionless between shadowed spruce trees, leaning forward against cold wind, faint breath vapor drifting into darkness.",
       "image_prompt_2": "snow blowing across dark tree branches under a cloudy night sky.",
       "image_prompt_3": "",
@@ -91,36 +83,32 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "wendigo creature forest shadows",
-      "image_query_2": "snow blowing branches night",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     },
     {
-      "narration": "Old accounts described a towering humanoid with ash gray skin stretched over bare bone and a heart of solid ice.",
-      "image_prompt": "wendigo towering over snow drifts in full view, emaciated frame, ash gray taut skin, sunken eye sockets glowing in the dark.",
-      "image_prompt_2": "a frozen human heart encased inside cracked blue river ice resting on snowy pine needles.",
+      "narration": "With every meal its body grows, and its hunger grows right along with it. It can never eat enough.",
+      "image_prompt": "Low angle from the same frosted pines, the ash-grey mantle now towers above the lowest branches, face hidden, falling snow reveals scale.",
+      "image_prompt_2": "Close on a spruce bough bending beneath fresh snow as the giant’s broad shadow sweeps over it, cold blue rim light.",
       "image_prompt_3": "",
       "image_prompt_4": "",
       "sfx": "none",
       "image_location": "frozen northern forest",
-      "image_location_2": "none",
+      "image_location_2": "frozen northern forest",
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
       "image_source_2": "ai",
-      "image_query": "wendigo full body winter",
-      "image_query_2": "frozen ice heart close up",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     },
     {
-      "narration": "Healers attempted remedies like feeding warm animal fat, making the afflicted person vomit shards of ice.",
-      "image_prompt": "the hunter by the stone hearth offering an iron ladle of hot animal tallow to an ill companion wrapped in heavy wool blankets.",
-      "image_prompt_2": "melted animal tallow bubbling gently in an iron kettle suspended over hearth embers.",
+      "narration": "Back at the fire, the hunter dips a ladle into the pot. He fills one bowl. Then he slides it across the table.",
+      "image_prompt": "The same adult hunter slides a plain wooden bowl of stew across a rough table toward another adult’s wool sleeve beside the stone hearth.",
+      "image_prompt_2": "Overhead insert of a second smaller portion of stew left in the black iron pot, ladle and first bowl at opposite edges, warm firelight.",
       "image_prompt_3": "",
       "image_prompt_4": "",
       "sfx": "none",
@@ -129,15 +117,13 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "hunter tending hearth companion",
-      "image_query_2": "kettle over fire hearth",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "winter lodge"
     },
     {
-      "narration": "The monster was a cultural warning against isolation and greed during winter famine. Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?",
+      "narration": "Outside, the giant is still hungry. Inside, the hunter takes what’s left in the pot. For him, half is enough.",
       "image_prompt": "a lone winter lodge nestled against deep snowdrifts under a vast northern twilight sky surrounded by pine trees.",
       "image_prompt_2": "dark winter pine forest canopy dusted with thick frost under evening twilight.",
       "image_prompt_3": "",
@@ -148,58 +134,35 @@
       "image_location_3": "none",
       "image_location_4": "none",
       "image_source": "ai",
-      "image_source_2": "stock_video",
-      "image_query": "cabin winter snow twilight",
-      "image_query_2": "frosty pine forest twilight",
+      "image_source_2": "ai",
       "image_source_3": "stock_video",
       "image_source_4": "stock_video",
       "location": "frozen northern forest"
     }
   ],
   "twist_scene": 5,
-  "caption": "What is the Wendigo? 🌲\nDid your hometown have a winter legend?",
+  "caption": "The Wendigo Legend | Folklore. The hunter’s supper is an original illustration inspired by Basil Johnston’s account of the giant’s hunger in The Manitous, p. 247.",
   "hashtags": [
-    "wendigo",
     "folklore",
-    "algonquian",
-    "petsematary",
-    "urbanlegend"
+    "wendigo",
+    "nightfiles"
   ],
-  "pinned_comment": "Does your culture or region have a winter legend about isolation or hunger? Tell us how it goes.",
-  "call_to_action": "What winter legend does your region tell?",
-  "central_question": "What is the wendigo and why did Algonquian cultures tell its story during winter famine?",
+  "central_question": "Why does eating never satisfy the giant?",
   "characters": [
     {
       "name": "wendigo",
-      "look": "towering emaciated humanoid, ash-gray desiccated skin stretched tight over bones, deep sunken glowing eyes, tattered lips"
+      "look": "Fictional towering narrow silhouette in an ash-grey mantle, hidden face. No animal skull, antlers, luminous eyes or visible anatomy."
     },
     {
       "name": "the hunter",
-      "look": "weathered Indigenous man in his thirties, wearing thick winter caribou furs, leather mittens, and snowshoes"
+      "look": "Fictional adult in his thirties, charcoal wool winter coat, brown mittens, cropped black hair, no ceremonial attire."
     }
   ],
-  "ending_payoff": "The monster was a cultural warning against isolation and greed during winter famine.",
+  "ending_payoff": "Outside, the giant is still hungry. Inside, the hunter takes what’s left in the pot. For him, half is enough.",
   "fact_ledger": [
-    "creature: wendigo (borrowed from Cree wīhtikōw and Ojibwe wiindigoo)",
-    "tradition: Algonquian-speaking peoples including Ojibwe, Cree, Naskapi, Innu",
-    "associations: north, winter, cold, famine, starvation",
-    "appearance: gaunt skeleton, desiccated skin over bones, ash-gray complexion, sunken eyes, tattered bloody lips, odor of decay",
-    "growth_rule: grew in proportion to each meal, never full, constantly starving",
-    "cognition: retained speech and taunted victims",
-    "purpose: reinforced cooperation, moderation, and taboos against greed and cannibalism",
-    "ceremony: wiindigookaanzhimowin satirical dance performed during famine",
-    "psychosis_remedy: ingesting fatty animal meats or animal grease, vomiting ice",
-    "pop_culture: Stephen King adapted it for Pet Sematary"
-  ],
-  "hook_candidates": [
-    "Every time it devoured a victim, its giant body grew larger, leaving it hungrier than before.",
-    "The frozen corpse had a heart made of solid ice that refused to thaw.",
-    "Its approach through the winter trees brought an unseasonable chill and the stench of decay."
-  ],
-  "hook_scores": [
-    "strongest paradox and visual impact",
-    "unsettling visual detail",
-    "atmospheric sensory warning"
+    "Ojibwe People’s Dictionary: wiindigoo is a winter cannibal monster.",
+    "Basil Johnston, The Manitous p. 247, via Dillon: growth and proportional hunger.",
+    "Hunter, companion, stew, weather and staging are invented illustrations."
   ],
   "locations": [
     {
@@ -211,67 +174,30 @@
       "look": "dim wooden winter shelter with a rough stone hearth, furs, and frost-glazed timber walls"
     }
   ],
-  "recurring_visual_motif": "frost and cracked ice creeping across surfaces",
+  "recurring_visual_motif": "The dividing line of the trees and the growing shadow",
   "setting": "Northern boreal forest in winter",
-  "threat": "The wendigo spirit that consumes human reason with insatiable hunger",
-  "twist": "The wendigo was not merely an untamable forest beast, but a cautionary taboo against human selfishness and cannibalism during brutal famines.",
-  "understanding_shift": "The creature is understood not just as a woodland monster, but as an embodiment of gluttony and community breakdown.",
-  "viewer_lesson": "After watching, the viewer can explain that the wendigo legend functioned among Algonquian peoples as a cultural taboo reinforcing community cooperation and warning against greed during starving winter famines.",
-  "model": "gemini-3.8-flash",
-  "writer": "gemini (gemini-3.8-flash)",
-  "writing": {
-    "llm_calls": 2,
-    "revisions": 1,
-    "kind": "lore",
-    "primary": "gemini-3.8-flash",
-    "checks_primary": [],
-    "challenger": "skipped (first draft has no demonstrable problem)",
-    "critic": {
-      "available": true,
-      "score": 76,
-      "score_kind": "editorial, not audience retention",
-      "bar": 75,
-      "notes": [
-        "story 11/20: this reads like a list of facts. Rewrite it as ONE scenario with people, a place and rising tension (death, illness, suspicion, the grave opened, the reveal, the remedy), weaving every fact into that scene",
-        "weak line 'This is the wendigo, a malevolent spirit rooted in Algonquian tradition.': Breaks the cinematic storytelling flow with dry expository textbook phrasing. -> Drop the formal introduction and weave the name directly into the hunter's observation of the threat.",
-        "weak line 'Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?': Packs an unrelated trivia fact and a call to action into the final beat, weakening the narrative payoff. -> End firmly on the cultural function of the legend.",
-        "Scene 1 effectively hooks the viewer with a stark physiological image of endless hunger, though it misses immediate naming in the first scene.",
-        "The legend's name is introduced promptly in scene 2, meeting early identification expectations.",
-        "Pacing maintains steady progression through the forest setting, hunter's shelter, and traditional remedies."
-      ],
-      "viewer_learns": "After watching, the viewer can explain that the wendigo legend functioned among Algonquian peoples as a cultural taboo reinforcing community cooperation and warning against greed during starving winter famines.",
-      "payoff_line": "The monster was a cultural warning against isolation and greed during winter famine.",
-      "cta_line": "What winter legend does your region tell?",
-      "weak_lines": [
-        {
-          "quote": "This is the wendigo, a malevolent spirit rooted in Algonquian tradition.",
-          "problem": "Breaks the cinematic storytelling flow with dry expository textbook phrasing.",
-          "fix": "Drop the formal introduction and weave the name directly into the hunter's observation of the threat."
-        },
-        {
-          "quote": "Stephen King later adapted it for Pet Sematary. What winter legend does your region tell?",
-          "problem": "Packs an unrelated trivia fact and a call to action into the final beat, weakening the narrative payoff.",
-          "fix": "End firmly on the cultural function of the legend."
-        }
-      ]
-    },
-    "revision_rejected": "revise no_discovery: the viewer only learns the creature's look and rules; nothing says where the legend comes from, how its versions differ or what explains it (ends: 'In Algonquian belief, the monster was a vital cultural taboo, warning against isolation and greed during brutal winter f'). Add the"
-  },
-  "critic_score": 76,
+  "threat": "The giant’s hunger grows with its body.",
+  "twist": "With every meal its body grows, and its hunger grows right along with it. It can never eat enough.",
+  "understanding_shift": "With every meal its body grows, and its hunger grows right along with it. It can never eat enough.",
+  "viewer_lesson": "The shared meal is our interpretation, not a traditional episode.",
+  "writer": "Night Files editorial draft",
   "sources": [
     {
-      "title": "Wikipedia: Wendigo",
-      "url": "https://en.wikipedia.org/wiki/Wendigo",
-      "domain": "en.wikipedia.org"
+      "title": "Ojibwe People’s Dictionary — wiindigoo",
+      "url": "https://ojibwe.lib.umn.edu/main-entry/wiindigoo-na",
+      "domain": "ojibwe.lib.umn.edu"
+    },
+    {
+      "title": "Windigo reference entry quoting Basil Johnston, The Manitous p. 247",
+      "url": "https://analepsis.org/wp-content/uploads/2024/01/dillonwindigo.pdf#page=1",
+      "domain": "analepsis.org"
     }
   ],
   "mode": "lore",
   "case": "Wendigo",
   "subgenre": "legend / folklore",
-  "hook_style": "ending_first",
-  "hook_line": "It ended with a giant body hungrier than before.",
+  "hook_line": "Every time this giant eats, it grows. So why is it still starving?",
   "true_story": false,
-  "_skipped": [],
   "story_id": "be20eaefa8f1",
   "banked_at": "2026-12-12T14:54:39+00:00",
   "banked_length": "full"

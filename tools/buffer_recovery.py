@@ -73,6 +73,10 @@ def metadata(record):
 
 def upload_pair(stamp, mp4, meta):
     """Idempotent pair admission: JSON first, MP4 last. No delete or overwrite."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+    from native_release import require_automatic
+    require_automatic(json.loads(meta.read_text(encoding="utf-8")))
     release = gh("/releases/tags/youtube-pending")
     have = {a["name"] for a in release.get("assets", [])}
     base = release["upload_url"].split("{")[0]

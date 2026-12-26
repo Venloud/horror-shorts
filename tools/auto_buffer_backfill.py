@@ -250,6 +250,10 @@ def queue_one(stamp, mp4, json_asset, record, sha, remote_posts, destination="yo
     response = requests.get(meta_url, timeout=45)
     response.raise_for_status()
     metadata = response.json()
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+    from native_release import require_automatic
+    require_automatic(metadata)
     title = (metadata.get("yt_title") or metadata.get("title") or "").strip()
     if destination == "tiktok":
         text = (metadata.get("caption_text") or metadata.get("caption") or "").strip()

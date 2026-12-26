@@ -168,6 +168,10 @@ def resume(history: list[dict], buffered: set | None = None) -> dict | None:
         log("Checkpoint story.json is unreadable: cleared, starting a new story")
         clear()
         return None
+    from native_release import reserved
+    if reserved(story):
+        log("Ignoring native-only checkpoint")
+        return None
     sid = story.get("story_id")
     m = manifest()
     if not m:  # checkpoint from before the manifest (Oct 23): adopt it, its images are checked by opening them
@@ -332,6 +336,8 @@ def retry(sid: str) -> dict:
     story, else data/failed_stories/<sid>/story.json) with its attempt count reset. Another unfinished story in the
     checkpoint is shelved to data/failed_stories first so it can be retried by id too."""
     sid = sid.strip()
+    from native_release import require_automatic
+    require_automatic({"story_id": sid})
     cur = None
     try:
         cur = json.loads((CK / "story.json").read_text()) if not (CK / "done.json").exists() else None

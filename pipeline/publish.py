@@ -274,6 +274,10 @@ def main(from_build: bool = False) -> int:
         meta = json.loads(
             buffer.download(video["json"], out / "caption.json").read_text()
         )
+        from native_release import reserved
+        if reserved(meta):
+            log("Holding native-only item without posting or deleting it")
+            return 0
         (out / "caption.txt").write_text(
             meta["caption_text"] + "\n\nPIN: " + meta.get("pinned_comment", "")
         )
