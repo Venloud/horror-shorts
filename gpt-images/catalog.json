@@ -1,0 +1,577 @@
+{
+  "be20eaefa8f1/scene_00a.png": {
+    "subject": "Hooded figure looming between snowy firs at sunset",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "low angle",
+    "mood": "ominous",
+    "style": "dark painterly ink",
+    "characters": "spirit",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "snow",
+      "winter",
+      "dusk",
+      "trees"
+    ],
+    "sha256": "1521cf54fbd326ed4f331738460fda471611b4b85f7ef6cfff4930b12c7ef608"
+  },
+  "be20eaefa8f1/scene_00b.png": {
+    "subject": "Frosted evergreen needles against a fading sunset",
+    "setting": "forest",
+    "era": "timeless",
+    "view": "close up",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "snow",
+      "winter",
+      "dusk",
+      "branches",
+      "trees"
+    ],
+    "sha256": "bd70d564bbb516daaccd8ad1e166305daa193a2eb47a62692d76198c18386007"
+  },
+  "be20eaefa8f1/scene_01a.png": {
+    "subject": "Bearded hunter following tracks in deep snow",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "tense",
+    "style": "dark painterly ink",
+    "characters": "hunter",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "snow",
+      "footprints",
+      "winter",
+      "trees"
+    ],
+    "sha256": "bde1a151ee16239e7ad82a895e8ae843ab624f322bc099ef61b03a104fa33ac8"
+  },
+  "be20eaefa8f1/scene_01b.png": {
+    "subject": "Wooden snowshoes leaning beside a sled",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "still",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "snow",
+      "winter",
+      "travel",
+      "sled"
+    ],
+    "sha256": "450a222742ad8ec98633af6c85c2d6f52bbd4e8743cb3d9f6ebff4faf4581fa0"
+  },
+  "be20eaefa8f1/scene_02a.png": {
+    "subject": "Hunter seated by embers under a cold window",
+    "setting": "cabin",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "weary",
+    "style": "dark painterly ink",
+    "characters": "hunter",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "fire",
+      "fireplace",
+      "interior",
+      "night"
+    ],
+    "sha256": "4b0f9bd98c09d83961188f2aee9e9e3b120a88bafe1d2c9d5ea38a5037463565"
+  },
+  "be20eaefa8f1/scene_02b.png": {
+    "subject": "Smoke rising from logs in a stone hearth",
+    "setting": "cabin",
+    "era": "historical rustic",
+    "view": "close up",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "fire",
+      "fireplace",
+      "embers",
+      "interior",
+      "night"
+    ],
+    "sha256": "e92cbdcdc30372fd140d8bbc7331dcd757658b298eaa6ffb2f7f931231982555"
+  },
+  "be20eaefa8f1/scene_03a.png": {
+    "subject": "Mist hanging over snowy evergreen trees",
+    "setting": "forest",
+    "era": "timeless",
+    "view": "wide",
+    "mood": "eerie",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "snow",
+      "winter",
+      "fog",
+      "trees"
+    ],
+    "sha256": "81f1e65d3c392c4e0309b2749d113bb63064c0ecbf370083a9c3c0ad083d6c14"
+  },
+  "be20eaefa8f1/scene_03b.png": {
+    "subject": "Hunter looking out through an open cabin door",
+    "setting": "cabin",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "wary",
+    "style": "dark painterly ink",
+    "characters": "hunter",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "door",
+      "snow",
+      "winter"
+    ],
+    "sha256": "c7fe6e64ce037a318b1ee7829ad206f97f825780022f2bf6a708566d5260ff4d"
+  },
+  "be20eaefa8f1/scene_04a.png": {
+    "subject": "Shrouded silhouette above a snowy hillside",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "low angle",
+    "mood": "ominous",
+    "style": "dark painterly ink",
+    "characters": "spirit",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "snow",
+      "winter",
+      "trees"
+    ],
+    "sha256": "5e2ab24a26415c619c3e94d03b039f53b4d44805cb1607053e0417a6fbb05c14"
+  },
+  "be20eaefa8f1/scene_04b.png": {
+    "subject": "Clouds streaking across the moon above firs",
+    "setting": "forest",
+    "era": "timeless",
+    "view": "low angle",
+    "mood": "stormy",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "snow",
+      "winter",
+      "moonlight",
+      "night",
+      "trees"
+    ],
+    "sha256": "28135d3a861e4625d2193676c590462402911f4d9e7c473e7fbba508f7425b0b"
+  },
+  "be20eaefa8f1/scene_05a.png": {
+    "subject": "Hooded apparition towering under moonlight",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "low angle",
+    "mood": "ominous",
+    "style": "dark painterly ink",
+    "characters": "spirit",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "snow",
+      "winter",
+      "trees",
+      "night"
+    ],
+    "sha256": "e63d48effb1f5f532b28621de3ecb3b86cc7176f67bec1b3fcdd76813eb33523"
+  },
+  "be20eaefa8f1/scene_05b.png": {
+    "subject": "Heavy snow bending a fir branch",
+    "setting": "forest",
+    "era": "timeless",
+    "view": "close up",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "snow",
+      "winter",
+      "trees",
+      "branches"
+    ],
+    "sha256": "08fb23118b12258bd0fcd7582f9b8f5a7726f83770e4eef243b2df4f5ba13606"
+  },
+  "be20eaefa8f1/scene_06a.png": {
+    "subject": "Hunter offering a steaming bowl across a table",
+    "setting": "cabin",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "warm",
+    "style": "dark painterly ink",
+    "characters": "hunter and recipient",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "food",
+      "interior",
+      "fire"
+    ],
+    "sha256": "e1f473cf64ba41c05fb7560678ccc5b08068b9d26bb7a1a5c55cda48206d5573"
+  },
+  "be20eaefa8f1/scene_06b.png": {
+    "subject": "Iron pot and wooden ladle beside the fire",
+    "setting": "cabin",
+    "era": "historical rustic",
+    "view": "overhead",
+    "mood": "somber",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "food",
+      "interior",
+      "fireplace"
+    ],
+    "sha256": "865811bf42d44809213c2affcbccfa445ded706575c97284c89dd63c00294345"
+  },
+  "be20eaefa8f1/scene_07a.png": {
+    "subject": "Remote log cabin with one glowing window",
+    "setting": "forest",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "lonely",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "snow",
+      "winter",
+      "cabin",
+      "trees",
+      "dusk"
+    ],
+    "sha256": "23faa794918b93d79db985358b2a0d681804f19e22c25d05fa16e4ac8e1c54ea"
+  },
+  "be20eaefa8f1/scene_07b.png": {
+    "subject": "Dark fir canopy framing the twilight sky",
+    "setting": "forest",
+    "era": "timeless",
+    "view": "low angle",
+    "mood": "uneasy",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "snow",
+      "winter",
+      "dusk",
+      "trees"
+    ],
+    "sha256": "f308807d7d936f9109bf41c394e85172e8e09d5619d8354a1e7063d5c30a25e3"
+  },
+  "d711cac708cb/scene_00a.png": {
+    "subject": "Empty rocking chair beside a floor loom",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "uneasy",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "chair",
+      "loom",
+      "cabin",
+      "interior",
+      "night"
+    ],
+    "sha256": "68669e7feb476331c63041fb2507153117aa84725aeb76534f4b5a699d1b2b6f"
+  },
+  "d711cac708cb/scene_00b.png": {
+    "subject": "Colored yarn spools beneath a wooden loom",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "close up",
+    "mood": "warm",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "yarn",
+      "thread",
+      "loom",
+      "interior"
+    ],
+    "sha256": "e7348f3bb64ef7bee3da08646cc1efd48be23d8ce2fffd79173c70f189696f99"
+  },
+  "d711cac708cb/scene_01a.png": {
+    "subject": "Pale apparition in timber rafters",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "low angle",
+    "mood": "eerie",
+    "style": "dark painterly ink",
+    "characters": "ghost",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "attic",
+      "cabin",
+      "interior",
+      "night"
+    ],
+    "sha256": "87b085a0f4f06ffd161b9af4f0deae4cdc56489e7e0ce73d167bba6a822f8aea"
+  },
+  "d711cac708cb/scene_01b.png": {
+    "subject": "Layered misty mountain ridges framed by pine",
+    "setting": "mountains",
+    "era": "timeless",
+    "view": "wide",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "forest",
+      "dusk",
+      "trees",
+      "fog",
+      "hills"
+    ],
+    "sha256": "ccc30b0f39bde1999639734b768c4144dd42bb4ff481368fbd4f1a8d915e25ba"
+  },
+  "d711cac708cb/scene_02a.png": {
+    "subject": "Woman reaching into a shelf beside the loom",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "focused",
+    "style": "dark painterly ink",
+    "characters": "weaver",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "loom",
+      "shelves",
+      "cabin",
+      "interior"
+    ],
+    "sha256": "0ce7f6dbf638b09a40ba74307ebd69ddffee5a787e492e6202cdec917d5883b5"
+  },
+  "d711cac708cb/scene_02b.png": {
+    "subject": "Braided yarn in front of a loom and lantern",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "close up",
+    "mood": "warm",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "yarn",
+      "thread",
+      "loom",
+      "interior",
+      "night"
+    ],
+    "sha256": "ff1c86b346d7b84face3665f7787dab79e516d1118288c11de47fd1bee0ad568"
+  },
+  "d711cac708cb/scene_03a.png": {
+    "subject": "Geometric woven coverlet displayed on a loom",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "frontal",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "textile",
+      "pattern",
+      "loom",
+      "interior"
+    ],
+    "sha256": "02ad27c87a3f8ee60dd03880fc4b5f6acd7e1229fadd14866f5b7508fbe9140b"
+  },
+  "d711cac708cb/scene_03b.png": {
+    "subject": "Open book beside a wooden loom and lamp",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "medium",
+    "mood": "studious",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "book",
+      "loom",
+      "interior",
+      "night"
+    ],
+    "sha256": "853e1ec5499ec5dc40b3b872b2806b60771b186da30cb69ff5b90d969bb13c44"
+  },
+  "d711cac708cb/scene_04a.png": {
+    "subject": "Rocking chair poised on floorboards near a doorway",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "tense",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Distinctive location or prop. Preserve source scene continuity.",
+    "tags": [
+      "chair",
+      "door",
+      "loom",
+      "interior",
+      "night"
+    ],
+    "sha256": "068a0da975a2233065a0c1d4d21511c5c3d51d44e4b89df8cea64e3a8c993c5c"
+  },
+  "d711cac708cb/scene_04b.png": {
+    "subject": "Woman recoiling as rocking chair approaches",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "alarmed",
+    "style": "dark painterly ink",
+    "characters": "weaver",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "chair",
+      "loom",
+      "interior"
+    ],
+    "sha256": "9cf436c180c670c78cb7c089d14a57ae883494a9cdf71f337539e119540a8497"
+  },
+  "d711cac708cb/scene_05a.png": {
+    "subject": "Woman extending a boot toward a swerving chair",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "wide",
+    "mood": "frightened",
+    "style": "dark painterly ink",
+    "characters": "weaver",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "chair",
+      "boot",
+      "interior"
+    ],
+    "sha256": "f26591f1bf013c290b5256b554933ae1bb1343cc49f5b88c82ddb1a3c6c808a6"
+  },
+  "d711cac708cb/scene_05b.png": {
+    "subject": "Tilted rocker sliding past a raised boot",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "close up",
+    "mood": "tense",
+    "style": "dark painterly ink",
+    "characters": "weaver",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "chair",
+      "boot",
+      "interior"
+    ],
+    "sha256": "3d82cd783a56b71342a24a02eed16caf99d92786570accf1af62b032f6d7f44f"
+  },
+  "d711cac708cb/scene_06a.png": {
+    "subject": "Spectral woman screaming from a beam",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "low angle",
+    "mood": "terrifying",
+    "style": "dark painterly ink",
+    "characters": "ghost",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "attic",
+      "rafters",
+      "interior"
+    ],
+    "sha256": "6d5a0227ee4bd206c10eb2beae3c440e07c7218ca9daf243c72ed9b6c3dfe58d"
+  },
+  "d711cac708cb/scene_06b.png": {
+    "subject": "Woman looking upward beside the loom",
+    "setting": "weaving room",
+    "era": "historical rustic",
+    "view": "full length",
+    "mood": "fearful",
+    "style": "dark painterly ink",
+    "characters": "weaver",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "loom",
+      "chair",
+      "interior"
+    ],
+    "sha256": "608fd70e6fc0908341511ce622fafb87cdccb69a08021e7f9fc10bb782858266"
+  },
+  "d711cac708cb/scene_07a.png": {
+    "subject": "Woman reading papers by a desk lamp",
+    "setting": "archive",
+    "era": "period unspecified",
+    "view": "medium",
+    "mood": "wary",
+    "style": "dark painterly ink",
+    "characters": "reader",
+    "scope": "story",
+    "restriction": "Keep character identity, clothing and action within original sequence.",
+    "tags": [
+      "library",
+      "papers",
+      "interior",
+      "night"
+    ],
+    "sha256": "140f665f44fbc8a8b1e97e82cb6570542297ecbcaf61dffe0757b4b613314c44"
+  },
+  "d711cac708cb/scene_07b.png": {
+    "subject": "Rows of empty reading desks under amber lamps",
+    "setting": "archive",
+    "era": "period unspecified",
+    "view": "wide",
+    "mood": "quiet",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "background",
+    "restriction": "Atmosphere only. Check palette, season and geography. No documentary use.",
+    "tags": [
+      "library",
+      "desks",
+      "interior",
+      "night"
+    ],
+    "sha256": "da7b384682a5ac8e6c6cc9fadcdb043ac6661ea53dbe96243f4bac547e7b25ad"
+  }
+}
