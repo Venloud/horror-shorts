@@ -121,7 +121,9 @@ def take(history: list[dict], buffered: set | None = None) -> dict | None:
     if not settings()["enabled"]:
         return None
     from story import _final_problem
-    for f, story in sorted(_load_all(), key=_rank):
+    import owner_images  # a banked story with uploaded pictures goes first
+    no_pictures = lambda item: not owner_images.find(item[1].get("story_id"))
+    for f, story in sorted(_load_all(), key=lambda item: (no_pictures(item), _rank(item))):
         why = _why_unusable(story, history, buffered) or _final_problem(story, history)
         if why:
             log(f"Story bank: skipping '{story.get('title')}' ({why})")

@@ -20,6 +20,11 @@ necessary (e.g. "go deep", "this is important", "use agents").
 - If a task looks expensive (many files, long investigation), say so in one line
   and ask before starting.
 
+## Owner-uploaded pictures (2026-12-26)
+`gpt-images/<story_id>/scene_XXl.png` (a helper, Nina, makes them with Codex and checks them): `pipeline/owner_images.py`
+places them before library / stock / AI, the story renders classic (not cutout), and `story_bank.take` picks banked
+stories that have pictures first. See gpt-images/README.md.
+
 ## OWNER RETENTION + OCCASIONAL TRILOGY RULE (2026-10-27)
 
 For **all story modes**, use the shared `docs/NIGHT_FILES_STORYTELLING_STYLE.md`: open in a specific consequential event, reward mini-loops with real answers, show attempts and changing stakes, keep character/object/time continuity and synchronise narration with exact visual action. The universal five-part arc in Vandam still applies. Copy none of the actual setting, rules, art, dialogue or shots of competitor examples. The <= 1 s cover (0.8 s), the first-date reel + later-date timeline lines (2026-10-31), semantic graphics, hard cuts, nonlinear in-scene easing, licensed restrained sound and existing approved assets all remain unchanged.

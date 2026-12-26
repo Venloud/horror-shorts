@@ -876,6 +876,8 @@ def _fill(story: dict, outdir: Path, history: list[dict]) -> list[dict]:
         sc = story["scenes"][i]
         png = outdir / f"scene_{i:02d}{l}.png"
         side = png.with_suffix(".json")
+        if png.with_suffix(".owner").exists():
+            return  # the owner's uploaded picture (owner_images.py) is never replaced
         if png.exists() and png.with_suffix(".reuse.json").exists() and not side.exists():
             return  # asset library reuse (a painted picture); real-media reuses have a .json and count below
         if side.exists() and png.exists():  # checkpoint from an earlier try of this story

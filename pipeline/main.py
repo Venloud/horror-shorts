@@ -306,6 +306,8 @@ def main() -> int:
                 checkpoint.save_story(story)
         img_dir = workdir / "images" if testing else checkpoint.IMAGES  # images are kept as soon as they exist
         video, imgs = None, None
+        import owner_images  # pictures uploaded to gpt-images/<story_id>/ go in before anything is searched or drawn
+        owned = owner_images.place(story, img_dir)
         if use_explainer:  # story pictures + explanatory graphics + rare approved-host reactions (explainer.py)
             try:
                 stage = "explainer"
@@ -325,7 +327,7 @@ def main() -> int:
                 video = None
         if video is None:
             imgs = None
-            if cutout.style_for(story) == "cutout":  # EXPERIMENTAL: pose-set characters on background plates
+            if not owned and cutout.style_for(story) == "cutout":  # EXPERIMENTAL: pose-set characters on background plates
                 try:
                     if story.get("visual_mode") == "fast":
                         story["visual_mode"] = "classic"  # fast mode's crops would cut the characters apart
