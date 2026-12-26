@@ -2,7 +2,10 @@
 import re
 
 # The video goes directly to Night Files Studio after internal QC. Never enqueue either platform.
-RESERVED = {"be20eaefa8f1": re.compile(r"\b(?:wendigo|windigo|wiindigoo)\b", re.I)}
+RESERVED = {
+    "be20eaefa8f1": re.compile(r"\b(?:wendigo|windigo|wiindigoo)\b", re.I),
+    "d711cac708cb": re.compile(r"\bbell[\s-]+witch\b", re.I),
+}
 
 
 def reserved(record):

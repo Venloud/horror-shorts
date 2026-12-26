@@ -1,10 +1,12 @@
 {
  "story_id": "d711cac708cb",
  "title": "The Bell Witch of Tennessee",
- "status": "requeued",
+ "status": "native_reserved",
  "reason": "3 failed attempts",
  "at": "2026-12-19T05:45:54+00:00",
  "last_stage": "narration",
  "last_error": "AttributeError: module 'torch.jit' has no attribute 'script'",
- "requeued_at": "2026-12-24T19:30:00+00:00"
+ "requeued_at": "2026-12-24T19:30:00+00:00",
+ "previous_status": "requeued",
+ "release_policy": "Held for internal review. No automatic generation, retries or delivery on either platform."
 }

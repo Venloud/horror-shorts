@@ -9,5 +9,18 @@
  "requeued_at": "2026-12-24T19:30:00+00:00",
  "previous_status": "requeued",
  "release_policy": "Manual Night Files Studio only. TikTok held. No automated retries, rendering or posting.",
- "reviewed_video_sha256": "dad114b4d20921f4467d38546f1a7e4d1de4cd09401709f8f10bc6e246dff004"
+ "reviewed_video_sha256": "dad114b4d20921f4467d38546f1a7e4d1de4cd09401709f8f10bc6e246dff004",
+ "native_youtube": {
+  "status": "scheduled",
+  "channel_id": "UCPHMotYsILGH2WtaTWV1AdA",
+  "video_id": "NaJwrL-lDjU",
+  "url": "https://youtube.com/shorts/NaJwrL-lDjU",
+  "scheduled_at": "2026-12-27T18:30:00-05:00",
+  "scheduled_utc": "2026-12-27T23:30:00Z",
+  "confirmation": "Nina via YouTube Studio",
+  "ai_illustrations_disclosed": true,
+  "made_for_kids": false,
+  "paid_promotion": false,
+  "copyright_check": "no issues"
+ }
 }

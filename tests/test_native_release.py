@@ -17,6 +17,13 @@ import story_bank
 
 
 class NativeOnly(unittest.TestCase):
+    def test_bell_witch_review_hold(self):
+        for item in ({"story_id": "d711cac708cb"}, {"title": "The Bell Witch of Tennessee"},
+                     {"case": "Bell-Witch"}):
+            with self.assertRaisesRegex(RuntimeError, "Native-only"):
+                native_release.require_automatic(item)
+        self.assertFalse(native_release.reserved({"title": "The church bell"}))
+
     def setUp(self):
         self.sid = "be20eaefa8f1"
         self.record = {"story_id": self.sid, "title": "A different title"}
