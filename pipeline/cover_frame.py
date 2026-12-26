@@ -125,8 +125,9 @@ def make_cover(story: dict, workdir: Path, img_dir: Path, video: Path) -> dict:
         "source_file": source_file or None,
         "generated": source == "cloudflare_workers_ai",
         "monochrome": True,
-        "realistic_style_requested": True,
-        "illustration_not_archival_evidence": bool(story.get("true_story")),
+        "realistic_style_requested": source == "cloudflare_workers_ai",
+        "illustration_not_archival_evidence": bool(story.get("true_story") or story.get("_complete_owner_set")
+                                                  or source == "cloudflare_workers_ai"),
         "hook": " ".join(str((story.get("scenes") or [{}])[0].get("narration") or "").split())[:280],
         "prompt": prompt if source == "cloudflare_workers_ai" else None,
         "sha256": hashlib.sha256(out.read_bytes()).hexdigest(),

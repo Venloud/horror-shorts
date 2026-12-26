@@ -497,7 +497,8 @@ def main() -> int:
             "hashtags": story.get("hashtags", []),
             **({"yt_title": story["packaging"]["yt_title"], "yt_tags": story["packaging"]["yt_tags"],
                 "yt_description": packaging.youtube_description(story)} if story.get("packaging") else {}),
-            "true_story": bool(story.get("true_story")), "seconds": round(narration["duration"], 1),
+            "true_story": bool(story.get("true_story")), "seconds": round(_video_seconds(video), 1),
+            "narration_seconds": round(narration["duration"], 1),
             "hook_style": story.get("hook_style"),  # owner experiment 2026-11-24: which opener this video tested
             "length_variant": length,  # publish.py re-checks the video against this length window
             "narrator_voice": story.get("narrator_voice") or narration.get("voice"),
@@ -505,10 +506,11 @@ def main() -> int:
             "render_style": story.get("render_style", "classic"),
             "opening_cover": {
                 "duration_seconds": COVER_SECONDS,
-                "cover_timestamp_ms": int(COVER_SECONDS * 500),  # the middle of the cover frame (TikTok direct post) "source": story.get("opening_cover", {}).get("source"),
+                "cover_timestamp_ms": int(COVER_SECONDS * 500),  # the middle of the cover frame (TikTok direct post)
+                "source": cover.get("source"),
                 "cover_image": "cover_main.png", "thumbnail_candidate": "cover_thumb.jpg",
                 "monochrome": True, "illustration_not_archival_evidence":
-                    bool(story.get("true_story")),
+                    bool(cover.get("illustration_not_archival_evidence")),
             },
             "provenance": {
                 "media_assets": story.get("media_assets") or [],
