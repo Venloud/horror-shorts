@@ -7265,5 +7265,89 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-26_0643",
+    "story_id": "d956261bf7a3",
+    "series_id": null,
+    "series_episode": null,
+    "title": "The Boy Who Was Not Bobby",
+    "premise": "In 1912, an abducted toddler was declared found and returned home, only for modern DNA tests ninety years later to reveal he was another woman's child all along.",
+    "subgenre": "creator script",
+    "mode": "inbox-script",
+    "true_story": true,
+    "case": null,
+    "source": "inbox/bobby_dunbar_wrong_boy.txt",
+    "prompt_file": null,
+    "setting": "Louisiana and Mississippi, 1912 to 2004",
+    "threat": "A tragic case of mistaken identity and legal overreach that stole a mother's true child while leaving an abducted toddler lost forever",
+    "twist": "The boy welcomed home in 1912 was never Bobby Dunbar, but Bruce Anderson, raised under a false identity until his own son uncovered the truth through DNA in 2004",
+    "score": null,
+    "seconds": 56.3,
+    "hook_style": "owner",
+    "length_variant": "full",
+    "video_seconds": 59.7,
+    "voice_speed": 1.1,
+    "narrator_voice": "am_michael",
+    "writer": "gemini (gemini-3.8-flash)",
+    "media_ids": [
+      "pexels:4434285",
+      "pexels:6101348",
+      "pexels:31117990"
+    ],
+    "visual_mode": "analog",
+    "render_style": "classic",
+    "set_builder": "10 sets",
+    "cast_builder": "5 cast",
+    "story_shape": null,
+    "research_sources": [],
+    "visual_sources": {
+      "reused": 1,
+      "archive_stock": 3,
+      "ai": 16
+    },
+    "low_quota": false,
+    "remake_of": null,
+    "remake_angle": null,
+    "critic_score": null,
+    "visuals": {
+      "distinct": 19,
+      "longest_s": 5.2,
+      "longest_share": 0.087,
+      "longest_name": "scene_09a.png"
+    },
+    "yt_title": "A Missing Boy Came Home... Bobby Dunbar #shorts",
+    "hashtags": [
+      "bobbydunbar",
+      "louisiana",
+      "truecrime",
+      "coldcase"
+    ],
+    "yt_tags": [
+      "bobby dunbar",
+      "swayze lake kidnapping",
+      "1912 missing child case",
+      "louisiana true crime",
+      "william walters trial",
+      "julia anderson son",
+      "bobby dunbar dna test",
+      "cold case mystery",
+      "unidentified child case",
+      "historic kidnapping case",
+      "mississippi child abduction",
+      "bobby dunbar story",
+      "true crime story",
+      "true story"
+    ],
+    "opening": "A missing boy came home to a parade.",
+    "music_file": "km_unseen_horrors.mp3",
+    "buffered": "2026-12-26_0643",
+    "tiktok": {
+      "status": "STAGED_FOR_BUFFER",
+      "mode": "buffer"
+    },
+    "youtube": {
+      "pending": "buffer_queue_pending"
+    }
   }
 ]
