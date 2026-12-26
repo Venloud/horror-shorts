@@ -135,7 +135,7 @@ def media_duration(path: Path) -> float:
 
 def load_history() -> list[dict]:
     if HISTORY_FILE.exists():
-        return json.loads(HISTORY_FILE.read_text() or "[]")
+        return json.loads(HISTORY_FILE.read_text(encoding="utf-8") or "[]")
     return []
 
 

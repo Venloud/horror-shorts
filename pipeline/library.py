@@ -621,7 +621,9 @@ def summary(outdir: Path) -> dict:
     for png in sorted(outdir.glob("scene_*.png")):
         if re.search(r"\.(rejected\d*|qa\d*)$", png.stem) or not re.fullmatch(r"scene_\d{2}[a-d]", png.stem):
             continue
-        if png.with_suffix(".reuse.json").exists():
+        if png.with_suffix(".owner").exists():
+            out["owner"] = out.get("owner", 0) + 1
+        elif png.with_suffix(".reuse.json").exists():
             out["reused"] += 1
         elif png.with_suffix(".json").exists():
             out["archive_stock"] += 1

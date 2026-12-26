@@ -35,6 +35,43 @@ class OwnerImages(unittest.TestCase):
         self.assertTrue(images._is_image(self.out / "scene_00a.png"))  # generate_images keeps an existing image
         self.assertTrue((self.out / "scene_00a.owner").exists())
 
+    def test_complete_order_replay_and_partial_fallback(self):
+        names = ["scene_00a", "scene_00b", "scene_01a", "scene_01b"]
+        for i, name in enumerate(reversed(names)):
+            Image.new("RGB", (540, 960), (50 * i, 30, 0)).save(self.src / (name + ".png"))
+        self.out.mkdir()
+        (self.out / "scene_00a.mp4").write_bytes(b"obsolete stock clip")
+        self.assertEqual(owner_images.place(self.story, self.out), 4)
+        self.assertFalse((self.out / "scene_00a.mp4").exists())
+        rows = owner_images.complete_rows(self.story, self.out)
+        self.assertEqual([p.stem for row in rows for p in row], names)
+        originals = [p.read_bytes() for row in rows for p in row]
+        owner_images.place(self.story, self.out)
+        self.assertEqual([p.read_bytes() for row in rows for p in row], originals)
+        (self.src / "scene_01b.png").write_bytes(b"corrupt")
+        self.assertEqual(owner_images.place(self.story, self.out), 3)
+        self.assertIsNone(owner_images.complete_rows(self.story, self.out))
+
+    def test_invalid_paths_square_and_animated(self):
+        self.assertEqual(owner_images.find("../abc"), {})
+        Image.new("RGB", (720, 720)).save(self.src / "scene_00a.png")
+        Image.new("RGB", (720, 1280)).save(self.src / "scene_00b.png", save_all=True,
+                                            append_images=[Image.new("RGB", (720, 1280), "red")])
+        self.assertEqual(owner_images.place(self.story, self.out), 0)
+
+    def test_decoded_hold_is_static(self):
+        import explainer
+        picture = self.src / "scene_00a.png"
+        Image.new("RGB", (720, 1280), "blue").save(picture)
+        seg = {"start": 0, "end": 4, "motion": "dolly",
+               "shot": {"type": "image", "file": str(picture)}}
+        renderer = explainer.Renderer({}, {"words": []}, [seg])
+        with mock.patch.dict(explainer.CONFIG, restrained_stills=True), \
+                mock.patch.object(renderer, "_foreground", side_effect=AssertionError):
+            first = renderer.image_frame(seg, 0)
+            first.putpixel((0, 0), (255, 0, 0, 255))
+            self.assertEqual(renderer.image_frame(seg, 3).getpixel((0, 0)), (0, 0, 255, 255))
+
     def test_no_folder_changes_nothing(self):
         self.assertEqual(owner_images.place({"story_id": "zzz", "scenes": [{}]}, self.out), 0)
         self.assertFalse(self.out.exists())

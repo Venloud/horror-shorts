@@ -353,6 +353,8 @@ def tiktok_caption(story: dict) -> str:
         first = f"TRUE STORY: {first}"
     elif p["label"]:
         first = f"{first} (fictional story)"
+    if story.get("_complete_owner_set") and story.get("mode") == "lore" and story.get("caption"):
+        first = story["caption"]
     credit = _credits(story)
     return "\n".join([first] + ([credit] if credit else []) + ["", p["tiktok_hashtag_line"]]).strip()
 
@@ -362,6 +364,12 @@ def youtube_description(story: dict) -> str:
     youtube.upload(credits=...)."""
     p = story.get("packaging") or package(story)
     lines = [p["hook_sentence"]]
+    if story.get("_complete_owner_set") and story.get("mode") == "lore":
+        if story.get("caption"):
+            lines.append(story["caption"])
+        for source in story.get("sources") or []:
+            if isinstance(source, dict) and str(source.get("url", "")).startswith("https://"):
+                lines.append(source["url"])
     if p["label"]:
         lines.append(p["label"])
     credit = CONFIG.get("music_credits", {}).get(story.get("music_file") or "", "")

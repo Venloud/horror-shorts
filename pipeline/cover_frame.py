@@ -90,7 +90,7 @@ def make_cover(story: dict, workdir: Path, img_dir: Path, video: Path) -> dict:
     prompt = cover_prompt(story)
     source, source_file = "", ""
     base = None
-    if os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+    if not story.get("_complete_owner_set") and os.environ.get("CLOUDFLARE_API_TOKEN") and os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
         try:
             import images
             if not images._STATE.get("cf_out"):
@@ -151,11 +151,22 @@ def insert_cover(video: Path, workdir: Path, cover: Path) -> Path:
     stage = workdir / "cover_stage.mp4"
     # Original video is the timeline source; audio is copied bit for bit from it.
     # overlay expression is 1 only on t < COVER_SECONDS, so the boundary is a hard cut.
+    hero = "format=yuv420p"
+    captions = workdir / "captions.ass"
+    if CONFIG.get("restrained_stills") and captions.is_file():
+        # The opening cover hides the first spoken words unless we also caption the cover.
+        from captions import font_setup
+        _, fonts = font_setup()
+        ass = captions.as_posix().replace(":", "\\:")
+        hero += f",ass='{ass}'"
+        if fonts:
+            fonts = Path(fonts).as_posix().replace(":", "\\:")
+            hero += f":fontsdir='{fonts}'"
     run([
         "ffmpeg", "-y", "-v", "error", "-nostdin", "-i", str(video),
         "-loop", "1", "-framerate", str(FPS), "-i", str(cover),
         "-filter_complex",
-        f"[1:v]format=yuv420p[hero];[0:v][hero]overlay=0:0:enable='lt(t,{COVER_SECONDS:.3f})':"
+        f"[1:v]{hero}[hero];[0:v][hero]overlay=0:0:enable='lt(t,{COVER_SECONDS:.3f})':"
         "eof_action=pass:format=auto,format=yuv420p[v]",
         "-map", "[v]", "-map", "0:a:0", "-c:v", "libx264", "-preset", "veryfast",
         "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),

@@ -1389,7 +1389,7 @@ STORY:
 {draft}"""
 
 
-def final_script_gate(story: dict, api_key: str) -> dict:
+def final_script_gate(story: dict, api_key: str, *, advisory: bool = True) -> dict:
     """The FINAL spoken narration (after every rewrite, the explainer adaptation and duration fitting), keyed to its
     SHA-256 so a changed narration is checked again. Blocks ONLY on demonstrable serious problems found by the
     objective checks (the title's subject / event never told, numbers or years not in the source, invented fiction
@@ -1411,6 +1411,12 @@ def final_script_gate(story: dict, api_key: str) -> dict:
     approval = {"sha256": digest, "checked": True, "kind": kind, "checks": checks, "blocked": bool(serious)}
     if cached:
         approval.update({k: cached[k] for k in ("editor", "approved", "ratings", "reasons") if k in cached})
+        story["final_script_approval"] = approval
+        if serious:
+            raise StoryDiscarded("Final narration has a serious problem: " + _brief(serious)[:260])
+        return story
+    if not advisory:
+        approval.update(editor="reviewed handoff", approved=None)
         story["final_script_approval"] = approval
         if serious:
             raise StoryDiscarded("Final narration has a serious problem: " + _brief(serious)[:260])

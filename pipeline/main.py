@@ -171,10 +171,13 @@ def main() -> int:
             resumed = checkpoint.resume(history, buffer.story_ids())
         import explainer
         log(f"fresh_images: {'ON' if explainer.fresh_images() else 'OFF'} (buffer_fill.yml checkbox -> FRESH_IMAGES)")
-        problem = images.preflight()  # don't spend Gemini + voice time if no image source works
+        import owner_images
+        # Only defer the quota probe when local handoffs could satisfy this run.
+        deferred = not testing and any(owner_images.FOLDER.glob("*/scene_*"))
+        problem = None if deferred else images.preflight()
         if problem:
             raise RuntimeError(problem)
-        if (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
+        if not deferred and (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
             # cutout draws everything on Cloudflare: check before spending Gemini + voice on a story
             import cf_budget
             need = int(CONFIG.get("cutout_hard_max_images", 20)) * cf_budget.IMAGE_NEURONS
@@ -215,17 +218,31 @@ def main() -> int:
             manifest.stage("story", "complete", writer=story.get("writer") or story.get("model"))
             if not testing:
                 checkpoint.start(story)
+        img_dir = workdir / "images" if testing else checkpoint.IMAGES
+        owned = owner_images.place(story, img_dir)
+        supplied = owner_images.complete_rows(story, img_dir) if owned else None
+        if supplied:
+            story["_complete_owner_set"] = True
+        else:
+            story.pop("_complete_owner_set", None)
+        if deferred and not supplied:
+            problem = images.preflight()
+            if problem:
+                raise RuntimeError(problem)
         stage = "adapt"
-        length = apply_length(story)  # the ~40 s cut (config short_cut), or full for an exact-words script
+        if supplied and story.get("banked_length"):
+            length = apply_length(story, variant=story["banked_length"])
+        else:
+            length = apply_length(story)
         log(f"Length: {length} ({CONFIG['target_seconds'][0]}-{CONFIG['target_seconds'][1]} s video)")
         use_explainer = explainer.style_for(story) == "explainer"
-        if use_explainer and not story.get("explainer_adapted"):  # second-person rewrite, before voicing
+        if use_explainer and not supplied and not story.get("explainer_adapted"):  # second-person rewrite, before voicing
             story = explainer.adapt(story)
             if not testing:
                 checkpoint.save_story(story)
         if strip_meta(story) and not testing:  # planning notes spoken aloud ("After watching, the viewer...")
             checkpoint.save_story(story)
-        if not reused:  # creature on screen (legends), real subjects for the hook + twist, no filler shots
+        if not reused and not supplied:  # creature on screen (legends), real subjects for the hook + twist, no filler shots
             if CONFIG.get("story_bible", True):
                 import story_bible
                 story_bible.build(story)
@@ -240,7 +257,9 @@ def main() -> int:
             manifest.stage("shot_rules", "complete")
         # Until it's posted, a video is known by its story id (the post number is given by publish.py).
         story["story_id"] = story.get("story_id") or checkpoint.story_id(story)
-        if not story.get("visual_mode"):  # A/B test: classic -> fast -> analog (kept on a checkpoint resume)
+        if CONFIG.get("restrained_stills"):
+            story["visual_mode"] = "classic"
+        elif not story.get("visual_mode"):  # A/B test: classic -> fast -> analog (kept on a checkpoint resume)
             story["visual_mode"] = pick_visual_mode(history)
             if not testing:
                 checkpoint.save_story(story)
@@ -248,7 +267,7 @@ def main() -> int:
         log(f"Story {story['story_id']}: '{story['title']}' (mode {story.get('mode')}, "
             f"source {story.get('source') or story.get('case') or 'rotation'}, true story: {bool(story.get('true_story'))}, "
             f"written by {story.get('writer') or story.get('model')}, visual mode {story.get('visual_mode')})")
-        (workdir / "story.json").write_text(json.dumps(story, indent=2, ensure_ascii=False))
+        (workdir / "story.json").write_text(json.dumps(story, indent=2, ensure_ascii=False), encoding="utf-8")
 
         if not story.get("narrator_voice"):
             story["_previous_narrator_voice"] = next(
@@ -265,7 +284,7 @@ def main() -> int:
         if narration is None:
             before = json.dumps(story.get("scenes"))
             story, narration = fit_duration(story, workdir, narrate,
-                                            allow_rewrite=story.get("mode") != "inbox-script")
+                                            allow_rewrite=not supplied and story.get("mode") != "inbox-script")
             if json.dumps(story.get("scenes")) != before:  # resized: re-check the TRUE STORY line
                 mark_true_story(story)
             if not testing:
@@ -277,8 +296,11 @@ def main() -> int:
         if story.get("mode") != "inbox-script":
             import story as story_mod
             try:
-                story = story_mod.final_script_gate(story, env("GEMINI_API_KEY"))
+                story = (story_mod.final_script_gate(story, "", advisory=False) if supplied
+                         else story_mod.final_script_gate(story, env("GEMINI_API_KEY")))
             except story_mod.StoryDiscarded as gate_error:
+                if supplied:
+                    raise  # preserve correspondence with the supplied images
                 # a demonstrable serious problem in the final narration: ONE targeted revision, re-voice, check again
                 # (the story is never rewritten in a loop; a second failure counts as a failed attempt)
                 log(f"Final narration blocked ({gate_error}); one targeted revision before giving up")
@@ -300,14 +322,11 @@ def main() -> int:
             log("Owner's exact-word script: no AI story rewrites or editorial gate")
         log(f"Final narration: {narration['duration']:.1f}s at speed {narration.get('speed')}")
         import set_builder  # owner request 2026-11-24: layered sets + a focal point per shot, before any picture
-        if not story.get("set_builder"):  # visuals only: the narration (even an owner's exact words) is untouched
+        if not supplied and not story.get("set_builder"):  # visuals only: the narration (even an owner's exact words) is untouched
             story = set_builder.build(story)
             if not testing:
                 checkpoint.save_story(story)
-        img_dir = workdir / "images" if testing else checkpoint.IMAGES  # images are kept as soon as they exist
         video, imgs = None, None
-        import owner_images  # pictures uploaded to gpt-images/<story_id>/ go in before anything is searched or drawn
-        owned = owner_images.place(story, img_dir)
         if use_explainer:  # story pictures + explanatory graphics + rare approved-host reactions (explainer.py)
             try:
                 stage = "explainer"
@@ -341,7 +360,7 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     traceback.print_exc()
                     story["_cutout_error"] = f"{type(e).__name__}: {str(e)[:300]}"
-                    if (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
+                    if not deferred and (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
                         # a FORCED cutout run (test build input) never ships a classic video in its place
                         raise RuntimeError(f"Cutout render was forced but failed in cutout.build: {story['_cutout_error']}")
                     log(f"Cutout mode failed ({story['_cutout_error']}); rendering this video classic")
@@ -361,14 +380,17 @@ def main() -> int:
                         log(f"Test cap: this video needs ~{need:.0f} neurons, tests have {cf_budget.test_room():.0f} "
                             f"left ({cf_budget.line()}): no Cloudflare, real media + library + local gap fillers only")
                 import library
-                library.fill_shots(story, img_dir, history)  # 1) asset library reuse (never raises)
-                media.fill_shots(story, img_dir, history)  # 2) stock video / archive photos + prints (never raises)
                 manifest.stage("visual_sources", "started")
-                imgs = images.generate_images(story, img_dir)  # 3) AI for the rest
+                imgs = supplied
+                if not imgs:
+                    library.fill_shots(story, img_dir, history)
+                    media.fill_shots(story, img_dir, history)
+                    imgs = images.generate_images(story, img_dir)
                 manifest.stage("visual_sources", "complete", summary=library.summary(img_dir))
                 vs = library.summary(img_dir)
                 story["_visual_sources"] = vs
-                log(f"Visual sources: {vs['reused']} reused, {vs['archive_stock']} archive/stock, {vs['ai']} AI")
+                log(f"Visual sources: {vs['reused']} reused, {vs['archive_stock']} archive/stock, "
+                    f"{vs.get('owner', 0)} supplied, {vs['ai']} AI")
                 if images._STATE["cf_out"]:
                     story["_low_quota"] = True
                     log(f"Low-quota build: {vs['reused'] + vs['archive_stock']} real, {vs['ai']} AI")
@@ -419,9 +441,9 @@ def main() -> int:
                 cutout.contact_sheet(video, workdir / "contact_sheet.png")
             except Exception as e:  # noqa: BLE001
                 log(f"Contact sheet failed ({e})")
-        (workdir / "story.json").write_text(json.dumps(story, indent=2, ensure_ascii=False))  # + media_assets
+        (workdir / "story.json").write_text(json.dumps(story, indent=2, ensure_ascii=False), encoding="utf-8")  # + media_assets
         if CONFIG.get("packaging", True):  # curiosity title + hook description + validated tags (packaging.py)
-            packaging.package(story)
+            packaging.package(story, use_llm=not supplied)
             caption = packaging.tiktok_caption(story)
         else:
             caption = caption_text(story)

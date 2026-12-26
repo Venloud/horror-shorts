@@ -672,7 +672,7 @@ def plan_graphics(story: dict, narration: dict) -> list[list[dict]]:
     words = narration["words"]
     true = bool(story.get("true_story"))
     scenes_txt = "\n".join(f"{i + 1}: {sc.get('narration', '')}" for i, sc in enumerate(story["scenes"]))
-    data = _plan_call(GRAPHICS_PROMPT.format(
+    data = {} if story.get("_complete_owner_set") else _plan_call(GRAPHICS_PROMPT.format(
         true="yes" if true else "no", scenes=scenes_txt, ledger="; ".join(map(str, story.get("fact_ledger") or []))
         or "none", true_rule=" (TRUE story: never invent a number)" if true else "")) or {}
     raw = data.get("scenes") if isinstance(data.get("scenes"), list) else []
@@ -1091,6 +1091,8 @@ def shot_plan(story: dict, segs: list[dict], words: list[dict]) -> list[dict]:
         move = seg.get("motion") or ""
         scene = scenes[seg["scene"]] if isinstance(seg.get("scene"), int) and seg["scene"] < len(scenes) else {}
         start, end = SHOT_CAMERA.get(move, ((1.0, 0.0), (1.0, 0.0)))
+        if CONFIG.get("restrained_stills") and move == "still":
+            start = end = (1.0, 0.0)
         if seg.get("direction") == "left":
             start, end = (start[0], -start[1]), (end[0], -end[1])
         nxt = segs[k + 1]["shot"].get("type") if k + 1 < len(segs) else None
@@ -1407,6 +1409,11 @@ def sequence(story: dict, narration: dict, scene_images: list[list[Path]], graph
     for k in range(1, len(segs)):  # contiguous timeline
         segs[k]["start"] = segs[k - 1]["end"]
     plan_motion(segs, words)  # push / dolly / closeup / pull / still per story picture
+    if CONFIG.get("restrained_stills"):
+        for seg in segs:
+            if seg["shot"].get("type") == "image":
+                seg["motion"] = "still"
+                seg["shot"]["crop"] = "full"
     plan_transitions(segs, words)  # hard cut by default; dissolve for time passing; push-through after a push
     return segs
 
@@ -1497,6 +1504,15 @@ def story_images(story: dict, img_dir: Path) -> list[list[Path]]:
                 sc.setdefault(media.QUERY_KEYS[l], v)
                 sc[key] = "ai"
     dropped = _stale_images(story, img_dir)
+    import owner_images
+    supplied = owner_images.complete_rows(story, img_dir)
+    if supplied:
+        for row in supplied:
+            for path in row:
+                checkpoint.register_image(path)
+        story["explainer_images"] = {"fresh_images": fresh, "dropped_stale": dropped,
+                                      "per_scene": [len(row) for row in supplied]}
+        return supplied
     history = load_history()
     checkbox = bool((os.environ.get("FRESH_IMAGES") or "").strip())  # buffer_fill.yml's box, when a run sets it
     if not fresh or (not checkbox and CONFIG.get("library_reuse_on_fresh", True)):
@@ -1735,6 +1751,13 @@ class Renderer:
         x = _ease_io(t / dur) if CONFIG.get("explainer_eased_camera", True) else _ease(t / dur)
         cx, cy, z = CROPS.get(s.get("crop", "full"), CROPS["full"])
         clip = self._clip_frame(s["file"], t)
+        if CONFIG.get("restrained_stills") and clip is None:
+            key = ("hold", s["file"])
+            if key not in self.cache:
+                from PIL import ImageOps
+                with Image.open(s["file"]) as source:
+                    self.cache[key] = ImageOps.fit(source.convert("RGB"), (W, H), Image.LANCZOS).convert("RGBA")
+            return self.cache[key].copy()
         # plan_motion: establish the place, track with movement, push toward a clue, pan along the scene, pull back
         # for isolation, or hold so a reveal lands (older shot lists without "motion" keep the index rotation)
         move = seg.get("motion") or ("push", "pan", "pull")[self._index(seg) % 3]
@@ -1934,6 +1957,8 @@ class Renderer:
             if not 0 <= local <= e["dur"]:
                 continue
             k = e["kind"]
+            if CONFIG.get("restrained_stills") and k in ("zoom_punch", "flicker", "shake"):
+                continue
             if k == "zoom_punch":
                 z = 1.0 + 0.06 * (noir.back(local / 0.12) if local < 0.12 else 1 - noir.ease((local - 0.12) / 0.33))
                 if z > 1.002:
@@ -1942,7 +1967,7 @@ class Renderer:
                 lvl = (1.0, 0.55, 0.95, 0.4, 1.0, 0.7, 1.0, 0.85)[min(7, int(local / 0.1))]
                 frame = Image.blend(Image.new("RGBA", (W, H), BLACK + (255,)), frame, lvl)
             else:
-                if k == "stamp":
+                if k == "stamp" and not CONFIG.get("restrained_stills"):
                     q = local - e["fields"].get("land", 0.2)
                     if 0 <= q < 0.16:
                         dx, dy = int(9 * math.sin(q * 140)), int(6 * math.cos(q * 110))

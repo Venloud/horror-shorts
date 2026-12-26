@@ -79,7 +79,7 @@ Style: Badge,{font},{badge_size},{white},{white},{red},{red},-1,0,0,0,100,100,3,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
-    cap_y = int(H * (0.5 if int(CONFIG.get("caption_words_per_group", 3)) == 1 else 0.66))
+    cap_y = int(H * (0.66 if CONFIG.get("restrained_stills") or int(CONFIG.get("caption_words_per_group", 3)) != 1 else 0.5))
 
     if hook_text:
         lines.append(
@@ -112,7 +112,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts = []
             for wj, other in enumerate(g):
                 txt = _safe(other["word"])
-                if wj == wi and len(g) == 1:  # one word at a time: white with a small pop
+                if len(g) == 1 and CONFIG.get("restrained_stills"):
+                    parts.append(txt)
+                elif wj == wi and len(g) == 1:  # one word at a time: white with a small pop
                     parts.append(f"{{\\fscx115\\fscy115\\t(0,90,\\fscx100\\fscy100)}}{txt}")
                 elif wj == wi:
                     parts.append(f"{{\\c{hi}\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}}{txt}{{\\c{white}}}")

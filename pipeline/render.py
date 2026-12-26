@@ -105,6 +105,13 @@ def _music_for_render(workdir: Path, seconds: float) -> tuple[Path | None, str]:
 
 def _scene_clip(img: Path, seconds: float, motion: str, out: Path, framing: str = "full") -> Path:
     frames = max(2, int(round(seconds * FPS)))
+    if motion == "hold":
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(img), "-vf",
+             f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+             f"setsar=1,format=yuv420p,loop=loop=-1:size=1:start=0,setpts=N/({FPS}*TB)",
+             "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
+             "-r", str(FPS), str(out)])
+        return out
     z, x, y = (s.format(D=frames) for s in MOTIONS[motion])
     fx, fy, fs = FRAMINGS.get(framing, FRAMINGS["full"])
     box = "" if framing == "full" else (f"crop={int(W * 2 * fs)}:{int(H * 2 * fs)}:{int(W * 2 * fx)}:{int(H * 2 * fy)},"
@@ -196,10 +203,11 @@ def _join(clips: list[Path], seg: list[float], scene_cut: list[bool], out: Path,
     trans = trans or _transitions(scene_cut, "classic")
 
     inputs, fc = [], []
+    frames = [_frame_count(c) for c in clips]
     for i, c in enumerate(clips):
         inputs += ["-i", str(c)]
-        fc.append(f"[{i}:v]{NORMALIZE}[n{i}]")
-    frames = [_frame_count(c) for c in clips]
+        # fps can drop the final picture at EOF. Bound each clip to its measured frame count.
+        fc.append(f"[{i}:v]{NORMALIZE},tpad=stop_mode=clone:stop=1,trim=end_frame={frames[i]}[n{i}]")
     prev, acc = "[n0]", frames[0]
     for i in range(1, len(clips)):
         kind, dur = trans[i]
@@ -398,6 +406,9 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     total = narration["duration"] + tail_for(narration["duration"])
     mode = story.get("visual_mode") if story.get("visual_mode") in VISUAL_MODES else "classic"
 
+    clean = CONFIG.get("restrained_stills", False)
+    if clean:
+        mode = story["visual_mode"] = "classic"
     shot_imgs, shot_starts, scene_cut, shot_scene, seg = shot_timeline(images, narration, total)
     framings = ["full"] * len(shot_imgs)
     if mode == "fast":
@@ -430,6 +441,9 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     ai_targets.pop(0, None)
     for k, (img, s) in enumerate(zip(shot_imgs, seg)):
         length = s + (trans[k + 1][1] if k < len(shot_imgs) - 1 else 0)
+        if clean and not trans[k][1] and (k + 1 == len(seg) or not trans[k + 1][1]):
+            start = shot_starts[k]
+            length = (round((start + s) * FPS) - round(start * FPS)) / FPS
         out = workdir / f"clip_{k:02d}.mp4"
         spec = cutout.spec_for(img)  # cutout mode: an animated stage (plate + character) or a drawn screen
         if spec:
@@ -446,7 +460,7 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
             log(f"Shot {k}: {length:.1f}s {framings[k]} {m}")
             continue
         # Real AI animation on the hook (first shots of scene 1; fast mode: + the twist), if a free Space is available
-        if k in ai_targets:
+        if not clean and k in ai_targets:
             ai = ai_motion.animate(img, ai_targets[k], workdir / f"ai_{k:02d}.mp4")
             if ai:
                 try:
@@ -468,6 +482,9 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
                 continue
             except Exception as e:  # noqa: BLE001
                 log(f"Shot {k}: stock video unusable ({str(e)[:100]}), using its still")
+        if clean:
+            clips.append(_scene_clip(img, length, "hold", out))
+            continue
         if img not in depths:
             depths[img] = effects.depth_map(img)
         if depths[img] is not None:
@@ -488,17 +505,18 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     # 3) Final pass: colour grade, grain, vignette, captions, narration/SFX audio. Music is added separately.
     font, fontsdir = font_setup()
     ass_arg = str(ass_path).replace("\\", "/").replace(":", "\\:")
+    fontsdir = fontsdir.replace("\\", "/").replace(":", "\\:") if fontsdir else ""
     ass_filter = f"ass='{ass_arg}'" + (f":fontsdir='{fontsdir}'" if fontsdir else "")
     # Background music is deliberately a separate post-render stage.
     story["music_file"] = None
     story["music_source"] = "pending_separate_post_mix"
-    sting = _pick_file(ROOT / "assets" / "stings")
+    sting = None if story.get("_complete_owner_set") else _pick_file(ROOT / "assets" / "stings")
     ins = ["-i", str(joined), "-i", str(narration["path"])]
     achain = ["[1:a]anull[narr]"]
     mix = ["[narr]"]
     idx = 2
+    starts = [0.0] + [st for st, _ in narration["scene_times"][1:]]
     if sting:
-        starts = [0.0] + [st for st, _ in narration["scene_times"][1:]]
         twist = int(story.get("twist_scene", len(starts) - 2))
         at_ms = int(max(0.0, starts[min(twist, len(starts) - 1)] - 0.15) * 1000)
         ins += ["-i", str(sting)]
@@ -535,7 +553,7 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
         log(f"Sound effect '{name}' at {t_at:.2f}s (on its word)")
     # Click on the end card's FOLLOW
     click = ROOT / "assets" / "sfx" / "ui_click.mp3"
-    if click.exists():
+    if click.exists() and not story.get("_complete_owner_set"):
         c_ms = int((narration["duration"] + END_CARD_DELAY + 0.25) * 1000)
         ins += ["-i", str(click)]
         achain.append(
@@ -554,6 +572,8 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
     end_start = narration["duration"] + END_CARD_DELAY
     base = ("[0:v]eq=saturation=1.0:contrast=1.06:brightness=0.0:gamma=1.08,"
             "colorbalance=bs=0.05:bm=0.03:rh=-0.02,noise=alls=6:allf=t+u,vignette=PI/4.2")
+    if clean:
+        base = "[0:v]null"
     if mode == "analog":  # VHS: softer, colour bleed, heavier grain (scanlines + timestamp below)
         base = ("[0:v]eq=saturation=0.82:contrast=1.1:brightness=-0.01:gamma=1.05,gblur=sigma=0.7,"
                 "chromashift=cbh=4:crh=-4,colorbalance=rs=0.04:bs=-0.02,noise=alls=14:allf=t+u,vignette=PI/3.8")
@@ -576,13 +596,13 @@ def render(story: dict, images: list[list[Path]], narration: dict, ass_path: Pat
                           f"s={W}x{H}:fps={FPS}[vz]"); cur = "[vz]"
             log(f"Zoom punches on {len(hits)} key words")
     hook_end = [max(0.0, starts[1] - 0.45)] if mode == "fast" and len(starts) > 1 else []
-    shake = effects.shake_expr(story, starts, extra=hook_end)
+    shake = None if clean else effects.shake_expr(story, starts, extra=hook_end)
     if shake:
         vparts.append(f"{cur}scale={int(W * 1.04)}:{int(H * 1.04)},crop={W}:{H}:x='{shake[0]}':y='{shake[1]}'[vs]"); cur = "[vs]"
-    flick = effects.flicker_expr(story, starts, total)
+    flick = None if clean else effects.flicker_expr(story, starts, total)
     if flick:
         vparts.append(f"{cur}eq=brightness='{flick}':eval=frame[vf]"); cur = "[vf]"
-    tex = effects.make_textures(workdir)
+    tex = {} if clean else effects.make_textures(workdir)
     if "fog" in tex:
         ins += ["-loop", "1", "-framerate", str(FPS), "-t", f"{total:.2f}", "-i", str(tex["fog"])]
         vparts.append(f"{cur}[{idx}:v]overlay=x='-mod(t*22,{W})':y=0:shortest=1[vfog]"); cur = "[vfog]"; idx += 1
