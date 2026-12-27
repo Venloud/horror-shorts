@@ -1,0 +1,22 @@
+{
+  "be20eaefa8f1": {
+    "aliases": [
+      "wendigo",
+      "windigo",
+      "wiindigoo"
+    ],
+    "video_id": "NaJwrL-lDjU",
+    "channel_id": "UCPHMotYsILGH2WtaTWV1AdA",
+    "scheduled_at": "2026-12-27T18:30:00-05:00",
+    "sha256": "dad114b4d20921f4467d38546f1a7e4d1de4cd09401709f8f10bc6e246dff004"
+  },
+  "d711cac708cb": {
+    "aliases": [
+      "bell witch"
+    ],
+    "video_id": "57qu6hwpwkA",
+    "channel_id": "UCPHMotYsILGH2WtaTWV1AdA",
+    "scheduled_at": "2026-12-29T18:30:00-05:00",
+    "sha256": "662255f49ee73e096536df1f0b65425563adc946117958486acccb3489cce83d"
+  }
+}

@@ -1,16 +1,27 @@
 """Native-only reservations are independent of retries, bank age, cache and delivery history."""
 import re
 
-# The video goes directly to Night Files Studio after internal QC. Never enqueue either platform.
+import json
+from pathlib import Path
+
+RELEASES = json.loads((Path(__file__).resolve().parents[1] / "data/native_releases.json").read_bytes())
+if not RELEASES or any(not re.fullmatch("[a-f0-9]{12}", sid) or not entry["aliases"]
+                       or not all(a.strip() for a in entry["aliases"]) for sid, entry in RELEASES.items()):
+    raise ValueError("Invalid native release manifest")
 RESERVED = {
-    "be20eaefa8f1": re.compile(r"\b(?:wendigo|windigo|wiindigoo)\b", re.I),
-    "d711cac708cb": re.compile(r"\bbell[\s-]+witch\b", re.I),
+    sid: re.compile(r"\b(?:" + "|".join(r"[\s-]+".join(map(re.escape, alias.split()))
+                                        for alias in entry["aliases"]) + r")\b", re.I)
+    for sid, entry in RELEASES.items()
 }
+VIDEOS = {entry["video_id"] for entry in RELEASES.values()}
 
 
 def reserved(record):
     text = " ".join(str(record.get(field) or "") for field in
                     ("title", "yt_title", "case", "source", "caption_text", "premise", "hook_line"))
+    yt = record.get("youtube")
+    if record.get("video_id") in VIDEOS or (isinstance(yt, dict) and yt.get("id") in VIDEOS):
+        return True
     return record.get("story_id") in RESERVED or any(rule.search(text) for rule in RESERVED.values())
 
 

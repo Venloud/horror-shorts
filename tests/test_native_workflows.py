@@ -14,6 +14,13 @@ class NativeWorkflows(unittest.TestCase):
             jobs = doc["jobs"]
             self.assertEqual(jobs.pop(job)["if"], "${{ false }}")
             if name == "daily":
+                draft = jobs.pop("drafts")
+                self.assertEqual(draft["needs"], "audit")
+                self.assertEqual(draft["permissions"], {"contents": "read", "actions": "read"})
+                self.assertEqual(draft["if"], "github.ref == 'refs/heads/main'")
+                self.assertNotIn("secrets.", str(draft))
+                self.assertIn("review_queue.py --render", str(draft))
+                self.assertEqual(draft["steps"][-1]["uses"], "actions/upload-artifact@v4")
                 audit = jobs.pop("audit")
                 self.assertEqual(audit["permissions"], {"contents": "read"})
                 self.assertEqual(audit["steps"], [

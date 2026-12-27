@@ -57,11 +57,12 @@ def buffer_metas() -> list[dict]:
     return _BUFFER["metas"]
 
 
-def recent(history: list[dict]) -> list[dict]:
+def recent(history: list[dict], *, pending=None) -> list[dict]:
     """The last N videos that were made (buffered or posted, not skipped) + everything waiting in the buffer."""
     n = int(CONFIG.get("repeat_window", 15))
     made = [h for h in history if not h.get("skipped") and (h.get("buffered") or h.get("posted"))]
-    return made[-n:] + buffer_metas()
+    native = [h for h in history if h.get("delivery") == "native_studio"]
+    return made[-n:] + native + (buffer_metas() if pending is None else pending)
 
 
 def _names(entry: dict) -> list[str]:
@@ -90,7 +91,7 @@ def _has(phrase: str, text: str) -> bool:
     return bool(phrase) and re.search(rf"\b{re.escape(phrase)}\b", text) is not None
 
 
-def repeat_of(*texts, history: list[dict], allow=()) -> str:
+def repeat_of(*texts, history: list[dict], allow=(), pending=None) -> str:
     """Why this topic repeats a recent video ("" = it doesn't). A recent subject found in the new topic's text
     ("lizzie borden" in "The Lizzie Borden Mystery"), or the new topic's own subject found in a recent subject
     ("baba yaga" in "baba yaga witch woods"; one-word subjects need 6+ letters so "witch" alone blocks nothing),
@@ -104,7 +105,7 @@ def repeat_of(*texts, history: list[dict], allow=()) -> str:
     mine = [x for x in (_subject(t) for t in raw) if len(x.split()) >= 2 or len(x) >= 6]
     fams = _families(hay)
     allow = {str(a).lower() for a in allow if a}
-    for e in recent(history):
+    for e in recent(history, pending=pending):
         title = e.get("title") or e.get("stamp") or "?"
         if allow and allow & _families(_norm(" ".join(str(e.get(k) or "") for k in ("title", "case", "subgenre",
                                                                                       "source", "cluster")))):
@@ -121,12 +122,12 @@ def repeat_of(*texts, history: list[dict], allow=()) -> str:
     return ""
 
 
-def opening_reused(opening: str, history: list[dict]) -> str:
+def opening_reused(opening: str, history: list[dict], *, pending=None) -> str:
     """An opening line that (nearly) repeats one already used, anywhere in history or the buffer."""
     a = _norm(opening)
     if len(a) < 12:
         return ""
-    for e in history + buffer_metas():
+    for e in history + (buffer_metas() if pending is None else pending):
         b = _norm(e.get("opening"))
         if b and (a == b or a.split()[:8] == b.split()[:8] or difflib.SequenceMatcher(None, a, b).ratio() >= 0.85):
             return f"opening line reused from '{e.get('title')}' (\"{e.get('opening')}\")"

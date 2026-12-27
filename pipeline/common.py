@@ -40,7 +40,7 @@ apply_length()
 # read from origin/main at the start and pushed back to main by push_state.sh (merged entry by entry against the
 # main commit they were read from: .state_base). The buffer / youtube-pending releases are repo-wide already.
 STATE_BRANCH = "main"
-SHARED_STATE = ("data/history.json", "data/counter.json", "data/missed_slot.json", "data/youtube_pending.json",
+SHARED_STATE = ("data/native_releases.json", "data/history.json", "data/counter.json", "data/missed_slot.json", "data/youtube_pending.json",
                 "data/buffer_backfill_queue.json", "data/backfill.json", "data/tiktok_posted.txt",
                 "data/failed_stories", "data/series", "data/hollywood/memory.json", "inbox", "data/story_bank")
 

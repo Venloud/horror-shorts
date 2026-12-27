@@ -132,6 +132,29 @@ def write_summary(workdir: Path, story: dict, video: Path, problems: list[str]) 
         log(f"summary.txt failed ({e})")
 
 
+def prepare_images(story, img_dir, quota_checked=False):
+    import owner_images
+    owned = owner_images.place(story, img_dir)
+    supplied = owner_images.complete_rows(story, img_dir) if owned else None
+    story.pop("_complete_owner_set", None)
+    if supplied:
+        story["_complete_owner_set"] = True
+    elif not quota_checked:
+        check_image_budget()
+    return owned, supplied
+
+
+def check_image_budget():
+    """Called once before writing a new story or after validating the selected handoff."""
+    import images
+    problem = images.preflight()
+    if problem:
+        raise RuntimeError(problem)
+    if (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
+        if images.cloudflare_has_quota() is False:
+            raise RuntimeError("Cutout render requires Cloudflare quota (resets 00:00 UTC)")
+
+
 def main() -> int:
     # Production-only builder: every invocation creates a real buffered video.
     testing = False
@@ -172,24 +195,7 @@ def main() -> int:
         from native_release import require_automatic
         import explainer
         log(f"fresh_images: {'ON' if explainer.fresh_images() else 'OFF'} (buffer_fill.yml checkbox -> FRESH_IMAGES)")
-        import owner_images
-        # Only defer the quota probe when local handoffs could satisfy this run.
-        deferred = not testing and any(owner_images.FOLDER.glob("*/scene_*"))
-        problem = None if deferred else images.preflight()
-        if problem:
-            raise RuntimeError(problem)
-        if not deferred and (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
-            # cutout draws everything on Cloudflare: check before spending Gemini + voice on a story
-            import cf_budget
-            need = int(CONFIG.get("cutout_hard_max_images", 20)) * cf_budget.IMAGE_NEURONS
-            cf_out = images.cloudflare_has_quota() is False
-            if testing and (cf_out or cf_budget.test_room() < need):
-                why = ("Cloudflare's daily limit is used up" if cf_out else
-                       f"it needs ~{need:.0f} neurons and tests have {cf_budget.test_room():.0f} left today")
-                defer_test(workdir, why)
-                return 0
-            if cf_out:
-                raise RuntimeError("Cutout render was forced but Cloudflare's daily limit is used up (resets 00:00 UTC)")
+        quota_checked = False
 
         story, reused = None, False
         if testing and not images.test_cloudflare_images():  # zero-config test: the last built story + images
@@ -215,6 +221,10 @@ def main() -> int:
                 ids = buffer.story_ids()
                 story = story_bank.inbox_script(history, ids) or story_bank.take(history, ids)
             if story is None:
+                stage = "preflight"
+                check_image_budget()
+                quota_checked = True
+                stage = "story"
                 story = write_story(history)
             require_automatic(story)
             manifest.stage("story", "complete", writer=story.get("writer") or story.get("model"))
@@ -222,16 +232,8 @@ def main() -> int:
                 checkpoint.start(story)
         img_dir = workdir / "images" if testing else checkpoint.IMAGES
         require_automatic(story)
-        owned = owner_images.place(story, img_dir)
-        supplied = owner_images.complete_rows(story, img_dir) if owned else None
-        if supplied:
-            story["_complete_owner_set"] = True
-        else:
-            story.pop("_complete_owner_set", None)
-        if deferred and not supplied:
-            problem = images.preflight()
-            if problem:
-                raise RuntimeError(problem)
+        stage = "preflight"
+        owned, supplied = prepare_images(story, img_dir, quota_checked)
         stage = "adapt"
         if supplied and story.get("banked_length"):
             length = apply_length(story, variant=story["banked_length"])
@@ -363,7 +365,7 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     traceback.print_exc()
                     story["_cutout_error"] = f"{type(e).__name__}: {str(e)[:300]}"
-                    if not deferred and (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
+                    if (os.environ.get("RENDER_STYLE") or "").strip().lower() == "cutout":
                         # a FORCED cutout run (test build input) never ships a classic video in its place
                         raise RuntimeError(f"Cutout render was forced but failed in cutout.build: {story['_cutout_error']}")
                     log(f"Cutout mode failed ({story['_cutout_error']}); rendering this video classic")

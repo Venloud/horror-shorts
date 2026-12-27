@@ -1,15 +1,14 @@
 name: Daily horror video
 
-# Only the read-only release audit runs on schedule.
+# Read-only release audit and one approved review draft. No delivery credentials.
 on:
   schedule:
     - cron: "40 15 * * *"
     - cron: "40 0 * * *"
   workflow_dispatch:
 
-# The builder saves history/checkpoints to this repository; GitHub's default token is read-only.
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 concurrency:
@@ -26,6 +25,51 @@ jobs:
         with:
           persist-credentials: false
       - run: python tools/check_native_schedule.py
+  drafts:
+    needs: audit
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select one reviewed input absent from the draft queue
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' > "$RUNNER_TEMP/existing"
+          unset GH_TOKEN
+          python tools/review_queue.py --dry-run --existing "$RUNNER_TEMP/existing" > "$RUNNER_TEMP/queue"
+          key=$(head -n1 "$RUNNER_TEMP/queue")
+          if [[ -n "$key" ]]; then
+            [[ "$key" =~ ^review-[0-9a-f]{12}-[0-9a-f]{64}$ ]]
+            echo "key=$key" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Render offline without generation or delivery credentials
+        if: steps.plan.outputs.key
+        env:
+          KEY: ${{ steps.plan.outputs.key }}
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -q Pillow numpy requests
+          python tools/review_queue.py --render "$KEY" --existing "$RUNNER_TEMP/existing"
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.key
+        with:
+          name: ${{ steps.plan.outputs.key }}
+          path: review-output/${{ steps.plan.outputs.key }}/
+          if-no-files-found: error
+          retention-days: 14
   daily:
     # Native Studio releases only. Restore legacy generation/delivery by reviewed code change.
     if: ${{ false }}

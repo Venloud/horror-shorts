@@ -7349,5 +7349,39 @@
     "youtube": {
       "pending": "buffer_queue_pending"
     }
+  },
+  {
+    "date": "2026-12-27_2330",
+    "story_id": "be20eaefa8f1",
+    "title": "The Wendigo Legend",
+    "mode": "lore",
+    "premise": "An imagined shared meal contrasts with endless hunger in one published Ojibwe account.",
+    "case": "Wendigo",
+    "delivery": "native_studio",
+    "youtube": {
+      "id": "NaJwrL-lDjU",
+      "url": "https://youtube.com/shorts/NaJwrL-lDjU",
+      "status": "scheduled",
+      "scheduled_at": "2026-12-27T18:30:00-05:00",
+      "channel_id": "UCPHMotYsILGH2WtaTWV1AdA"
+    },
+    "opening": "Every time this giant eats, it grows."
+  },
+  {
+    "date": "2026-12-29_2330",
+    "story_id": "d711cac708cb",
+    "title": "The Bell Witch of Tennessee",
+    "mode": "lore",
+    "premise": "A fictional scene about an empty rocking chair in Laurie Harrison's archived novel connects the Bell Witch legend to regional weaving craft.",
+    "case": "The American Folklife Center at Family Day",
+    "delivery": "native_studio",
+    "youtube": {
+      "id": "57qu6hwpwkA",
+      "url": "https://youtube.com/shorts/57qu6hwpwkA",
+      "status": "scheduled",
+      "scheduled_at": "2026-12-29T18:30:00-05:00",
+      "channel_id": "UCPHMotYsILGH2WtaTWV1AdA"
+    },
+    "opening": "The Library of Congress preserves a ghost novel where an empty rocking chair charges toward a woman at her loom."
   }
 ]
