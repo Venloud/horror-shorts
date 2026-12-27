@@ -13,6 +13,21 @@ class IllustrationTests(unittest.TestCase):
     def test_inventory(self):
         self.assertGreaterEqual(art.audit(), 32)
 
+    def test_fiction_continuity(self):
+        rows = art.load_catalog()
+        stories = {path.split("/")[0] for path in rows}
+        for sid in stories:
+            story = json.loads((ROOT / "data/story_bank" / (sid + ".json")).read_bytes())
+            if story["mode"] != "fiction":
+                continue
+            self.assertIn("FICTION", story["hook_overlay"].upper())
+            self.assertFalse(story.get("true_story"))
+            for i in range(len(story["scenes"])):
+                for letter in "ab":
+                    item = rows[f"{sid}/scene_{i:02}{letter}.png"]
+                    if item["characters"] != "none":
+                        self.assertEqual(item["scope"], "story")
+
     def test_restrictions(self):
         rows = art.load_catalog()
         target = "f52f7c607389"

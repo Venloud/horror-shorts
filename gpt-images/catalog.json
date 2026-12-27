@@ -573,5 +573,342 @@
       "night"
     ],
     "sha256": "da7b384682a5ac8e6c6cc9fadcdb043ac6661ea53dbe96243f4bac547e7b25ad"
+  },
+  "f52f7c607389/scene_00a.png": {
+    "subject": "Silver recorder glowing red on worn table",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "tabletop close up",
+    "mood": "anticipation",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "audio",
+      "indicator",
+      "night",
+      "fiction"
+    ],
+    "sha256": "f9616ef6a562229481d9a9866398055b4602ca2c289ed42501b9a173150f8045"
+  },
+  "f52f7c607389/scene_00b.png": {
+    "subject": "Woman lifting earcup beside recorder",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "cupboard view",
+    "mood": "suspicious",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "headphones",
+      "listening",
+      "night",
+      "fiction"
+    ],
+    "sha256": "d2ea1390fc4edfe932bb8231bcd20c7d7c79e86b1b1b499418a56607440ecf11"
+  },
+  "f52f7c607389/scene_01a.png": {
+    "subject": "Sound editor at laptop showing waveform",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "over shoulder",
+    "mood": "focused",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "audio",
+      "laptop",
+      "editing",
+      "night",
+      "fiction"
+    ],
+    "sha256": "a63b21d69e050ab255743f05b2f3f593e497fa9beac198dc4558d48bd670a873"
+  },
+  "f52f7c607389/scene_01b.png": {
+    "subject": "Woman crouching beside refrigerator",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "wide archway",
+    "mood": "uneasy",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "appliance",
+      "unplugging",
+      "night",
+      "fiction"
+    ],
+    "sha256": "aa677d1dbc9c151f13a803d78db5690af59d8198dea59c9f3de5084c89433b38"
+  },
+  "f52f7c607389/scene_02a.png": {
+    "subject": "Hands removing a battery from clock",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "macro",
+    "mood": "methodical",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "battery",
+      "clock",
+      "hands",
+      "night",
+      "fiction"
+    ],
+    "sha256": "e4a15c655ce6f48defcd9196aff300e7a98b49f2b091c53abefda63f84e41875"
+  },
+  "f52f7c607389/scene_02b.png": {
+    "subject": "Woman tying yellow towel to window latch",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "profile",
+    "mood": "intent",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "window",
+      "latch",
+      "towel",
+      "night",
+      "fiction"
+    ],
+    "sha256": "e226a358d3f58da6fdefa5d035b68aad74c4a877487fc2a68a0d8d2eb00af72a"
+  },
+  "f52f7c607389/scene_03a.png": {
+    "subject": "Finger pressing playback on recorder",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "tabletop close up",
+    "mood": "suspense",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "button",
+      "recorder",
+      "night",
+      "fiction"
+    ],
+    "sha256": "c683f06a8e9a05aec91d3f59a52efdba304852cbbc1dc9ee1a01ea4483134f6c"
+  },
+  "f52f7c607389/scene_03b.png": {
+    "subject": "Woman listening with eyes closed",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "profile",
+    "mood": "strained",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "headphones",
+      "tapping",
+      "night",
+      "fiction"
+    ],
+    "sha256": "a8e2358cbd6400ab3d0fd9ee9679dca18d7c80eab5baf86b7feb293e49bf0a77"
+  },
+  "f52f7c607389/scene_04a.png": {
+    "subject": "Hand sliding recorder toward closed door",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "floor level",
+    "mood": "dread",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "floorboards",
+      "cellar",
+      "recorder",
+      "night",
+      "fiction"
+    ],
+    "sha256": "817db5bd4cfa518a1318960762c5f302be22ed346e4bf872f177b12a18b44f4b"
+  },
+  "f52f7c607389/scene_04b.png": {
+    "subject": "Light below closed door atop stairs",
+    "setting": "cellar stairs",
+    "era": "contemporary",
+    "view": "low angle",
+    "mood": "ominous",
+    "style": "dark painterly ink",
+    "characters": "none",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "stairs",
+      "basement",
+      "door",
+      "night",
+      "fiction"
+    ],
+    "sha256": "fb03982389ef6717bf6127c2017eb6e56ae0cbed0782bfba2bbb280b0551a4df"
+  },
+  "f52f7c607389/scene_05a.png": {
+    "subject": "Rust sweater catching on protruding nail",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "macro",
+    "mood": "alarm",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "wool",
+      "nail",
+      "sleeve",
+      "night",
+      "fiction"
+    ],
+    "sha256": "843575a3cae338cd0172328d6e406bbf4479fa3bf1518fe06fc12fa385b7b023"
+  },
+  "f52f7c607389/scene_05b.png": {
+    "subject": "Woman checking wrist beside audio recorder",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "overhead",
+    "mood": "anxious",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "pulse",
+      "wrist",
+      "headphones",
+      "night",
+      "fiction"
+    ],
+    "sha256": "afa3c63169292e482dbdf29fa43e72d35b8de3a900fe35007b17369b4e6683c7"
+  },
+  "f52f7c607389/scene_06a.png": {
+    "subject": "Woman pressing fingers to neck",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "profile close up",
+    "mood": "fear",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "pulse",
+      "neck",
+      "headphones",
+      "night",
+      "fiction"
+    ],
+    "sha256": "3b59a3d2054adb320c850fc6fb50b2c7061d3731517540d9177ec1cc198affe3"
+  },
+  "f52f7c607389/scene_06b.png": {
+    "subject": "Woman against shut blue door above recorder",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "high angle",
+    "mood": "trapped",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "cable",
+      "door",
+      "recorder",
+      "night",
+      "fiction"
+    ],
+    "sha256": "6c9c5cd8d4cca21d0509816ec36193e9d809e5a669c9be6bd34565f963942fa0"
+  },
+  "f52f7c607389/scene_07a.png": {
+    "subject": "Dropped black headphones near socked feet",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "floor level",
+    "mood": "still",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "headphones",
+      "floorboards",
+      "night",
+      "fiction"
+    ],
+    "sha256": "767a92564b983e9dcdfd0a9a1bb90d2081f2e1c7dd99a967084921eac10b0204"
+  },
+  "f52f7c607389/scene_07b.png": {
+    "subject": "Woman braced against table near moonlit window",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "wide archway",
+    "mood": "alert",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "window",
+      "towel",
+      "table",
+      "night",
+      "fiction"
+    ],
+    "sha256": "02b48cd8dbfedc8d4bdad8c6d5b13109b831d9e232a55d7217571cdb99b6df87"
+  },
+  "f52f7c607389/scene_08a.png": {
+    "subject": "Woman watching door beyond fallen headphones",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "over shoulder",
+    "mood": "expectant",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "cellar",
+      "recorder",
+      "headphones",
+      "night",
+      "fiction"
+    ],
+    "sha256": "7ee9a3685c1d742f9d3050d1ad4dac5325114edf007abdbc45dd2f9fe5e487f6"
+  },
+  "f52f7c607389/scene_08b.png": {
+    "subject": "Woman feeling neck beside tied towel",
+    "setting": "rustic kitchen",
+    "era": "contemporary",
+    "view": "profile close up",
+    "mood": "terrified",
+    "style": "dark painterly ink",
+    "characters": "Mara",
+    "scope": "story",
+    "restriction": "Mara sequence only. Keep blue door closed and speaker unseen. Towel tied from 02b and headphones grounded from 07a.",
+    "tags": [
+      "pulse",
+      "neck",
+      "towel",
+      "window",
+      "night",
+      "fiction"
+    ],
+    "sha256": "2c6aa0d20048afd37e4359ffb6ebd515cb1552b5bc55ecd996704ddead72b158"
   }
 }

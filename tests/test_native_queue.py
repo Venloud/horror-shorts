@@ -58,6 +58,13 @@ class DraftTests(unittest.TestCase):
         (self.folder / "approval.json").write_text(json.dumps(
             dict(state="approved_for_draft", rights_checked=True, sha256=digest)))
 
+    def test_finished_local_draft_is_held(self):
+        path = self.folder / "approval.json"
+        approval = json.loads(path.read_bytes())
+        approval["state"] = "hold"
+        path.write_text(json.dumps(approval))
+        self.assertEqual(list(queue.candidates(self.root, set())), [])
+
     def test_ready_retries_and_history(self):
         with patch("socket.socket.connect", side_effect=AssertionError("network")):
             key, _, _ = next(queue.candidates(self.root, set()))

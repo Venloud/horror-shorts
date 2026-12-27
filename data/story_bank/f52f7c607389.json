@@ -1,0 +1,106 @@
+{
+  "title": "The Last Sound in My House",
+  "mode": "fiction",
+  "story_id": "f52f7c607389",
+  "premise": "A sound editor tries to remove the last noise from a recording of her kitchen.",
+  "hook_overlay": "FICTION | YOU MISSED ONE",
+  "subgenre": "supernatural horror",
+  "writer": "ChatGPT",
+  "scenes": [
+    {
+      "narration": "I recorded a minute of silence in my kitchen. On playback, somebody whispered, “You missed one.”",
+      "image_prompt": "Extreme close-up, little silver stereo recorder with red pin light alone on a chipped green kitchen table.",
+      "image_prompt_2": "From inside an open kitchen cupboard, Mara lifts one headphone cup, searching the empty room.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "I edit sound. A client needed an empty house at night, so I started taking mine apart.",
+      "image_prompt": "Over Mara’s shoulder at a compact kitchen sound desk, tangled black cable and studio headphones.",
+      "image_prompt_2": "Wide through archway, Mara kneels among unplugged appliances in an old green kitchen.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "I unplugged the fridge. Took the battery out of the clock. Even wrapped the loose window latch in a dish towel.",
+      "image_prompt": "Macro of brass battery sliding from back of round kitchen clock into Mara’s palm.",
+      "image_prompt_2": "Side profile, Mara knots a checked yellow towel around a rattling brass sash latch.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "On the next take, underneath that same whisper, I heard a little double thump.",
+      "image_prompt": "Table level, Mara presses playback on silver recorder, black headphone cord coils behind.",
+      "image_prompt_2": "Tight profile, Mara listens with closed eyes, fingertips tapping twice against green tabletop.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "I slid the recorder along the floor. The closer I got to the cellar door, the louder it got.",
+      "image_prompt": "Floor-level tracking view along pine boards, Mara’s hand pushes recorder toward peeling blue cellar door.",
+      "image_prompt_2": "From basement stair looking up at a blade of amber light and twin recorder mics under shut blue door.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "Then I caught my sleeve on a nail. The thumping sped up. So did my pulse.",
+      "image_prompt": "Extreme detail, rust wool cuff snagged on small nail in blue door jamb.",
+      "image_prompt_2": "Overhead, Mara crouches by blue door feeling her wrist with two fingers, recorder at her feet.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "I pressed two fingers to my neck. Every beat came through the headphones a second early.",
+      "image_prompt": "Close profile, two fingertips at Mara’s throat beneath black headphone band.",
+      "image_prompt_2": "High corner view of Mara rigid against blue cellar door, cord taut to silver recorder on floor.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "I pulled the headphones off. For the first time all night, the kitchen was quiet.",
+      "image_prompt": "Low angle, black headphones hit the pine floor beside Mara’s socked feet.",
+      "image_prompt_2": "Wide still green kitchen, Mara grips table edge, slack yellow towel at window, blue door closed.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    },
+    {
+      "narration": "Then the voice said, “Perfect.” And I was still waiting for the next beat.",
+      "image_prompt": "From Mara’s shoulder toward the dark gap beneath the blue door, dropped headphones far away.",
+      "image_prompt_2": "Final tight shot of Mara’s fingers pressed to her neck, breath fogging moonlit glass, red recorder light reflected below.",
+      "image_source": "ai",
+      "image_source_2": "ai",
+      "image_location": "none",
+      "image_location_2": "none",
+      "sfx": "none"
+    }
+  ],
+  "image_style": "Painterly dark cinematic horror illustration, bold ink lines, muted sage, amber lamplight and cool moonlight, vertical 9:16 single frame. If visible, Mara is a fictional semi-realistic 38-year-old woman, brown skin, short black curls, rust sweater. No text, logos, watermarks, panels, collage, gore, nudity, occult symbols, floating or all-seeing eyes, children, real people, victims or injuries.",
+  "banked_length": "full",
+  "true_story": false,
+  "fixed_title": "The Last Sound in My House | Original Horror Fiction",
+  "caption": "A sound editor needs one clean minute of silence. On playback, a stranger tells her what she missed. An original Night Files ghost story. Fiction with AI illustrations, synthetic narration and original sound design."
+}
