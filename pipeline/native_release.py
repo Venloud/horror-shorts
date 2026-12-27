@@ -16,7 +16,13 @@ RESERVED = {
 VIDEOS = {entry["video_id"] for entry in RELEASES.values()}
 
 
+HASHES = {entry["sha256"].lower() for entry in RELEASES.values()}
+
+
 def reserved(record):
+    if any(str(record.get(field) or "").lower() in HASHES
+           for field in ("sha256", "reviewed_video_sha256")):
+        return True
     text = " ".join(str(record.get(field) or "") for field in
                     ("title", "yt_title", "case", "source", "caption_text", "premise", "hook_line"))
     yt = record.get("youtube")

@@ -7383,5 +7383,21 @@
       "channel_id": "UCPHMotYsILGH2WtaTWV1AdA"
     },
     "opening": "The Library of Congress preserves a ghost novel where an empty rocking chair charges toward a woman at her loom."
+  },
+  {
+    "date": "2026-12-31_2330",
+    "story_id": "f52f7c607389",
+    "title": "The Last Sound in My House",
+    "mode": "fiction",
+    "premise": "A sound editor tries to remove the last noise from a recording of her kitchen.",
+    "opening": "I recorded a minute of silence in my kitchen.",
+    "delivery": "native_studio",
+    "youtube": {
+      "id": "IOvBAtbp9w4",
+      "url": "https://youtube.com/shorts/IOvBAtbp9w4",
+      "status": "scheduled",
+      "scheduled_at": "2026-12-31T18:30:00-05:00",
+      "channel_id": "UCPHMotYsILGH2WtaTWV1AdA"
+    }
   }
 ]

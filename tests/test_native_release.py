@@ -24,6 +24,19 @@ class NativeOnly(unittest.TestCase):
                 native_release.require_automatic(item)
         self.assertFalse(native_release.reserved({"title": "The church bell"}))
 
+    def test_native_fiction_receipt_survives_renaming(self):
+        digest = "8f62e8e006fb0d0a87669a3099106efeb3d815a65847cdf0ca0fdb1f3dee843f"
+        entry = native_release.RELEASES["f52f7c607389"]
+        self.assertEqual(entry["sha256"], digest)
+        self.assertEqual(entry["video_id"], "IOvBAtbp9w4")
+        self.assertEqual(entry["scheduled_at"], "2026-12-31T18:30:00-05:00")
+        for row in ({"story_id": "f52f7c607389"}, {"video_id": "IOvBAtbp9w4"},
+                    {"title": "The Last Sound in My House | Original Horror Fiction #shorts"},
+                    {"sha256": digest.upper()}, {"reviewed_video_sha256": digest}):
+            with self.assertRaisesRegex(RuntimeError, "Native-only"):
+                native_release.require_automatic(row)
+        self.assertFalse(native_release.reserved({"title": "The Last Sound of Winter"}))
+
     def setUp(self):
         self.sid = "be20eaefa8f1"
         self.record = {"story_id": self.sid, "title": "A different title"}

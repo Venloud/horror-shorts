@@ -1,0 +1,50 @@
+{
+  "story_id": "f52f7c607389",
+  "title": "The Last Sound in My House",
+  "status": "native_reserved",
+  "release_policy": "Native Studio only. No automatic retries, generation or delivery. TikTok held.",
+  "reviewed_video_sha256": "8f62e8e006fb0d0a87669a3099106efeb3d815a65847cdf0ca0fdb1f3dee843f",
+  "native_youtube": {
+    "status": "scheduled",
+    "channel_id": "UCPHMotYsILGH2WtaTWV1AdA",
+    "video_id": "IOvBAtbp9w4",
+    "url": "https://youtube.com/shorts/IOvBAtbp9w4",
+    "title": "The Last Sound in My House | Original Horror Fiction #shorts",
+    "description": "A sound editor needs one clean minute of silence. On playback, a stranger tells her what she missed. An original Night Files ghost story. Fiction with AI illustrations, synthetic narration and original sound design.\n#NightFiles #HorrorFiction #Shorts",
+    "tags": [
+      "original horror",
+      "audio horror",
+      "ghost story",
+      "fiction",
+      "Night Files"
+    ],
+    "scheduled_at": "2026-12-31T18:30:00-05:00",
+    "scheduled_utc": "2026-12-31T23:30:00Z",
+    "visibility_at_confirmation": "private",
+    "confirmation": "Nina via YouTube Studio",
+    "ai_illustrations_disclosed": true,
+    "made_for_kids": false,
+    "paid_promotion": false,
+    "copyright_check": "no issues"
+  },
+  "approved_images_sha256": {
+    "scene_00a.png": "f9616ef6a562229481d9a9866398055b4602ca2c289ed42501b9a173150f8045",
+    "scene_00b.png": "d2ea1390fc4edfe932bb8231bcd20c7d7c79e86b1b1b499418a56607440ecf11",
+    "scene_01a.png": "a63b21d69e050ab255743f05b2f3f593e497fa9beac198dc4558d48bd670a873",
+    "scene_01b.png": "aa677d1dbc9c151f13a803d78db5690af59d8198dea59c9f3de5084c89433b38",
+    "scene_02a.png": "e4a15c655ce6f48defcd9196aff300e7a98b49f2b091c53abefda63f84e41875",
+    "scene_02b.png": "e226a358d3f58da6fdefa5d035b68aad74c4a877487fc2a68a0d8d2eb00af72a",
+    "scene_03a.png": "c683f06a8e9a05aec91d3f59a52efdba304852cbbc1dc9ee1a01ea4483134f6c",
+    "scene_03b.png": "a8e2358cbd6400ab3d0fd9ee9679dca18d7c80eab5baf86b7feb293e49bf0a77",
+    "scene_04a.png": "817db5bd4cfa518a1318960762c5f302be22ed346e4bf872f177b12a18b44f4b",
+    "scene_04b.png": "fb03982389ef6717bf6127c2017eb6e56ae0cbed0782bfba2bbb280b0551a4df",
+    "scene_05a.png": "843575a3cae338cd0172328d6e406bbf4479fa3bf1518fe06fc12fa385b7b023",
+    "scene_05b.png": "afa3c63169292e482dbdf29fa43e72d35b8de3a900fe35007b17369b4e6683c7",
+    "scene_06a.png": "3b59a3d2054adb320c850fc6fb50b2c7061d3731517540d9177ec1cc198affe3",
+    "scene_06b.png": "6c9c5cd8d4cca21d0509816ec36193e9d809e5a669c9be6bd34565f963942fa0",
+    "scene_07a.png": "767a92564b983e9dcdfd0a9a1bb90d2081f2e1c7dd99a967084921eac10b0204",
+    "scene_07b.png": "02b48cd8dbfedc8d4bdad8c6d5b13109b831d9e232a55d7217571cdb99b6df87",
+    "scene_08a.png": "7ee9a3685c1d742f9d3050d1ad4dac5325114edf007abdbc45dd2f9fe5e487f6",
+    "scene_08b.png": "2c6aa0d20048afd37e4359ffb6ebd515cb1552b5bc55ecd996704ddead72b158"
+  }
+}
